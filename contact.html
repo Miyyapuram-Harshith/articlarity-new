@@ -7,24 +7,25 @@
     <title>Contact Us - Articlarity</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              slate: {
-                850: '#151e2e',
-              }
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                        }
+                    }
+                }
             }
-          }
         }
-      }
     </script>
     <link rel="stylesheet" href="theme.css">
     <script src="theme.js" defer></script>
 </head>
 
-<body class="bg-gray-50 dark:bg-slate-900 text-gray-800 dark:text-slate-200 font-sans flex flex-col min-h-screen dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
+<body
+    class="bg-gray-50 dark:bg-slate-900 text-gray-800 dark:text-slate-200 font-sans flex flex-col min-h-screen dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
 
     <header class="bg-white dark:bg-slate-800 dark:text-slate-100 shadow">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
@@ -75,9 +76,11 @@
                 <div>
                     <h3 class="text-xl font-bold text-gray-900 dark:text-white">Follow Us</h3>
                     <div class="flex space-x-4 mt-2">
-                        
-                        <a href="https://www.linkedin.com/in/harshith-miyyapuram-197894335/" class="text-blue-600 dark:text-blue-400 hover:underline">LinkedIn</a>
-                        <a href="https://www.instagram.com/multicodestudio11/" class="text-blue-600 dark:text-blue-400 hover:underline">Instagram</a>
+
+                        <a href="https://www.linkedin.com/in/harshith-miyyapuram-197894335/"
+                            class="text-blue-600 dark:text-blue-400 hover:underline">LinkedIn</a>
+                        <a href="https://www.instagram.com/multicodestudio11/"
+                            class="text-blue-600 dark:text-blue-400 hover:underline">Instagram</a>
                     </div>
                 </div>
             </div>
@@ -90,12 +93,14 @@
                 <div class="space-y-4">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 dark:text-slate-200 mb-1">Your Name</label>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-slate-200 mb-1">Your
+                                Name</label>
                             <input type="text" id="mail-name" placeholder="John Doe"
                                 class="w-full border-gray-300 dark:border-slate-600 rounded-lg shadow-sm p-3 border focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 dark:text-slate-200 mb-1">Reason</label>
+                            <label
+                                class="block text-sm font-medium text-gray-700 dark:text-slate-200 mb-1">Reason</label>
                             <select id="mail-reason"
                                 class="w-full border-gray-300 dark:border-slate-600 rounded-lg shadow-sm p-3 border focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
                                 onchange="updateSubjectPlaceholder()">
@@ -133,16 +138,20 @@
             </div>
 
             <!-- Preview Section (Hidden by Default) -->
-            <div id="mail-preview" class="hidden mt-8 bg-gray-50 dark:bg-slate-900 p-6 rounded-xl border border-gray-200 dark:border-slate-700">
+            <div id="mail-preview"
+                class="hidden mt-8 bg-gray-50 dark:bg-slate-900 p-6 rounded-xl border border-gray-200 dark:border-slate-700">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-xl font-bold text-gray-900 dark:text-white">Email Preview</h3>
-                    <span class="text-xs font-mono text-gray-500 dark:text-slate-400 bg-gray-200 px-2 py-1 rounded">Draft</span>
+                    <span
+                        class="text-xs font-mono text-gray-500 dark:text-slate-400 bg-gray-200 px-2 py-1 rounded">Draft</span>
                 </div>
 
-                <div class="bg-white dark:bg-slate-800 dark:text-slate-100 p-6 rounded-lg shadow-sm border space-y-3 mb-6">
+                <div
+                    class="bg-white dark:bg-slate-800 dark:text-slate-100 p-6 rounded-lg shadow-sm border space-y-3 mb-6">
                     <div class="flex border-b pb-2">
                         <span class="text-gray-500 dark:text-slate-400 w-20 text-sm font-bold">To:</span>
-                        <span class="text-gray-800 dark:text-slate-200 font-mono text-sm">multicodestudio@gmail.com</span>
+                        <span
+                            class="text-gray-800 dark:text-slate-200 font-mono text-sm">multicodestudio@gmail.com</span>
                     </div>
                     <div class="flex border-b pb-2">
                         <span class="text-gray-500 dark:text-slate-400 w-20 text-sm font-bold">Subject:</span>
@@ -150,7 +159,8 @@
                     </div>
                     <div class="pt-2">
                         <p id="preview-body"
-                            class="text-gray-700 dark:text-slate-200 whitespace-pre-wrap font-serif text-sm leading-relaxed"></p>
+                            class="text-gray-700 dark:text-slate-200 whitespace-pre-wrap font-serif text-sm leading-relaxed">
+                        </p>
                     </div>
                     <div class="pt-4 text-gray-500 dark:text-slate-400 text-sm italic border-t mt-4">
                         Sent by: <span id="preview-name"></span> via Articlarity Contact Form
@@ -218,7 +228,7 @@
 
     <footer class="bg-gray-900 text-gray-400 py-8 mt-auto">
         <div class="container mx-auto px-4 text-center">
-            <p>&copy; 2025 Articlarity. All rights reserved.</p>
+            <p>&copy; 2025 Articlarity. All rights reserved. Developed & Managed by Harshith.</p>
             <div class="flex justify-center space-x-4 text-sm mt-4">
                 <a href="index.html" class="hover:text-white">Home</a>
                 <a href="privacy-policy.html" class="hover:text-white">Privacy</a>
