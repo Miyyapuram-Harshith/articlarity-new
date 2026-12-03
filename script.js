@@ -54,10 +54,11 @@ const dashboardPage = `
             <!-- Popular Tools Links -->
             <p class="text-sm text-slate-500 dark:text-slate-400 mt-8 animate-fade-in delay-100">
                 <span class="font-semibold text-slate-700 dark:text-slate-300">Popular Tools:</span> 
-                <a href="/file-merger" class="text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors mx-1">File Merger</a>, 
-                <a href="/img-to-pdf" class="text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors mx-1">Image to PDF</a>, 
-                <a href="/pdf-tools" class="text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors mx-1">Compress PDF</a>
-                <a href="/ipynb-to-pdf" class="text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors mx-1">IPYNB to PDF</a>
+                <a href="/file-merger/" class="text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:hover:text-blue-300 transition-colors mx-1">Universal Merger (PDF & PPTX)</a>, 
+                <a href="/pdf-arranger/" class="text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:hover:text-blue-300 transition-colors mx-1">PDF & PPTX Arranger</a>, 
+                <a href="/img-to-pdf/" class="text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:hover:text-blue-300 transition-colors mx-1">Image to PDF</a>, 
+                <a href="/pdf-tools/" class="text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:hover:text-blue-300 transition-colors mx-1">Compress PDF</a>, 
+                <a href="/ipynb-to-pdf/" class="text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:hover:text-blue-300 transition-colors mx-1">IPYNB to PDF</a>
             </p>
         </div>
         
@@ -70,11 +71,11 @@ const dashboardPage = `
                     <span class="bg-red-100 text-red-600 dark:text-red-400 p-2 rounded-lg text-xl">📄</span> PDF Tools
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    ${createToolCard('Universal Merger', 'Combine PDF, Images, Text, and more.', '/file-merger', '🧩', 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400', 'border-red-100 hover:border-red-300')}
+                    ${createToolCard('Universal Merger', 'Combine PDF, PPTX, PPT, Images & Text locally into PDF or PPTX.', '/file-merger/', '🧩', 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400', 'border-red-100 hover:border-red-300')}
                     ${createToolCard('PDF Splitter', 'Extract pages or split into custom ranges.', '/pdf-splitter', '✂️', 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400', 'border-red-100 hover:border-red-300')}
                     ${createToolCard('Img to PDF', 'Convert JPG, PNG, etc., to a single PDF.', '/img-to-pdf', '📸', 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400', 'border-red-100 hover:border-red-300')}
                     ${createToolCard('PDF Compressor', 'Shrink PDF file size instantly.', '/pdf-tools', '🗜️', 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400', 'border-red-100 hover:border-red-300')}
-                    ${createToolCard('PDF Arranger', 'Reorder or delete pages visually.', '/pdf-arranger', '📑', 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400', 'border-red-100 hover:border-red-300')}
+                    ${createToolCard('PDF & PPTX Arranger', 'Reorder, rotate, duplicate & delete PDF pages or PPT/PPTX slides.', '/pdf-arranger/', '📑', 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400', 'border-red-100 hover:border-red-300')}
                     ${createToolCard('Watermark PDF', 'Add customized text watermarks.', '/watermark', '✒️', 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400', 'border-red-100 hover:border-red-300')}
                     ${createToolCard('Page Numberer', 'Add page numbers to PDF documents.', '/pagenumber', '🔢', 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400', 'border-red-100 hover:border-red-300')}
                     ${createToolCard('IPYNB to PDF', 'Convert Jupyter Notebooks to polished PDFs.', '/ipynb-to-pdf', '📓', 'bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400', 'border-orange-100 hover:border-orange-300')}
@@ -172,127 +173,268 @@ function createToolCard(title, desc, link, icon, iconBg = 'bg-blue-50 dark:bg-bl
     </a>`;
 }
 
-// 2. UNIVERSAL MERGER (UPDATED TEMPLATE)
+// 2. UNIVERSAL MERGER (PDF, PPTX, PPT, IMAGES & TEXT - 100% CLIENT-SIDE)
 const universalMergerPage = `
-    <div class="max-w-6xl mx-auto bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg">
+    <div class="max-w-7xl mx-auto bg-white dark:bg-slate-800 p-4 sm:p-6 lg:p-8 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700">
         
-        <!-- Tool Interface -->
-        <div class="mb-16">
-            <h1 class="text-3xl font-bold mb-4 text-gray-900 dark:text-white border-b pb-4">Universal Visual Merger</h1>
-            <p class="text-lg text-gray-600 dark:text-slate-300 mb-8 max-w-3xl">
-                The ultimate file combiner. Merge PDF files, Images (JPG, PNG), and Text documents into a single, organized PDF file. 
-                <span class="text-blue-600 dark:text-blue-400 font-bold">Drag and drop</span> to reorder pages visually before merging.
+        <!-- Tool Header -->
+        <div class="mb-6 sm:mb-8">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                    🔒 100% Client-Side JS • Zero Uploads
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800">
+                    ✨ Now Supports PPTX & PPT Slides
+                </span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-3 text-slate-900 dark:text-white tracking-tight">
+                Universal File Merger — Combine PDF, PPTX, PPT, Images & Text
+            </h1>
+            <p class="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+                Merge PowerPoint presentations (<strong>.pptx</strong> &amp; <strong>.ppt</strong>), <strong>PDF</strong> documents, photos (<strong>JPG, PNG, WebP, SVG</strong>), and <strong>TXT/MD</strong> notes directly in your browser. Reorder, rotate, duplicate, and export as a searchable PDF or PPTX deck.
             </p>
-            
-            <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 dark:border-slate-700">
-                <div class="flex gap-4 mb-8">
-                    <label class="flex-1 cursor-pointer bg-white dark:bg-slate-800 border-2 border-dashed border-blue-400 hover:bg-blue-50 dark:bg-blue-900/20 rounded-xl flex flex-col items-center justify-center p-8 transition-all group shadow-sm hover:shadow-md h-64">
-                        <span class="text-5xl mb-4 group-hover:scale-110 transition-transform">📂</span>
-                        <span class="font-bold text-xl text-slate-700 dark:text-slate-300 group-hover:text-blue-700 dark:text-blue-300">Click to Select Files</span>
-                        <span class="text-sm text-slate-500 dark:text-slate-400 mt-2">PDF, JPG, PNG, TXT supported</span>
-                        <input type="file" id="universal-merger-input" accept=".pdf, image/*, text/plain" multiple class="hidden">
-                    </label>
-                </div>
+        </div>
 
-                <div id="merger-status" class="hidden p-4 mb-6 bg-blue-100 text-blue-800 dark:text-blue-200 rounded-lg font-bold text-center animate-pulse border border-blue-200">
-                    Processing files...
-                </div>
+        <!-- Upload Dropzone -->
+        <div class="bg-slate-50 dark:bg-slate-900/60 rounded-2xl p-3 sm:p-5 lg:p-6 border border-slate-200 dark:border-slate-700 mb-8">
+            <label id="merger-dropzone" for="universal-merger-input"
+                class="cursor-pointer bg-white dark:bg-slate-800 border-2 border-dashed border-blue-400 dark:border-blue-500/70 hover:bg-blue-50/70 dark:hover:bg-blue-900/20 rounded-2xl flex flex-col items-center justify-center p-6 sm:p-10 transition-all group shadow-sm hover:shadow-md min-h-[180px] sm:min-h-[210px] text-center">
+                <span class="text-4xl sm:text-5xl mb-3 group-hover:scale-110 transition-transform">📂</span>
+                <span class="font-extrabold text-lg sm:text-xl text-slate-800 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                    Tap or Drag &amp; Drop Files Here
+                </span>
+                <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-lg">
+                    Supports <strong>PDF</strong>, <strong>PPTX</strong>, <strong>PPT</strong>, <strong>JPG / PNG / WebP / GIF / SVG</strong>, and <strong>TXT / MD / CSV</strong>
+                </span>
+                <span class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-bold shadow-sm group-hover:bg-blue-700 transition-colors">
+                    + Choose Files from Device
+                </span>
+                <input type="file" id="universal-merger-input" accept=".pdf,.pptx,.ppt,.ppsx,image/*,.txt,.md,.csv,.log" multiple class="hidden">
+            </label>
 
-                <div id="merger-ui" class="hidden">
-                    <div class="flex justify-between items-center mb-6">
-                        <h3 class="font-bold text-gray-700 dark:text-slate-200 text-lg">Pages Ready to Merge (<span id="merger-page-count" class="text-blue-600 dark:text-blue-400">0</span>)</h3>
-                        <button onclick="document.getElementById('universal-merger-input').click()" class="bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-slate-200 hover:bg-gray-50 dark:bg-slate-900 px-4 py-2 rounded-lg font-bold shadow-sm transition-colors text-sm">
+            <!-- Progress Indicator -->
+            <div id="merger-status" class="hidden mt-5 p-4 bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-xl">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-blue-800 dark:text-blue-200 mb-2">
+                    <span id="merger-status-text">Processing files locally...</span>
+                </div>
+                <div class="w-full h-2.5 bg-blue-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div id="merger-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-200" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <!-- Interactive Workspace -->
+            <div id="merger-ui" class="hidden mt-6 space-y-5">
+                
+                <!-- Top Stats + Add More -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-800 p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <div>
+                        <h2 class="font-extrabold text-slate-800 dark:text-white text-base sm:text-lg">
+                            Workspace (<span id="merger-page-count" class="text-blue-600 dark:text-blue-400">0</span> items)
+                        </h2>
+                        <p id="merger-file-summary" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">No pages loaded</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="document.getElementById('universal-merger-input').click()"
+                            class="flex-1 sm:flex-none bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition-colors">
                             + Add More Files
                         </button>
+                        <button type="button" id="btn-merger-clear"
+                            class="px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-300 hover:bg-red-100 transition-colors">
+                            Clear All
+                        </button>
                     </div>
-                    
-                    <div id="merger-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-8">
-                        <!-- Thumbnails -->
+                </div>
+
+                <!-- Filters & Quick Toolbar (Mobile-First Wrap) -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white dark:bg-slate-800 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <div id="merger-filters" class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" data-filter="all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm">All</button>
+                        <button type="button" data-filter="pdf" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">PDF</button>
+                        <button type="button" data-filter="slides" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">PPT / PPTX</button>
+                        <button type="button" data-filter="image" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Images</button>
+                        <button type="button" data-filter="text" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Text</button>
                     </div>
 
-                    <button id="btn-universal-merge" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-4 rounded-xl font-bold text-xl hover:shadow-lg transition-all hover:scale-[1.01] shadow-blue-500/30">
-                        Merge & Download PDF 🚀
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" id="btn-merger-undo" disabled class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 hover:bg-slate-200 dark:hover:bg-slate-600">↶ Undo</button>
+                        <button type="button" id="btn-merger-redo" disabled class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 hover:bg-slate-200 dark:hover:bg-slate-600">↷ Redo</button>
+                        <button type="button" id="btn-merger-reverse" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600">⇅ Reverse</button>
+                        <button type="button" id="btn-merger-blank" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600">+ Blank Page</button>
+                    </div>
+                </div>
+
+                <!-- Batch Selection Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100/80 dark:bg-slate-800/70 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="font-bold text-slate-600 dark:text-slate-300 mr-1">Selected: <span id="merger-selected-count" class="text-blue-600 dark:text-blue-400">0</span></span>
+                        <button type="button" id="btn-merger-sel-all" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 font-semibold hover:bg-blue-50 dark:hover:bg-slate-600">All</button>
+                        <button type="button" id="btn-merger-sel-odd" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 font-semibold hover:bg-blue-50 dark:hover:bg-slate-600">Odd</button>
+                        <button type="button" id="btn-merger-sel-even" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 font-semibold hover:bg-blue-50 dark:hover:bg-slate-600">Even</button>
+                        <button type="button" id="btn-merger-sel-none" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 font-semibold hover:bg-blue-50 dark:hover:bg-slate-600">None</button>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="btn-merger-rot-sel" disabled class="px-3 py-1 rounded-md bg-blue-600 text-white font-bold disabled:opacity-40 hover:bg-blue-700">↻ Rotate Selected</button>
+                        <button type="button" id="btn-merger-del-sel" disabled class="px-3 py-1 rounded-md bg-red-600 text-white font-bold disabled:opacity-40 hover:bg-red-700">🗑 Delete Selected</button>
+                    </div>
+                </div>
+
+                <!-- Visual Page & Slide Grid -->
+                <div id="merger-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4 min-h-[140px]">
+                    <!-- Thumbnails -->
+                </div>
+
+                <!-- Export Configuration Panel -->
+                <div class="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-sm sm:text-base text-slate-800 dark:text-white flex items-center gap-2">⚙️ Output &amp; Quality Settings</h3>
+                        <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer">
+                            <input type="checkbox" id="merger-opt-hidden" checked class="rounded text-blue-600 focus:ring-blue-500">
+                            Include hidden PPTX slides
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div>
+                            <label for="merger-opt-filename" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">File Name</label>
+                            <input type="text" id="merger-opt-filename" value="merged_articlarity"
+                                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label for="merger-opt-pagesize" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Page Size</label>
+                            <select id="merger-opt-pagesize" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="auto" selected>Auto (Original / Slide Ratio)</option>
+                                <option value="a4-portrait">A4 Portrait</option>
+                                <option value="a4-landscape">A4 Landscape</option>
+                                <option value="letter-portrait">US Letter</option>
+                                <option value="16-9">16:9 Widescreen</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="merger-opt-fit" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Slide / Image Fit</label>
+                            <select id="merger-opt-fit" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="contain" selected>Fit Inside (No Crop)</option>
+                                <option value="cover">Fill Page (Cover)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="merger-opt-quality" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Slide Render DPI</label>
+                            <select id="merger-opt-quality" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="1.5">Fast (1.5x)</option>
+                                <option value="2" selected>High Definition (2x)</option>
+                                <option value="3">Print Ultra (3x)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="merger-opt-numbers" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Page Numbers</label>
+                            <select id="merger-opt-numbers" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="none" selected>No Page Numbers</option>
+                                <option value="simple">1, 2, 3...</option>
+                                <option value="of_total">Page 1 of N</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <button type="button" id="btn-universal-merge"
+                            class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3.5 sm:py-4 rounded-xl font-extrabold text-base sm:text-lg hover:shadow-lg transition-all hover:scale-[1.01] shadow-blue-500/25 disabled:opacity-50">
+                            Merge &amp; Download PDF 🚀
+                        </button>
+                        <button type="button" id="btn-universal-export-pptx"
+                            class="w-full bg-slate-900 dark:bg-slate-700 text-white py-3.5 sm:py-4 rounded-xl font-bold text-base sm:text-lg hover:bg-slate-800 dark:hover:bg-slate-600 transition-all shadow-sm disabled:opacity-50">
+                            <span data-pptx-label>Export as PPTX Deck</span> 📊
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ready Banner -->
+                <div id="merger-download-box" class="hidden p-4 sm:p-5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <p class="font-extrabold text-emerald-800 dark:text-emerald-200 text-base">✅ Your merged file is ready!</p>
+                        <p id="merger-download-meta" class="text-xs sm:text-sm text-emerald-700 dark:text-emerald-300 mt-0.5"></p>
+                    </div>
+                    <div class="flex w-full sm:w-auto gap-2">
+                        <button type="button" id="btn-merger-preview" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 font-bold text-sm hover:bg-emerald-100">👁️ Preview</button>
+                        <a id="merger-download-link" href="#" download="merged_articlarity.pdf"
+                            class="flex-1 sm:flex-none text-center px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 shadow-sm">
+                            ⬇ Download
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile Sticky Action Bar -->
+                <div class="sm:hidden sticky bottom-3 z-30">
+                    <button type="button" id="btn-merger-sticky-export"
+                        class="w-full bg-blue-600 text-white py-3.5 rounded-2xl font-extrabold text-base shadow-xl shadow-blue-600/30 active:scale-95 transition-transform">
+                        Merge &amp; Download PDF 🚀
                     </button>
                 </div>
-                
-                <a id="merger-download-link" class="hidden block w-full bg-green-50 dark:bg-green-900/200 text-white text-center py-4 rounded-xl font-bold text-xl hover:bg-green-600 mt-6 shadow-lg shadow-green-500/30 transition-all" href="#" download="merged_articlarity.pdf">
-                    Download Ready! 🎉
-                </a>
             </div>
         </div>
 
         <!-- SEO Content -->
-        <article class="prose prose-slate max-w-none">
-            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Why is this Unique?</h3>
-            <ul class="list-disc pl-5 space-y-2 text-slate-700 dark:text-slate-300 mb-8">
-                <li><strong>Cross-Format:</strong> Most mergers only do PDF+PDF. We allow PDF+Image+Text mixing.</li>
-                <li><strong>Control:</strong> Visual sorting allows you to arrange the final document order perfectly.</li>
-                <li><strong>Privacy:</strong> All merging happens in your browser memory.</li>
-            </ul>
+        <article class="prose prose-slate dark:prose-invert max-w-none space-y-8">
+            <section>
+                <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Merge PowerPoint (PPT / PPTX), PDF, Images &amp; Text in One Browser Studio</h2>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Whether you are combining lecture slides with scanned handwritten PDF notes, uniting a PowerPoint pitch deck with financial appendices, or turning photos and text notes into one submission-ready file, Articlarity’s Universal Visual Merger runs 100% locally in JavaScript inside your browser. Your slides and documents never touch a remote server.
+                </p>
+            </section>
 
-            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">How it works</h3>
-            <ol class="list-decimal pl-5 space-y-2 text-slate-700 dark:text-slate-300 mb-8">
-                <li><strong>Select Files:</strong> Pick any combination of PDFs, Photos, or Notes.</li>
-                <li><strong>Rearrange:</strong> Drag files to set the order.</li>
-                <li><strong>Merge:</strong> Click button to generate the unified PDF.</li>
-            </ol>
+            <section class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">📊 Native PPTX &amp; PPT Engine</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Parses PowerPoint OpenXML (.pptx) themes, masters, layouts, tables, charts, gradients, images, and legacy binary (.ppt) slides directly in JS.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">🔍 Searchable PDF Output</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Embeds slide text cleanly as a searchable layer inside exported PDFs while keeping PDF pages crisp and vector-accurate.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">📱 Mobile-First Visual Grid</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Touch-ready reorder, rotate, duplicate, multi-select batch actions, and undo/redo built for phones, tablets, and desktops.</p>
+                </div>
+            </section>
 
-            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">FAQ</h3>
-            <div class="space-y-4">
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Can I combine images and PDFs?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Yes! You can mix PDF files, images (JPG, PNG), and text files. The tool automatically converts everything into a single seamless PDF document.
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Is there a file size limit?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Since processing happens locally on your device, the limit depends on your available RAM. Generally, you can merge hundreds of pages or up to 500MB comfortably.
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Can I reorder pages?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Absolutely. After selecting files, you can drag and drop the thumbnails to arrange them in your desired order before merging.
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Are my files safe?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Yes. We use WebAssembly technology to process files entirely in your browser. No documents are ever uploaded to a server.
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Does it preserve quality?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Yes, the tool maintains the original resolution of your PDFs and images during the merge process.
-        </div>
-    </details>
-            </div>
-            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-500 dark:text-slate-400">
-                <p>This tool is optimized for students, teachers, professionals, and daily computer users. It works on laptops, mobile browsers, and tablets without installation. All processing happens inside your browser for maximum speed and privacy.</p>
-            </div>
+            <section>
+                <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-3">
+                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer">
+                        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center">
+                            Can I merge PPTX or PPT slides with a PDF file without uploading?
+                            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                        </summary>
+                        <div class="p-4 pt-0 text-sm text-slate-600 dark:text-slate-400">
+                            Yes! All .pptx, .ppt, .pdf, image, and text files are processed entirely client-side inside your browser using JavaScript and Canvas/PDF engines. Nothing is sent to any server.
+                        </div>
+                    </details>
+                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer">
+                        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center">
+                            What is the difference between .pptx and legacy .ppt support?
+                            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                        </summary>
+                        <div class="p-4 pt-0 text-sm text-slate-600 dark:text-slate-400">
+                            Modern .pptx (OpenXML) decks render with full visual slide fidelity including themes, shapes, gradients, tables, charts, and speaker notes. Legacy binary .ppt (97–2003) files are parsed client-side from their binary streams to reconstruct slide titles, bullet text, and embedded images into clean slides.
+                        </div>
+                    </details>
+                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer">
+                        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center">
+                            Can I reorder, rotate, or delete individual slides before merging?
+                            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                        </summary>
+                        <div class="p-4 pt-0 text-sm text-slate-600 dark:text-slate-400">
+                            Yes. Every page and slide appears as a visual card that you can drag-and-drop, move with arrow buttons, rotate 90°, duplicate, inspect speaker notes, or batch delete.
+                        </div>
+                    </details>
+                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer">
+                        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center">
+                            Does it work on iPhone, Android, and desktop browsers?
+                            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                        </summary>
+                        <div class="p-4 pt-0 text-sm text-slate-600 dark:text-slate-400">
+                            Yes. The interface is engineered mobile-first with touch-friendly controls, sticky export buttons, and chunked rendering so mobile devices handle multi-slide decks smoothly.
+                        </div>
+                    </details>
+                </div>
+            </section>
         </article>
     </div>
 `;
@@ -1293,103 +1435,222 @@ const humanizerPage = `
 `;
 
 const pdfArrangerPage = `
-    <div class="max-w-6xl mx-auto bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg">
+    <div class="max-w-7xl mx-auto bg-white dark:bg-slate-800 p-4 sm:p-6 lg:p-8 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700">
         
-        <div class="mb-12">
-            <h1 class="text-3xl font-bold mb-4 text-gray-900 dark:text-white border-b pb-4">PDF Arranger</h1>
-            <p class="text-lg text-gray-600 dark:text-slate-300 mb-8 max-w-2xl">
-                PDF Arranger allows users to reorder, rotate, or delete specific PDF pages using a visual interface. 
-                Perfect for restructuring scanned documents, preparing exam notes, or adjusting PDF layouts before printing.
+        <div class="mb-8">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                    🔒 100% Client-Side JS • No Upload
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                    📊 Lossless PPTX &amp; PDF Reordering
+                </span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-3 text-slate-900 dark:text-white tracking-tight">
+                PDF &amp; PPTX Arranger — Reorder, Rotate, Duplicate &amp; Delete Pages or Slides
+            </h1>
+            <p class="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+                Visually rearrange <strong>PDF</strong> pages and PowerPoint (<strong>.pptx / .ppt</strong>) slides directly in your browser. Rotate, duplicate, insert blank slides, inspect speaker notes, undo/redo edits, and export as <strong>PDF</strong> or lossless native <strong>PPTX</strong>.
             </p>
-            
-            <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-2xl border border-blue-100">
-                <input type="file" id="arranger-input" accept=".pdf" class="block w-full text-sm text-slate-500 dark:text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-white dark:bg-slate-800 file:text-blue-700 dark:text-blue-300 hover:file:bg-blue-100 mb-6 cursor-pointer shadow-sm">
-        
-                <div id="arranger-status" class="hidden text-center text-blue-600 dark:text-blue-400 font-bold mb-4 animate-pulse">Loading pages...</div>
-        
-                <div id="arranger-ui" class="hidden">
-                    <div class="flex justify-between items-center mb-4">
-                        <p class="text-sm font-bold text-slate-500 dark:text-slate-400">Drag to reorder • Click 'X' to delete</p>
-                        <button id="btn-save-arranger" class="bg-blue-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-700 shadow-md transition-all">Save & Download PDF</button>
+        </div>
+
+        <div class="bg-slate-50 dark:bg-slate-900/60 p-3 sm:p-5 lg:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-10">
+            <label id="arranger-dropzone" for="arranger-input"
+                class="cursor-pointer bg-white dark:bg-slate-800 border-2 border-dashed border-blue-400 dark:border-blue-500/70 hover:bg-blue-50/70 dark:hover:bg-blue-900/20 rounded-2xl flex flex-col items-center justify-center p-6 sm:p-10 transition-all group shadow-sm hover:shadow-md min-h-[175px] text-center">
+                <span class="text-4xl sm:text-5xl mb-3 group-hover:scale-110 transition-transform">📑</span>
+                <span class="font-extrabold text-lg sm:text-xl text-slate-800 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                    Tap or Drop PDF / PPTX / PPT Files
+                </span>
+                <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">
+                    Upload one or multiple <strong>.pdf</strong>, <strong>.pptx</strong>, or <strong>.ppt</strong> files to arrange together
+                </span>
+                <span class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-bold shadow-sm group-hover:bg-blue-700 transition-colors">
+                    + Select Document or Deck
+                </span>
+                <input type="file" id="arranger-input" accept=".pdf,.pptx,.ppt,.ppsx" multiple class="hidden">
+            </label>
+
+            <div id="arranger-status" class="hidden mt-5 p-4 bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-xl">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-blue-800 dark:text-blue-200 mb-2">
+                    <span id="arranger-status-text">Loading pages and slides...</span>
+                </div>
+                <div class="w-full h-2.5 bg-blue-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div id="arranger-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-200" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <div id="arranger-ui" class="hidden mt-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-800 p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <div>
+                        <h2 class="font-extrabold text-slate-800 dark:text-white text-base sm:text-lg">
+                            Pages &amp; Slides (<span id="arranger-page-count" class="text-blue-600 dark:text-blue-400">0</span>)
+                        </h2>
+                        <p id="arranger-file-summary" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">No pages loaded</p>
                     </div>
-                    <div id="arranger-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-6 min-h-[200px] border-2 border-dashed border-gray-300 dark:border-slate-600 rounded-xl p-4 bg-white dark:bg-slate-800/50">
-                        <!-- Thumbnails go here -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="document.getElementById('arranger-input').click()"
+                            class="flex-1 sm:flex-none bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition-colors">
+                            + Add Another File
+                        </button>
+                        <button type="button" id="btn-arranger-clear"
+                            class="px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-300 hover:bg-red-100 transition-colors">
+                            Clear
+                        </button>
                     </div>
+                </div>
+
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white dark:bg-slate-800 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <div id="arranger-filters" class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" data-filter="all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm">All</button>
+                        <button type="button" data-filter="pdf" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">PDF Pages</button>
+                        <button type="button" data-filter="slides" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">PPT / PPTX Slides</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" id="btn-arranger-undo" disabled class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 hover:bg-slate-200 dark:hover:bg-slate-600">↶ Undo</button>
+                        <button type="button" id="btn-arranger-redo" disabled class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 hover:bg-slate-200 dark:hover:bg-slate-600">↷ Redo</button>
+                        <button type="button" id="btn-arranger-reverse" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600">⇅ Reverse Order</button>
+                        <button type="button" id="btn-arranger-blank" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600">+ Blank Slide</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100/80 dark:bg-slate-800/70 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="font-bold text-slate-600 dark:text-slate-300 mr-1">Selected: <span id="arranger-selected-count" class="text-blue-600 dark:text-blue-400">0</span></span>
+                        <button type="button" id="btn-arranger-sel-all" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 font-semibold">All</button>
+                        <button type="button" id="btn-arranger-sel-odd" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 font-semibold">Odd</button>
+                        <button type="button" id="btn-arranger-sel-even" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 font-semibold">Even</button>
+                        <button type="button" id="btn-arranger-sel-none" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 font-semibold">None</button>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="btn-arranger-rot-sel" disabled class="px-3 py-1 rounded-md bg-blue-600 text-white font-bold disabled:opacity-40 hover:bg-blue-700">↻ Rotate Selected</button>
+                        <button type="button" id="btn-arranger-del-sel" disabled class="px-3 py-1 rounded-md bg-red-600 text-white font-bold disabled:opacity-40 hover:bg-red-700">🗑 Delete Selected</button>
+                    </div>
+                </div>
+
+                <div id="arranger-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4 min-h-[160px]">
+                    <!-- Thumbnails go here -->
+                </div>
+
+                <!-- Export Options & Save Buttons -->
+                <div class="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-sm sm:text-base text-slate-800 dark:text-white">⚙️ Export Configuration</h3>
+                        <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer">
+                            <input type="checkbox" id="arranger-opt-hidden" checked class="rounded text-blue-600 focus:ring-blue-500">
+                            Include hidden slides
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div>
+                            <label for="arranger-opt-filename" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Output Name</label>
+                            <input type="text" id="arranger-opt-filename" value="arranged_articlarity"
+                                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label for="arranger-opt-pagesize" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">PDF Page Size</label>
+                            <select id="arranger-opt-pagesize" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="auto" selected>Auto (Original Size)</option>
+                                <option value="a4-portrait">A4 Portrait</option>
+                                <option value="a4-landscape">A4 Landscape</option>
+                                <option value="letter-portrait">US Letter</option>
+                                <option value="16-9">16:9 Presentation</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="arranger-opt-fit" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Fit Mode</label>
+                            <select id="arranger-opt-fit" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="contain" selected>Fit Inside</option>
+                                <option value="cover">Cover / Fill</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="arranger-opt-quality" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Slide Render DPI</label>
+                            <select id="arranger-opt-quality" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="1.5">Fast (1.5x)</option>
+                                <option value="2" selected>High Definition (2x)</option>
+                                <option value="3">Print Ultra (3x)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="arranger-opt-numbers" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Page Numbers</label>
+                            <select id="arranger-opt-numbers" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="none" selected>None</option>
+                                <option value="simple">1, 2, 3...</option>
+                                <option value="of_total">Page 1 of N</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <button type="button" id="btn-save-arranger"
+                            class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3.5 sm:py-4 rounded-xl font-extrabold text-base sm:text-lg hover:shadow-lg transition-all shadow-blue-500/25 disabled:opacity-50">
+                            Save &amp; Download PDF 📄
+                        </button>
+                        <button type="button" id="btn-arranger-export-pptx"
+                            class="w-full bg-slate-900 dark:bg-slate-700 text-white py-3.5 sm:py-4 rounded-xl font-bold text-base sm:text-lg hover:bg-slate-800 dark:hover:bg-slate-600 transition-all shadow-sm disabled:opacity-50">
+                            <span data-pptx-label>Save Lossless PPTX</span> 📊
+                        </button>
+                    </div>
+                </div>
+
+                <div id="arranger-download-box" class="hidden p-4 sm:p-5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <p class="font-extrabold text-emerald-800 dark:text-emerald-200 text-base">✅ Arranged file ready!</p>
+                        <p id="arranger-download-meta" class="text-xs sm:text-sm text-emerald-700 dark:text-emerald-300 mt-0.5"></p>
+                    </div>
+                    <div class="flex w-full sm:w-auto gap-2">
+                        <button type="button" id="btn-arranger-preview" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 font-bold text-sm hover:bg-emerald-100">👁️ Preview</button>
+                        <a id="arranger-download-link" href="#" download="arranged_articlarity.pdf"
+                            class="flex-1 sm:flex-none text-center px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 shadow-sm">
+                            ⬇ Download
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sm:hidden sticky bottom-3 z-30">
+                    <button type="button" id="btn-arranger-sticky-export"
+                        class="w-full bg-blue-600 text-white py-3.5 rounded-2xl font-extrabold text-base shadow-xl shadow-blue-600/30 active:scale-95 transition-transform">
+                        Save &amp; Download PDF 📄
+                    </button>
                 </div>
             </div>
         </div>
 
         <!-- SEO Content -->
-        <article class="prose prose-slate max-w-none">
-            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Benefits</h3>
-            <ul class="list-disc pl-5 space-y-2 text-slate-700 dark:text-slate-300 mb-8">
-                <li><strong>Drag & Drop:</strong> Simple visual reordering.</li>
-                <li><strong>Preview:</strong> See exactly what you are changing in real-time.</li>
-                <li><strong>Secure:</strong> Offline secure editing on your device.</li>
-            </ul>
-
-            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Steps</h3>
-             <ol class="list-decimal pl-5 space-y-2 text-slate-700 dark:text-slate-300 mb-8">
-                <li><strong>Upload PDF:</strong> Select your file.</li>
-                <li><strong>Organize:</strong> Drag pages into new order or delete unwanted ones.</li>
-                <li><strong>Save:</strong> Download the rearranged file.</li>
-            </ol>
-
-            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">FAQ</h3>
-            <div class="space-y-4">
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Can I rotate pages?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Yes. You can rotate individual pages 90, 180, or 270 degrees.
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Can I delete pages?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Yes. Simply click the 'X' on any page thumbnail to remove it from the final PDF.
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Does it allow undo?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Currently, the best way to undo is to reload the document, but we are working on an undo button.
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Do I need Adobe Acrobat?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            No. This tool provides pro-level rearranging features directly in your browser for free.
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Is it secure?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Yes, file manipulation happens locally in memory.
-        </div>
-    </details>
-            </div>
-            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-500 dark:text-slate-400">
-                <p>This tool is optimized for students, teachers, professionals, and daily computer users. It works on laptops, mobile browsers, and tablets without installation. All processing happens inside your browser for maximum speed and privacy.</p>
+        <article class="prose prose-slate dark:prose-invert max-w-none space-y-6">
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Organize PDF Pages &amp; PowerPoint Slides Visually</h2>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Rearranging slides or PDF pages shouldn’t require desktop software or uploading confidential decks to cloud servers. With Articlarity’s PDF &amp; PPTX Arranger, you can drag-and-drop pages, rotate sideways scans, duplicate template slides, undo mistakes instantly, and export either as a PDF or as a lossless native .pptx deck.
+            </p>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">FAQ</h3>
+            <div class="space-y-3">
+                <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer">
+                    <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center">
+                        Does rearranging a .pptx keep my original PowerPoint formatting?
+                        <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="p-4 pt-0 text-sm text-slate-600 dark:text-slate-400">
+                        Yes! When you rearrange, duplicate, or delete slides in a .pptx file and click "Save Lossless PPTX", our client-side OOXML engine preserves your original shapes, animations, themes, fonts, and speaker notes natively.
+                    </div>
+                </details>
+                <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer">
+                    <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center">
+                        Can I undo or redo changes while arranging?
+                        <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="p-4 pt-0 text-sm text-slate-600 dark:text-slate-400">
+                        Yes! Use the Undo/Redo toolbar buttons or press Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z at any time.
+                    </div>
+                </details>
+                <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer">
+                    <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center">
+                        Can I mix PDF and PPT/PPTX files in the Arranger?
+                        <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="p-4 pt-0 text-sm text-slate-600 dark:text-slate-400">
+                        Yes. You can load PDFs, .pptx, and .ppt presentations together, organize all pages and slides visually, and export the combined result as a PDF or PPTX deck.
+                    </div>
+                </details>
             </div>
         </article>
     </div>
@@ -2708,10 +2969,13 @@ document.addEventListener('click', (e) => {
         } 
         */
 
-        // Standard SPA Navigation (Server / Cloudflare)
-        if (href && href.startsWith('/') && !href.startsWith('//')) {
-            e.preventDefault();
-            navigateTo(href);
+        // Standard SPA Navigation (only intercept known SPA tool routes, let .html pages navigate normally)
+        if (href && href.startsWith('/') && !href.startsWith('//') && !href.endsWith('.html')) {
+            const normalizedHref = (href.length > 1 && href.endsWith('/')) ? href.slice(0, -1) : href;
+            if (routes[normalizedHref]) {
+                e.preventDefault();
+                navigateTo(href);
+            }
         }
     }
 });
@@ -2728,7 +2992,10 @@ if (document.readyState === 'complete') {
 function showPreview(url) {
     const modal = document.getElementById('preview-modal');
     const frame = document.getElementById('preview-frame');
+    if (!modal || !frame) return;
     frame.src = url;
+    const openNewBtn = document.getElementById('preview-open-tab');
+    if (openNewBtn) openNewBtn.href = url;
     modal.classList.remove('hidden');
 
     // Reset Zoom
@@ -2778,6 +3045,7 @@ function applyZoom() {
 window.closeSuccessModal = function () {
     const modal = document.getElementById('success-modal');
     const content = document.getElementById('success-modal-content');
+    if (!modal || !content) return;
     modal.classList.remove('opacity-100');
     modal.classList.add('opacity-0');
     content.classList.remove('scale-100');
@@ -2788,6 +3056,7 @@ window.closeSuccessModal = function () {
 function showSuccessModal() {
     const modal = document.getElementById('success-modal');
     const content = document.getElementById('success-modal-content');
+    if (!modal || !content) return;
     modal.classList.remove('hidden');
     // Small delay to allow display:block to apply before opacity transition
     setTimeout(() => {
@@ -2874,206 +3143,31 @@ async function convertImgToPdfBuffer(file) {
 }
 
 
-// --- LOGIC: UNIVERSAL MERGER (UPDATED LOGIC) ---
-/**
- * Initializes the Universal Visual Merger.
- * Combines functionality of PDF Arranger with Multi-File Upload.
- */
+async function loadStudioModule() {
+    if (window.ArticlarityStudio) return window.ArticlarityStudio;
+    const isFile = window.location.protocol === 'file:';
+    const prefix = isFile && document.querySelector('script[src*="../script.js"]') ? '../' : (isFile ? '' : '/');
+    const load = (src) => new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error('Failed to load ' + src));
+        document.head.appendChild(s);
+    });
+    if (!window.ArticlarityPptEngine) await load(prefix + 'assets/ppt-engine.js');
+    if (!window.ArticlarityStudio) await load(prefix + 'assets/merger-arranger.js');
+    return window.ArticlarityStudio;
+}
+
+// --- LOGIC: UNIVERSAL MERGER (CLIENT-SIDE PDF + PPTX/PPT + IMAGES + TEXT) ---
 function initUniversalMerger() {
-    const input = document.getElementById('universal-merger-input');
-    const status = document.getElementById('merger-status');
-    const ui = document.getElementById('merger-ui');
-    const grid = document.getElementById('merger-grid');
-    const mergeBtn = document.getElementById('btn-universal-merge');
-    const downloadLink = document.getElementById('merger-download-link');
-    const countLabel = document.getElementById('merger-page-count');
-
-    let pageItems = []; // { id, file, type, pageIndex (pdf only), thumbData }
-    let pdfCache = new Map(); // File -> Loaded PDFJS Document
-
-    input.addEventListener('change', async (e) => {
-        const files = Array.from(e.target.files);
-        if (files.length === 0) return;
-
-        status.textContent = `Processing ${files.length} files...`;
-        status.classList.remove('hidden');
-        ui.classList.add('hidden');
-
-        try {
-            for (const file of files) {
-                if (file.type === 'application/pdf') {
-                    // Load PDF, get pages
-                    const arrayBuffer = await file.arrayBuffer();
-                    const pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
-                    pdfCache.set(file, pdf); // Cache for rendering if needed
-
-                    for (let i = 1; i <= pdf.numPages; i++) {
-                        const page = await pdf.getPage(i);
-                        const viewport = page.getViewport({ scale: 0.3 });
-                        const canvas = document.createElement('canvas');
-                        const ctx = canvas.getContext('2d');
-                        canvas.width = viewport.width;
-                        canvas.height = viewport.height;
-                        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-
-                        pageItems.push({
-                            id: Date.now() + Math.random(),
-                            type: 'pdf',
-                            file: file,
-                            pageIndex: i - 1, // 0-based for lib
-                            thumbData: canvas.toDataURL()
-                        });
-                    }
-                } else if (file.type.startsWith('image/')) {
-                    // Image
-                    const reader = new FileReader();
-                    const dataUrl = await new Promise(resolve => {
-                        reader.onload = e => resolve(e.target.result);
-                        reader.readAsDataURL(file);
-                    });
-
-                    pageItems.push({
-                        id: Date.now() + Math.random(),
-                        type: 'image',
-                        file: file,
-                        thumbData: dataUrl
-                    });
-                } else if (file.type === 'text/plain') {
-                    pageItems.push({
-                        id: Date.now() + Math.random(),
-                        type: 'text',
-                        file: file,
-                        thumbData: null // TODO: Icon
-                    });
-                }
-            }
-            renderGrid();
-            status.classList.add('hidden');
-            ui.classList.remove('hidden');
-        } catch (err) {
-            console.error(err);
-            status.textContent = "Error processing files: " + err.message;
-        }
-
-        // Reset input to allow adding same files again if needed
-        input.value = '';
-    });
-
-    function renderGrid() {
-        grid.innerHTML = '';
-        countLabel.textContent = pageItems.length;
-
-        pageItems.forEach((item, index) => {
-            const card = document.createElement('div');
-            card.className = "relative bg-white dark:bg-slate-800 p-2 border rounded-xl shadow-sm hover:shadow-md transition-all group";
-
-            let content;
-            if (item.type === 'text') {
-                content = `<div class="aspect-[3/4] flex items-center justify-center bg-gray-50 dark:bg-slate-900 border rounded text-gray-500 dark:text-slate-400 font-mono text-xs p-2 overflow-hidden text-center">${item.file.name}</div>`;
-            } else {
-                content = `<img src="${item.thumbData}" class="w-full aspect-[3/4] object-contain border rounded bg-gray-100 mb-2">`;
-            }
-
-            card.innerHTML = content + `
-                <div class="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button class="bg-red-50 dark:bg-red-900/200 text-white w-6 h-6 rounded-full flex items-center justify-center shadow-sm hover:bg-red-600" onclick="window.deletePageItem(${index})">&times;</button>
-                </div>
-                <div class="flex justify-between items-center text-xs text-gray-400 mt-1">
-                    <span>${index + 1}</span>
-                    <div class="flex gap-1">
-                        <button class="hover:text-blue-600 dark:text-blue-400" onclick="window.movePageItem(${index}, -1)" ${index === 0 ? 'disabled' : ''}>&larr;</button>
-                        <button class="hover:text-blue-600 dark:text-blue-400" onclick="window.movePageItem(${index}, 1)" ${index === pageItems.length - 1 ? 'disabled' : ''}>&rarr;</button>
-                    </div>
-                </div>
-            `;
-            grid.appendChild(card);
-        });
+    if (window.ArticlarityStudio) {
+        window.ArticlarityStudio.initUniversalMerger();
+        return;
     }
-
-    // Expose helpers globally for inline onclicks
-    window.deletePageItem = (index) => {
-        pageItems.splice(index, 1);
-        renderGrid();
-    };
-    window.movePageItem = (index, dir) => {
-        if (dir === -1 && index > 0) {
-            [pageItems[index], pageItems[index - 1]] = [pageItems[index - 1], pageItems[index]];
-        } else if (dir === 1 && index < pageItems.length - 1) {
-            [pageItems[index], pageItems[index + 1]] = [pageItems[index + 1], pageItems[index]];
-        }
-        renderGrid();
-    };
-
-    mergeBtn.addEventListener('click', async () => {
-        if (pageItems.length === 0) return alert("Add some files first!");
-
-        mergeBtn.innerText = "Generating PDF...";
-        mergeBtn.disabled = true;
-
-        try {
-            const mergedPdf = await PDFLib.PDFDocument.create();
-
-            // Optimization: we could group by file, but standard loop is fine for client-side
-            for (const item of pageItems) {
-                if (item.type === 'pdf') {
-                    // We need to load the PDFLib document. 
-                    // Optimization: Cache PDFLib docs?
-                    const arrayBuffer = await item.file.arrayBuffer();
-                    const srcDoc = await PDFLib.PDFDocument.load(arrayBuffer);
-                    const [copiedPage] = await mergedPdf.copyPages(srcDoc, [item.pageIndex]);
-                    mergedPdf.addPage(copiedPage);
-                } else if (item.type === 'image') {
-                    const arrayBuffer = await item.file.arrayBuffer();
-                    let img;
-                    if (item.file.type === 'image/jpeg') img = await mergedPdf.embedJpg(arrayBuffer);
-                    else img = await mergedPdf.embedPng(arrayBuffer); // Assume PNG fallback
-
-                    const page = mergedPdf.addPage([img.width, img.height]);
-                    page.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
-
-                    // Auto scale to A4? The user didn't ask, but we should probably keep original size for best quality
-                } else if (item.type === 'text') {
-                    // Simple text render
-                    const text = await item.file.text();
-                    const page = mergedPdf.addPage(PDFLib.PageSizes.A4);
-                    const font = await mergedPdf.embedFont(PDFLib.StandardFonts.Helvetica);
-                    const fontSize = 12;
-                    const { height } = page.getSize();
-
-                    page.drawText(text.substring(0, 2000), { // Limit text to fitting on one page roughly
-                        x: 50,
-                        y: height - 50,
-                        size: fontSize,
-                        font: font,
-                        maxWidth: page.getWidth() - 100,
-                        lineHeight: 14
-                    });
-                }
-            }
-
-            const pdfBytes = await mergedPdf.save();
-            const blob = new Blob([pdfBytes], { type: 'application/pdf' });
-            const url = URL.createObjectURL(blob);
-
-            downloadLink.href = url;
-            downloadLink.classList.remove('hidden');
-
-            // Also enable preview
-            showPreview(url);
-
-            mergeBtn.innerText = "Merge Again";
-
-            // Trigger Success Modal
-            setTimeout(showSuccessModal, 1500);
-
-        } catch (e) {
-            console.error(e);
-            alert("Error merging: " + e.message);
-        } finally {
-            mergeBtn.disabled = false;
-        }
-    });
-
+    loadStudioModule()
+        .then((studio) => studio.initUniversalMerger())
+        .catch((err) => console.error('Studio init error:', err));
 }
 
 
@@ -3777,157 +3871,13 @@ if (saveBtn) {
 // --- NEW TOOLS LOGIC ---
 
 function initPdfArranger() {
-    const input = document.getElementById('arranger-input');
-    const grid = document.getElementById('arranger-grid');
-    const ui = document.getElementById('arranger-ui');
-    const status = document.getElementById('arranger-status');
-    const saveBtn = document.getElementById('btn-save-arranger');
-
-    let currentFile = null;
-    let pageOrder = []; // Array of { originalIndex: number, thumbnail: string }
-    let pdfDoc = null;
-
-    input.addEventListener('change', async (e) => {
-        const file = e.target.files[0];
-        if (!file || file.type !== 'application/pdf') return;
-        currentFile = file;
-
-        ui.classList.add('hidden');
-        status.textContent = 'Loading and rendering pages... this may take a moment.';
-        status.classList.remove('hidden');
-        grid.innerHTML = '';
-        pageOrder = [];
-
-        try {
-            const arrayBuffer = await file.arrayBuffer();
-            pdfDoc = await pdfjsLib.getDocument(arrayBuffer).promise;
-            const numPages = pdfDoc.numPages;
-
-            for (let i = 1; i <= numPages; i++) {
-                const page = await pdfDoc.getPage(i);
-                const viewport = page.getViewport({ scale: 0.3 }); // Small thumbnail
-                const canvas = document.createElement('canvas');
-                const ctx = canvas.getContext('2d');
-                canvas.width = viewport.width;
-                canvas.height = viewport.height;
-
-                await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-
-                pageOrder.push({
-                    originalIndex: i - 1, // 0-based for pdf-lib
-                    displayNum: i,
-                    thumbData: canvas.toDataURL()
-                });
-            }
-            renderGrid();
-            status.classList.add('hidden');
-            ui.classList.remove('hidden');
-
-        } catch (err) {
-            console.error(err);
-            status.textContent = "Error loading PDF.";
-        }
-    });
-
-    function renderGrid() {
-        grid.innerHTML = '';
-        pageOrder.forEach((item, index) => {
-            const card = document.createElement('div');
-            card.className = "relative bg-white dark:bg-slate-800 p-2 border rounded shadow group hover:shadow-md transition-shadow";
-
-            // Image
-            const img = document.createElement('img');
-            img.src = item.thumbData;
-            img.className = "w-full border mb-2";
-
-            // Page Number Label
-            const pgNum = document.createElement('div');
-            pgNum.textContent = `Page ${item.displayNum}`;
-            pgNum.className = "text-xs text-center font-bold text-gray-500 dark:text-slate-400 mb-2";
-
-            // Controls
-            const controls = document.createElement('div');
-            controls.className = "flex justify-between items-center bg-gray-100 rounded p-1";
-
-            // Left Btn
-            const leftBtn = document.createElement('button');
-            leftBtn.innerHTML = "&larr;";
-            leftBtn.className = "px-2 py-1 text-gray-600 dark:text-slate-300 hover:text-blue-600 dark:text-blue-400 hover:bg-blue-100 rounded disabled:opacity-30";
-            leftBtn.disabled = index === 0;
-            leftBtn.onclick = () => movePage(index, -1);
-
-            // Right Btn
-            const rightBtn = document.createElement('button');
-            rightBtn.innerHTML = "&rarr;";
-            rightBtn.className = "px-2 py-1 text-gray-600 dark:text-slate-300 hover:text-blue-600 dark:text-blue-400 hover:bg-blue-100 rounded disabled:opacity-30";
-            rightBtn.disabled = index === pageOrder.length - 1;
-            rightBtn.onclick = () => movePage(index, 1);
-
-            // Delete Btn
-            const delBtn = document.createElement('button');
-            delBtn.innerHTML = "&times;";
-            delBtn.className = "px-2 py-1 text-red-500 hover:bg-red-100 rounded font-bold";
-            delBtn.onclick = () => deletePage(index);
-
-            controls.appendChild(leftBtn);
-            controls.appendChild(delBtn);
-            controls.appendChild(rightBtn);
-
-            card.appendChild(img);
-            card.appendChild(pgNum);
-            card.appendChild(controls);
-            grid.appendChild(card);
-        });
+    if (window.ArticlarityStudio) {
+        window.ArticlarityStudio.initPdfArranger();
+        return;
     }
-
-    function movePage(index, direction) {
-        if (direction === -1 && index > 0) {
-            [pageOrder[index], pageOrder[index - 1]] = [pageOrder[index - 1], pageOrder[index]];
-        } else if (direction === 1 && index < pageOrder.length - 1) {
-            [pageOrder[index], pageOrder[index + 1]] = [pageOrder[index + 1], pageOrder[index]];
-        }
-        renderGrid();
-    }
-
-    function deletePage(index) {
-        if (confirm(`Remove Page ${pageOrder[index].displayNum}?`)) {
-            pageOrder.splice(index, 1);
-            renderGrid();
-        }
-    }
-
-    saveBtn.addEventListener('click', async () => {
-        if (pageOrder.length === 0) return alert("All pages removed!");
-
-        saveBtn.innerText = "Saving...";
-        try {
-            const arrayBuffer = await currentFile.arrayBuffer();
-            const srcDoc = await PDFLib.PDFDocument.load(arrayBuffer);
-            const newDoc = await PDFLib.PDFDocument.create();
-
-            const indicesToCopy = pageOrder.map(p => p.originalIndex);
-            const copiedPages = await newDoc.copyPages(srcDoc, indicesToCopy);
-
-            copiedPages.forEach(p => newDoc.addPage(p));
-
-            const pdfBytes = await newDoc.save();
-            const blob = new Blob([pdfBytes], { type: 'application/pdf' });
-            const url = URL.createObjectURL(blob);
-
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = "arranged_" + currentFile.name;
-            a.click();
-
-        } catch (e) {
-            console.error(e);
-            alert("Error saving PDF.");
-        }
-        saveBtn.innerText = "Save & Download PDF";
-
-        // Trigger Success Modal
-        setTimeout(showSuccessModal, 1500);
-    });
+    loadStudioModule()
+        .then((studio) => studio.initPdfArranger())
+        .catch((err) => console.error('Studio arranger init error:', err));
 }
 
 function initWatermark() {

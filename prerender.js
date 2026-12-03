@@ -42,9 +42,9 @@ const ROUTES = [
     {
         path: '/file-merger',
         name: 'file-merger',
-        title: 'Universal File Merger — Combine PDF, Images & Text',
-        description: 'Merge PDF, JPG, TXT and image files into one document. Offline file combining tool. Fast, free & privacy protected.',
-        keywords: 'merge files, pdf and jpg merger, combine images, file combiner tool, merge pdf pages'
+        title: 'Universal File Merger — Merge PDF, PPTX, PPT, Images & Text Free | Articlarity',
+        description: 'Merge PowerPoint (PPTX & PPT), PDF, JPG, PNG, WebP, and TXT files into one PDF or PPTX deck 100% client-side in your browser. Reorder, rotate, duplicate pages visually with zero uploads.',
+        keywords: 'merge pptx and pdf, combine powerpoint and pdf, ppt to pdf merger, universal file merger, merge pdf pptx images online, client side pdf merger'
     },
     {
         path: '/pdf-splitter',
@@ -77,9 +77,9 @@ const ROUTES = [
     {
         path: '/pdf-arranger',
         name: 'pdf-arranger',
-        title: 'PDF Arranger — Reorder, Delete & Rotate Pages',
-        description: 'Visually rearrange PDF pages with drag & drop. Delete or rotate pages offline. Perfect for document organization.',
-        keywords: 'reorder pdf pages, remove pdf pages, rotate pdf, rearrange files, pdf editor page'
+        title: 'PDF & PPTX Arranger — Reorder, Rotate & Delete PDF Pages or PowerPoint Slides | Articlarity',
+        description: 'Visually reorder, rotate, duplicate, or delete PDF pages and PowerPoint (.pptx, .ppt) slides 100% client-side in your browser. Export lossless PPTX or searchable PDF.',
+        keywords: 'pdf arranger, pptx arranger, reorder powerpoint slides online, rearrange pdf and pptx pages, delete pptx slides free, rotate pdf pages offline'
     },
     {
         path: '/pdf-watermark',
