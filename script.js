@@ -55,6 +55,7 @@ const dashboardPage = `
             <p class="text-sm text-slate-500 dark:text-slate-400 mt-8 animate-fade-in delay-100">
                 <span class="font-semibold text-slate-700 dark:text-slate-300">Popular Tools:</span> 
                 <a href="/file-merger/" class="text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:hover:text-blue-300 transition-colors mx-1">Universal Merger (PDF & PPTX)</a>, 
+                <a href="/pdf-splitter/" class="text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:hover:text-blue-300 transition-colors mx-1">Universal & PDF Splitter</a>, 
                 <a href="/pdf-arranger/" class="text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:hover:text-blue-300 transition-colors mx-1">PDF & PPTX Arranger</a>, 
                 <a href="/img-to-pdf/" class="text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:hover:text-blue-300 transition-colors mx-1">Image to PDF</a>, 
                 <a href="/pdf-tools/" class="text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:hover:text-blue-300 transition-colors mx-1">Compress PDF</a>, 
@@ -72,7 +73,7 @@ const dashboardPage = `
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     ${createToolCard('Universal Merger', 'Combine PDF, PPTX, PPT, Images & Text locally into PDF or PPTX.', '/file-merger/', '🧩', 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400', 'border-red-100 hover:border-red-300')}
-                    ${createToolCard('PDF Splitter', 'Extract pages or split into custom ranges.', '/pdf-splitter', '✂️', 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400', 'border-red-100 hover:border-red-300')}
+                    ${createToolCard('Universal & PDF Splitter', 'Split PDF, PPTX/PPT slides, Images (grid), CSV/Text, ZIP & any binary file locally.', '/pdf-splitter/', '✂️', 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400', 'border-red-100 hover:border-red-300')}
                     ${createToolCard('Img to PDF', 'Convert JPG, PNG, etc., to a single PDF.', '/img-to-pdf', '📸', 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400', 'border-red-100 hover:border-red-300')}
                     ${createToolCard('PDF Compressor', 'Shrink PDF file size instantly.', '/pdf-tools', '🗜️', 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400', 'border-red-100 hover:border-red-300')}
                     ${createToolCard('PDF & PPTX Arranger', 'Reorder, rotate, duplicate & delete PDF pages or PPT/PPTX slides.', '/pdf-arranger/', '📑', 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400', 'border-red-100 hover:border-red-300')}
@@ -565,359 +566,369 @@ const imgToPdfPage = `
     </div>
 `;
 
-// 4. PDF SPLITTER
-/* ==========================================================================
-   PDF Splitter — client-side only (pdf-lib + JSZip, loaded from CDN on use)
-   Fixed: mode toggle wasn't wired up, and #btn-split had no click handler
-   at all, so nothing happened when a user picked a mode or hit "Split PDF".
-   Added: "Split into Equal Parts" and "Remove Specific Pages" modes.
-   ========================================================================== */
-
+// 4. UNIVERSAL FILE & PDF SPLITTER (100% CLIENT-SIDE)
 const pdfSplitterPage = `
-    <div class="max-w-4xl mx-auto bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg">
+    <div class="max-w-7xl mx-auto bg-white dark:bg-slate-800 p-4 sm:p-6 lg:p-8 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700">
         
-        <div class="mb-12">
-            <h1 class="text-3xl font-bold mb-4 text-gray-900 dark:text-white border-b pb-4">PDF Splitter</h1>
-            <p class="text-lg text-gray-600 dark:text-slate-300 mb-8 max-w-2xl">
-                Split a large PDF document into separate pages or extract specific page ranges (e.g., Pages 1-5). 
-                Save only what you need and discard the rest.
+        <div class="mb-6 sm:mb-8">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800">
+                    🔒 100% Client-Side JS • Zero Server Uploads
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                    ✨ PDF • PPTX/PPT • Images • CSV/Text • ZIP • Any File
+                </span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-3 text-slate-900 dark:text-white tracking-tight">
+                Universal File &amp; PDF Splitter — Split PDF, PPTX Slides, Images, CSV &amp; Any File
+            </h1>
+            <p class="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+                Visually extract PDF pages or PowerPoint slides, split by max MB size, slice high-res images into grids or posters, split massive CSV/text logs while keeping headers, or split and rejoin any large binary file privately in your browser.
             </p>
+        </div>
+
+        <div class="bg-slate-50 dark:bg-slate-900/60 p-3 sm:p-5 lg:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-10 space-y-5">
             
-            <div class="bg-red-50 dark:bg-red-900/20 p-6 rounded-2xl border border-red-100">
-                <input type="file" id="split-input" accept=".pdf" class="block w-full text-sm text-slate-500 dark:text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-white dark:bg-slate-800 file:text-red-700 hover:file:bg-red-100 mb-6 cursor-pointer shadow-sm">
+            <!-- Dropzone -->
+            <label id="split-dropzone" for="split-input"
+                class="cursor-pointer bg-white dark:bg-slate-800 border-2 border-dashed border-red-400 dark:border-red-500/70 hover:bg-red-50/60 dark:hover:bg-red-900/20 rounded-2xl flex flex-col items-center justify-center p-6 sm:p-10 transition-all group shadow-sm hover:shadow-md min-h-[175px] text-center">
+                <span class="text-4xl sm:text-5xl mb-3 group-hover:scale-110 transition-transform">✂️</span>
+                <span class="font-extrabold text-lg sm:text-xl text-slate-800 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400">
+                    Tap or Drag &amp; Drop Any File to Split
+                </span>
+                <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-xl">
+                    <strong>PDF</strong> • <strong>PPTX / PPT</strong> • <strong>JPG / PNG / WebP</strong> • <strong>TXT / CSV / MD / JSON / LOG</strong> • <strong>ZIP</strong> • <strong>Any Binary File</strong>
+                </span>
+                <span class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 text-white text-xs sm:text-sm font-bold shadow-sm group-hover:bg-red-700 transition-colors">
+                    + Select File from Device
+                </span>
+                <input type="file" id="split-input" accept="*/*" class="hidden">
+            </label>
+
+            <!-- Rejoin Binary Parts Bar -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white dark:bg-slate-800 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                <span class="text-slate-600 dark:text-slate-300 font-medium">
+                    🧩 Have <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 font-mono">.part001</code> chunks from a binary split? Rejoin them locally:
+                </span>
+                <label class="cursor-pointer shrink-0 px-3.5 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-700 text-white font-bold text-xs hover:bg-slate-800 transition-colors">
+                    Select Parts to Rejoin
+                    <input type="file" id="split-rejoin-input" multiple class="hidden">
+                </label>
+            </div>
+
+            <!-- Progress Indicator -->
+            <div id="split-status" class="hidden p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-xl">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-red-800 dark:text-red-200 mb-2">
+                    <span id="split-status-text">Analyzing file locally...</span>
+                </div>
+                <div class="w-full h-2.5 bg-red-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div id="split-progress-bar" class="h-full bg-gradient-to-r from-red-600 to-orange-500 transition-all duration-200" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <!-- Workspace -->
+            <div id="split-workspace" class="hidden space-y-5">
                 
-                <div class="grid md:grid-cols-2 gap-6 bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm">
-                    <div>
-                        <label class="font-bold flex items-center gap-2 mb-2">
-                            <input type="radio" name="split-mode" value="all" checked class="accent-red-600 w-5 h-5"> 
-                            Extract All Pages
-                        </label>
-                        <p class="text-xs text-gray-500 dark:text-slate-400 ml-7">Creates a ZIP file containing every single page as a separate PDF.</p>
+                <!-- File Info Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <div class="min-w-0">
+                        <h2 id="split-file-name" class="font-extrabold text-slate-800 dark:text-white text-base sm:text-lg truncate">document.pdf</h2>
+                        <p id="split-file-meta" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5"></p>
                     </div>
-                    <div>
-                        <label class="font-bold flex items-center gap-2 mb-2">
-                            <input type="radio" name="split-mode" value="range" class="accent-red-600 w-5 h-5"> 
-                            Extract Range
-                        </label>
-                        <input id="split-range" placeholder="e.g. 1-5, 8, 10-12" class="w-full border-2 border-gray-200 dark:border-slate-700 p-2 rounded-lg ml-7 mt-1 focus:border-red-500 outline-none" disabled>
+                    <button type="button" id="btn-split-reset"
+                        class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-red-50 hover:text-red-600 text-xs font-bold transition-colors">
+                        ↺ Choose Another File
+                    </button>
+                </div>
+
+                <!-- PANEL 1: PDF / PPTX / PPT VISUAL SPLITTER -->
+                <div id="split-panel-visual" class="hidden space-y-5">
+                    <div class="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div>
+                                <label for="split-visual-mode" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Split Method</label>
+                                <select id="split-visual-mode" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-semibold outline-none focus:ring-2 focus:ring-red-500">
+                                    <option value="range">Extract Custom Pages / Ranges</option>
+                                    <option value="all">Explode Every Page / Slide (ZIP)</option>
+                                    <option value="chunk">Split into Equal N-Page Parts (ZIP)</option>
+                                    <option value="maxsize">Split Under Max Size (MB) [PDF]</option>
+                                    <option value="delete">Remove Specific Pages &amp; Keep Rest</option>
+                                    <option value="odd_even">Separate Odd &amp; Even Pages (ZIP)</option>
+                                </select>
+                            </div>
+
+                            <div id="split-range-wrap">
+                                <label for="split-range" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Pages / Ranges (e.g. 1-3, 5, 8-END)</label>
+                                <input id="split-range" type="text" placeholder="e.g. 1-3, 5, 8-END"
+                                    class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-500">
+                            </div>
+
+                            <div id="split-chunk-wrap" class="hidden">
+                                <label for="split-chunk-size" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Pages / Slides per File</label>
+                                <input id="split-chunk-size" type="number" min="1" value="2"
+                                    class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-500">
+                            </div>
+
+                            <div id="split-max-mb-wrap" class="hidden">
+                                <label for="split-max-mb" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Max Size per PDF (MB)</label>
+                                <input id="split-max-mb" type="number" min="0.1" step="0.5" value="2"
+                                    class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-red-500">
+                            </div>
+
+                            <div>
+                                <label for="split-output-format" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Output Format</label>
+                                <select id="split-output-format" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-semibold outline-none focus:ring-2 focus:ring-red-500">
+                                    <option value="pdf">PDF Document (.pdf)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="split-group-range-wrap" class="pt-1">
+                            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">
+                                <input type="checkbox" id="split-range-separate" class="rounded text-red-600 focus:ring-red-500">
+                                Save each comma-separated range as its own separate file inside a ZIP
+                            </label>
+                        </div>
                     </div>
-                    <div>
-                        <label class="font-bold flex items-center gap-2 mb-2">
-                            <input type="radio" name="split-mode" value="chunk" class="accent-red-600 w-5 h-5"> 
-                            Split into Equal Parts
-                        </label>
-                        <input id="split-chunk-size" type="number" min="1" placeholder="Pages per file, e.g. 10" class="w-full border-2 border-gray-200 dark:border-slate-700 p-2 rounded-lg ml-7 mt-1 focus:border-red-500 outline-none" disabled>
+
+                    <!-- Quick Selection Presets -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-800 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+                        <span class="font-bold text-slate-700 dark:text-slate-200">
+                            Tap thumbnails to select: <span id="split-visual-sel-count" class="text-red-600 dark:text-red-400">0</span> / <span id="split-visual-total-count">0</span>
+                        </span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" id="btn-split-sel-all" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 font-semibold hover:bg-red-50 dark:hover:bg-slate-600">All</button>
+                            <button type="button" id="btn-split-sel-odd" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 font-semibold hover:bg-red-50 dark:hover:bg-slate-600">Odd</button>
+                            <button type="button" id="btn-split-sel-even" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 font-semibold hover:bg-red-50 dark:hover:bg-slate-600">Even</button>
+                            <button type="button" id="btn-split-sel-half1" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 font-semibold hover:bg-red-50 dark:hover:bg-slate-600">1st Half</button>
+                            <button type="button" id="btn-split-sel-half2" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 font-semibold hover:bg-red-50 dark:hover:bg-slate-600">2nd Half</button>
+                            <button type="button" id="btn-split-sel-none" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 font-semibold hover:bg-red-50 dark:hover:bg-slate-600">Clear</button>
+                        </div>
                     </div>
-                    <div>
-                        <label class="font-bold flex items-center gap-2 mb-2">
-                            <input type="radio" name="split-mode" value="delete" class="accent-red-600 w-5 h-5"> 
-                            Remove Specific Pages
-                        </label>
-                        <input id="split-delete-pages" placeholder="e.g. 2, 7-9" class="w-full border-2 border-gray-200 dark:border-slate-700 p-2 rounded-lg ml-7 mt-1 focus:border-red-500 outline-none" disabled>
+
+                    <!-- Visual Grid -->
+                    <div id="split-visual-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
+                        <!-- Page / Slide Thumbnails -->
                     </div>
                 </div>
-                <div id="split-status" class="hidden mt-4 text-center font-bold text-red-600 dark:text-red-400 animate-pulse">Processing split...</div>
-                <button id="btn-split" class="w-full mt-6 bg-red-600 text-white py-4 rounded-xl font-bold text-xl hover:bg-red-700 shadow-lg shadow-red-600/20 transition-all hover:scale-[1.01]">
-                    Split PDF ✂️
+
+                <!-- PANEL 2: IMAGE GRID / POSTER SLICER -->
+                <div id="split-panel-image" class="hidden bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-slate-800 dark:text-white text-sm sm:text-base">🖼️ Image Grid, Carousel &amp; Poster Tile Slicer</h3>
+                        <div class="flex flex-wrap gap-1.5 text-xs">
+                            <button type="button" data-img-preset="1x3" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 font-semibold hover:bg-red-50">1×3 Carousel</button>
+                            <button type="button" data-img-preset="2x2" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 font-semibold hover:bg-red-50">2×2 Grid</button>
+                            <button type="button" data-img-preset="3x3" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 font-semibold hover:bg-red-50">3×3 Instagram</button>
+                            <button type="button" data-img-preset="4x4" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 font-semibold hover:bg-red-50">4×4 Poster</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div>
+                            <label for="split-img-rows" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Rows</label>
+                            <input id="split-img-rows" type="number" min="1" max="12" value="2" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900">
+                        </div>
+                        <div>
+                            <label for="split-img-cols" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Columns</label>
+                            <input id="split-img-cols" type="number" min="1" max="12" value="2" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900">
+                        </div>
+                        <div>
+                            <label for="split-img-overlap" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Print Overlap (%)</label>
+                            <input id="split-img-overlap" type="number" min="0" max="20" value="0" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900">
+                        </div>
+                        <div>
+                            <label for="split-img-format" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Export As</label>
+                            <select id="split-img-format" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 font-semibold">
+                                <option value="png">PNG Tiles (ZIP)</option>
+                                <option value="jpg">JPG Tiles (ZIP)</option>
+                                <option value="pdf">Printable Poster PDF</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="bg-slate-100 dark:bg-slate-900 p-3 rounded-xl flex justify-center overflow-auto">
+                        <canvas id="split-image-canvas" class="max-w-full rounded-lg shadow"></canvas>
+                    </div>
+                </div>
+
+                <!-- PANEL 3: TEXT / CSV / MARKDOWN / LOG SPLITTER -->
+                <div id="split-panel-text" class="hidden bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-slate-800 dark:text-white text-sm sm:text-base">📝 Text, CSV &amp; Log File Splitter</h3>
+                        <span id="split-text-stats" class="text-xs font-bold text-blue-600 dark:text-blue-400"></span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="split-text-mode" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Split Rule</label>
+                            <select id="split-text-mode" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 font-semibold">
+                                <option value="lines">Every N Lines / Rows</option>
+                                <option value="parts">Split into N Equal Files</option>
+                                <option value="size">Max File Size (KB)</option>
+                                <option value="delimiter">Split by Pattern / Regex / Heading</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label id="split-text-param-label" for="split-text-param" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Lines / Rows per File</label>
+                            <input id="split-text-param" type="number" value="500" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900">
+                        </div>
+                    </div>
+                    <div id="split-text-csv-wrap" class="hidden">
+                        <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+                            <input type="checkbox" id="split-text-csv-header" checked class="rounded text-red-600">
+                            Repeat CSV/TSV header row at the top of every split file
+                        </label>
+                    </div>
+                    <pre id="split-text-preview" class="text-xs font-mono bg-slate-50 dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700 max-h-40 overflow-auto text-slate-700 dark:text-slate-300"></pre>
+                </div>
+
+                <!-- PANEL 4: ZIP ARCHIVE & UNIVERSAL BINARY CHUNKER -->
+                <div id="split-panel-binary" class="hidden bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-slate-800 dark:text-white text-sm sm:text-base">📦 Universal Binary &amp; Archive Splitter</h3>
+                        <span id="split-binary-stats" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="split-binary-mode" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Split Action</label>
+                            <select id="split-binary-mode" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 font-semibold">
+                                <option value="size">Split by Max Part Size (MB)</option>
+                                <option value="parts">Split into N Equal Binary Parts</option>
+                            </select>
+                        </div>
+                        <div id="split-binary-param-wrap">
+                            <label id="split-binary-param-label" for="split-binary-param" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Max Part Size (MB)</label>
+                            <input id="split-binary-param" type="number" min="0.01" step="0.5" value="5" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900">
+                        </div>
+                    </div>
+                    <div id="split-zip-list-wrap" class="hidden space-y-2">
+                        <p class="text-xs font-bold text-slate-600 dark:text-slate-300">Select ZIP entries to keep when extracting:</p>
+                        <div id="split-zip-list" class="max-h-52 overflow-y-auto border border-slate-200 dark:border-slate-700 rounded-xl p-2 bg-slate-50 dark:bg-slate-900 space-y-1"></div>
+                    </div>
+                </div>
+
+                <!-- Primary Action Button -->
+                <button type="button" id="btn-split"
+                    class="w-full bg-gradient-to-r from-red-600 to-orange-600 text-white py-3.5 sm:py-4 rounded-xl font-extrabold text-base sm:text-lg hover:shadow-lg transition-all shadow-red-600/25 disabled:opacity-50">
+                    Split &amp; Download ✂️
                 </button>
+
+                <!-- Download Ready Banner -->
+                <div id="split-download-box" class="hidden p-4 sm:p-5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <p class="font-extrabold text-emerald-800 dark:text-emerald-200 text-base">✅ Split complete!</p>
+                        <p id="split-download-meta" class="text-xs sm:text-sm text-emerald-700 dark:text-emerald-300 mt-0.5"></p>
+                    </div>
+                    <div class="flex w-full sm:w-auto gap-2">
+                        <button type="button" id="btn-split-preview" class="hidden flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 font-bold text-sm hover:bg-emerald-100">👁️ Preview</button>
+                        <a id="split-download-link" href="#" download="split_output"
+                            class="flex-1 sm:flex-none text-center px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 shadow-sm">
+                            ⬇ Download
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile Sticky Split CTA -->
+                <div class="sm:hidden sticky bottom-3 z-30">
+                    <button type="button" id="btn-split-sticky"
+                        class="w-full bg-red-600 text-white py-3.5 rounded-2xl font-extrabold text-base shadow-xl shadow-red-600/30 active:scale-95 transition-transform">
+                        Split &amp; Download ✂️
+                    </button>
+                </div>
             </div>
         </div>
+
         <!-- SEO Content -->
-        <article class="prose prose-slate max-w-none">
-            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Use Cases</h3>
-            <ul class="list-disc pl-5 space-y-2 text-slate-700 dark:text-slate-300 mb-8">
-                <li><strong>Legal:</strong> Extract specific contract pages.</li>
-                <li><strong>Books:</strong> Split a large ebook into chapters.</li>
-                <li><strong>Invoices:</strong> Separate bulk invoices into individual files.</li>
-                <li><strong>Reports:</strong> Break a long report into equal-sized handouts.</li>
-                <li><strong>Cleanup:</strong> Remove blank, duplicate, or unwanted pages before sharing a PDF.</li>
-            </ul>
-            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Methods</h3>
-             <div class="grid md:grid-cols-2 gap-4 mb-8">
-                <div class="bg-gray-50 dark:bg-slate-900 p-4 rounded-lg">
-                    <h4 class="font-bold text-red-700">Explode</h4>
-                    <p class="text-sm">Turn a 10-page PDF into 10 separate files instantly.</p>
-                </div>
-                <div class="bg-gray-50 dark:bg-slate-900 p-4 rounded-lg">
-                    <h4 class="font-bold text-red-700">Custom Extract</h4>
-                    <p class="text-sm">Pick specific pages like "1,3,5" to create a new summarized PDF.</p>
-                </div>
-                <div class="bg-gray-50 dark:bg-slate-900 p-4 rounded-lg">
-                    <h4 class="font-bold text-red-700">Equal Parts</h4>
-                    <p class="text-sm">Automatically cut a long PDF into fixed-size chunks, e.g. every 10 pages, packaged as a ZIP.</p>
-                </div>
-                <div class="bg-gray-50 dark:bg-slate-900 p-4 rounded-lg">
-                    <h4 class="font-bold text-red-700">Remove Pages</h4>
-                    <p class="text-sm">Delete unwanted pages like "2, 7-9" and keep everything else as one clean PDF.</p>
-                </div>
-            </div>
-            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">FAQ</h3>
-            <div class="space-y-4">
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Can I extract a single page?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Yes. Choose 'Extract Range' and simply type the page number (e.g., '5') to save just that page.
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            How do I split every page into a separate file?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Select the 'Extract All Pages' option. This will save every page of your PDF as an individual file (downloaded as a ZIP).
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Can I extract multiple ranges?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Yes. Ranges like '1-3, 5, 8-10' are supported to create a custom PDF from selected parts.
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Is the metadata preserved?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Yes, the title and author properties of the original PDF are generally preserved in the extracted files.
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Is it fast for large files?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Extremely fast. It cuts the PDF structurally without re-rendering, so even large books split in seconds.
-        </div>
-    </details>
+        <article class="prose prose-slate dark:prose-invert max-w-none space-y-8">
+            <section>
+                <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Why Use Articlarity’s Universal &amp; PDF Splitter?</h2>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Unlike basic PDF splitters that only cut pages blindly by number, Articlarity lets you visually inspect thumbnails, split PDFs under strict portal MB size limits, extract PowerPoint (.pptx and .ppt) slides losslessly, slice high-resolution banners or panoramas into printable tiles or social carousels, break huge CSV files while preserving column headers, and chunk any binary file with SHA-256 integrity checks—all 100% locally in JavaScript.
+                </p>
+            </section>
 
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Can I split a PDF into equal-sized parts automatically?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Yes. Choose 'Split into Equal Parts' and enter how many pages you want per file, e.g. 10. A 100-page PDF becomes 10 files of 10 pages each, packaged as a ZIP.
-        </div>
-    </details>
+            <section class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">📄 Visual &amp; Target-MB PDF Split</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Pick thumbnails by tap, extract custom ranges, separate odd/even pages, or automatically split oversized PDFs under 2 MB or 5 MB limits.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">📊 PPTX, Images &amp; CSV Ready</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Split PowerPoint presentations into standalone .pptx decks or PDFs, slice images into NxM grids, and split CSVs keeping headers intact.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">📦 Any File Chunker &amp; Rejoiner</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Split ZIPs by selected entries or slice any large binary file into verified chunks—and rejoin .part files offline anytime.</p>
+                </div>
+            </section>
 
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Can I delete specific pages instead of extracting them?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Yes. Choose 'Remove Specific Pages' and enter the pages or ranges you want gone, e.g. '2, 7-9'. Everything else is kept and saved as a single PDF.
-        </div>
-    </details>
-            </div>
-            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-500 dark:text-slate-400">
-                <p>This tool is optimized for students, teachers, professionals, and daily computer users. It works on laptops, mobile browsers, and tablets without installation. All processing happens inside your browser for maximum speed and privacy.</p>
-            </div>
+            <section>
+                <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-3">
+                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer">
+                        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center">
+                            Can I split PowerPoint (PPTX/PPT), CSV, Images, and ZIP files too?
+                            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                        </summary>
+                        <div class="p-4 pt-0 text-sm text-slate-600 dark:text-slate-400">
+                            Yes! Upload any file type—PDFs, PPTX/PPT presentations, JPG/PNG/WebP images, TXT/CSV/JSON/MD logs, ZIP archives, or binary files—and the splitter automatically opens the dedicated client-side splitting workspace for that format.
+                        </div>
+                    </details>
+                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer">
+                        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center">
+                            How does Split Under Max Size (MB) work for PDFs?
+                            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                        </summary>
+                        <div class="p-4 pt-0 text-sm text-slate-600 dark:text-slate-400">
+                            Our client-side binary-search packer measures exact serialized page weights and groups consecutive pages into parts strictly below your chosen MB target (great for email and portal upload caps).
+                        </div>
+                    </details>
+                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer">
+                        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center">
+                            When splitting a CSV file, does it keep the header row?
+                            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                        </summary>
+                        <div class="p-4 pt-0 text-sm text-slate-600 dark:text-slate-400">
+                            Yes. For .csv and .tsv files, the "Repeat CSV/TSV header row" option is enabled automatically so every split file remains a valid spreadsheet.
+                        </div>
+                    </details>
+                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer">
+                        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center">
+                            Are any files uploaded to a server?
+                            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                        </summary>
+                        <div class="p-4 pt-0 text-sm text-slate-600 dark:text-slate-400">
+                            Never. All reading, rendering, splitting, and ZIP packaging run 100% locally inside your browser memory using JavaScript.
+                        </div>
+                    </details>
+                </div>
+            </section>
         </article>
     </div>
 `;
 
-/* ==========================================================================
-   Logic — call initPdfSplitter() once pdfSplitterPage has been inserted
-   into the DOM (e.g. right after you set innerHTML = pdfSplitterPage).
-   Nothing loads from the network until the user actually clicks "Split PDF",
-   so it doesn't cost you anything on initial page load / Core Web Vitals.
-   ========================================================================== */
+async function loadSplitterModule() {
+    if (window.ArticlaritySplitter) return window.ArticlaritySplitter;
+    const isFile = window.location.protocol === 'file:';
+    const prefix = isFile && document.querySelector('script[src*="../script.js"]') ? '../' : (isFile ? '' : '/');
+    const load = (src) => new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error('Failed to load ' + src));
+        document.head.appendChild(s);
+    });
+    if (!window.ArticlarityPptEngine) await load(prefix + 'assets/ppt-engine.js');
+    if (!window.ArticlaritySplitter) await load(prefix + 'assets/splitter-studio.js');
+    return window.ArticlaritySplitter;
+}
 
 function initPdfSplitter() {
-  const CDN_PDFLIB = 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
-  const CDN_JSZIP = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
-
-  function loadScript(src) {
-    return new Promise((resolve, reject) => {
-      if (document.querySelector(`script[src="${src}"]`)) return resolve();
-      const s = document.createElement('script');
-      s.src = src;
-      s.onload = () => resolve();
-      s.onerror = () => reject(new Error('Failed to load ' + src));
-      document.head.appendChild(s);
-    });
-  }
-
-  const fileInput   = document.getElementById('split-input');
-  const modeRadios  = document.querySelectorAll('input[name="split-mode"]');
-  const rangeInput  = document.getElementById('split-range');
-  const chunkInput  = document.getElementById('split-chunk-size');
-  const deleteInput = document.getElementById('split-delete-pages');
-  const statusEl    = document.getElementById('split-status');
-  const btn         = document.getElementById('btn-split');
-
-  if (!fileInput || !btn) return; // page not mounted yet
-
-  let selectedFile = null;
-  fileInput.addEventListener('change', (e) => {
-    selectedFile = e.target.files[0] || null;
-  });
-
-  // FIX: this wiring was missing entirely — inputs never enabled/disabled.
-  function updateModeUI() {
-    const mode = document.querySelector('input[name="split-mode"]:checked').value;
-    rangeInput.disabled  = mode !== 'range';
-    chunkInput.disabled  = mode !== 'chunk';
-    deleteInput.disabled = mode !== 'delete';
-  }
-  modeRadios.forEach(r => r.addEventListener('change', updateModeUI));
-  updateModeUI();
-
-  function setStatus(msg, show = true) {
-    if (!statusEl) return;
-    statusEl.textContent = msg;
-    statusEl.classList.toggle('hidden', !show);
-  }
-
-  // Parses "1-3, 5, 8-10" into a sorted, deduped array of 0-based indices,
-  // silently clipped to the document's actual page count.
-  function parseRanges(rangeStr, pageCount) {
-    const indices = new Set();
-    const parts = rangeStr.split(',').map(p => p.trim()).filter(Boolean);
-    if (parts.length === 0) throw new Error('Please enter at least one page or range.');
-    for (const part of parts) {
-      const m = part.match(/^(\d+)\s*-\s*(\d+)$/);
-      if (m) {
-        let start = parseInt(m[1], 10);
-        let end = parseInt(m[2], 10);
-        if (start > end) [start, end] = [end, start];
-        for (let p = start; p <= end; p++) {
-          if (p >= 1 && p <= pageCount) indices.add(p - 1);
-        }
-      } else if (/^\d+$/.test(part)) {
-        const p = parseInt(part, 10);
-        if (p >= 1 && p <= pageCount) indices.add(p - 1);
-      } else {
-        throw new Error(`Invalid entry: "${part}". Use numbers or ranges like 1-5.`);
-      }
+    if (window.ArticlaritySplitter) {
+        window.ArticlaritySplitter.init();
+        return;
     }
-    if (indices.size === 0) throw new Error('No valid pages found for this document.');
-    return Array.from(indices).sort((a, b) => a - b);
-  }
-
-  function downloadBlob(blob, filename) {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
-  }
-
-  btn.addEventListener('click', async () => {
-    if (!selectedFile) {
-      alert('Please choose a PDF file first.');
-      return;
-    }
-    const mode = document.querySelector('input[name="split-mode"]:checked').value;
-    const baseName = selectedFile.name.replace(/\.pdf$/i, '');
-
-    try {
-      btn.disabled = true;
-      setStatus('Loading PDF engine…');
-      await loadScript(CDN_PDFLIB);
-
-      setStatus('Reading file…');
-      const arrayBuffer = await selectedFile.arrayBuffer();
-      const { PDFDocument } = PDFLib;
-      const srcDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
-      const pageCount = srcDoc.getPageCount();
-
-      if (mode === 'all') {
-        setStatus('Loading ZIP engine…');
-        await loadScript(CDN_JSZIP);
-        const zip = new JSZip();
-        for (let i = 0; i < pageCount; i++) {
-          setStatus(`Splitting page ${i + 1} of ${pageCount}…`);
-          const newDoc = await PDFDocument.create();
-          const [copiedPage] = await newDoc.copyPages(srcDoc, [i]);
-          newDoc.addPage(copiedPage);
-          const bytes = await newDoc.save();
-          zip.file(`${baseName}_page_${i + 1}.pdf`, bytes);
-        }
-        setStatus('Zipping files…');
-        const zipBlob = await zip.generateAsync({ type: 'blob' });
-        downloadBlob(zipBlob, `${baseName}_all_pages.zip`);
-
-      } else if (mode === 'range') {
-        const rangeStr = rangeInput.value.trim();
-        if (!rangeStr) throw new Error('Please enter a page range, e.g. 1-5, 8, 10-12');
-        const indices = parseRanges(rangeStr, pageCount);
-        setStatus('Extracting pages…');
-        const newDoc = await PDFDocument.create();
-        const copiedPages = await newDoc.copyPages(srcDoc, indices);
-        copiedPages.forEach(p => newDoc.addPage(p));
-        const bytes = await newDoc.save();
-        downloadBlob(new Blob([bytes], { type: 'application/pdf' }), `${baseName}_extracted.pdf`);
-
-      } else if (mode === 'chunk') {
-        const chunkSize = parseInt(chunkInput.value, 10);
-        if (!chunkSize || chunkSize < 1) throw new Error('Enter a valid number of pages per file (1 or more).');
-        setStatus('Loading ZIP engine…');
-        await loadScript(CDN_JSZIP);
-        const zip = new JSZip();
-        let fileNum = 1;
-        for (let start = 0; start < pageCount; start += chunkSize) {
-          setStatus(`Building part ${fileNum}…`);
-          const end = Math.min(start + chunkSize, pageCount);
-          const indices = [];
-          for (let i = start; i < end; i++) indices.push(i);
-          const newDoc = await PDFDocument.create();
-          const copiedPages = await newDoc.copyPages(srcDoc, indices);
-          copiedPages.forEach(p => newDoc.addPage(p));
-          const bytes = await newDoc.save();
-          zip.file(`${baseName}_part_${fileNum}.pdf`, bytes);
-          fileNum++;
-        }
-        setStatus('Zipping files…');
-        const zipBlob = await zip.generateAsync({ type: 'blob' });
-        downloadBlob(zipBlob, `${baseName}_split_by_${chunkSize}.zip`);
-
-      } else if (mode === 'delete') {
-        const delStr = deleteInput.value.trim();
-        if (!delStr) throw new Error('Enter the page(s) you want to remove, e.g. 2, 7-9');
-        const toDelete = new Set(parseRanges(delStr, pageCount));
-        const keepIndices = [];
-        for (let i = 0; i < pageCount; i++) {
-          if (!toDelete.has(i)) keepIndices.push(i);
-        }
-        if (keepIndices.length === 0) throw new Error('You cannot remove every page in the document.');
-        setStatus('Removing pages…');
-        const newDoc = await PDFDocument.create();
-        const copiedPages = await newDoc.copyPages(srcDoc, keepIndices);
-        copiedPages.forEach(p => newDoc.addPage(p));
-        const bytes = await newDoc.save();
-        downloadBlob(new Blob([bytes], { type: 'application/pdf' }), `${baseName}_pages_removed.pdf`);
-      }
-
-      setStatus('Done ✅');
-      setTimeout(() => setStatus('', false), 2000);
-
-    } catch (err) {
-      console.error(err);
-      alert('Error: ' + err.message);
-      setStatus('', false);
-    } finally {
-      btn.disabled = false;
-    }
-  });
+    loadSplitterModule()
+        .then((splitter) => splitter.init())
+        .catch((err) => console.error('Splitter init error:', err));
 }
 // ... (Attendance, Compressor, PDF Compressor, Humanizer, Password, etc. pages are unchanged) ...
 const attendancePage = `
@@ -3335,191 +3346,7 @@ function initImgToPdf() {
     });
 }
 
-// --- LOGIC: PDF SPLITTER (OLD) ---
-/**
- * Initializes the PDF Splitter functionality.
- * Note: Requires pdf-lib.min.js loaded via CDN.
- */
-function initPdfSplitter() {
-    const input = document.getElementById('pdf-splitter-input');
-    const controls = document.getElementById('splitter-controls');
-    const totalPagesEl = document.getElementById('total-pages');
-    const rangesInput = document.getElementById('split-ranges');
-    const splitBtn = document.getElementById('btn-split-pdfs');
-    const statusDiv = document.getElementById('splitter-status');
-    const rangeError = document.getElementById('range-error');
-
-    let pdfFile = null;
-    let sourcePdfDoc = null;
-    let totalPages = 0;
-
-    // --- Utility Function: Parsing Ranges ---
-    /**
-     * Parses the range string (e.g., "1-5, 8, 10") into an array of page index arrays.
-     * @returns {Array<Array<number>>} An array of page index arrays (0-based), or null on error.
-     */
-    function parseRanges(rangeStr, maxPages) {
-        const parts = rangeStr.split(',').map(s => s.trim()).filter(s => s.length > 0);
-        const result = [];
-        const regex = /^(\d+)(-(\d+|END))?$/i; // Matches X, X-Y, X-END
-
-        for (const part of parts) {
-            const match = part.match(regex);
-            if (!match) return null; // Format error
-
-            let start = parseInt(match[1]);
-            let end = maxPages;
-
-            // Check single page (e.g., "8") or start of range (e.g., "1-")
-            if (match[3]) {
-                // Range specified (e.g., "1-5" or "10-END")
-                if (match[3].toUpperCase() !== 'END') {
-                    end = parseInt(match[3]);
-                }
-            } else {
-                // Single page specified, end = start
-                end = start;
-            }
-
-            // Page numbers must be greater than 0
-            if (start < 1 || end < 1) return null;
-
-            // Adjust to 0-based indexing and check boundaries
-            const startIdx = start - 1;
-            const endIdx = end - 1;
-
-            if (startIdx >= maxPages || endIdx >= maxPages || startIdx > endIdx) return null;
-
-            // Push the 0-based index range
-            for (let i = startIdx; i <= endIdx; i++) {
-                result.push(i);
-            }
-        }
-
-        // Remove duplicates and sort (needed if user enters 1-5, 3)
-        const uniqueIndices = [...new Set(result)].sort((a, b) => a - b);
-
-        // Group the indices back into ranges for splitting logic (this logic is simplified for speed)
-        // We will just process the entire unique set of indices in one go for the single output PDF.
-        // For a tool that outputs multiple files, the logic would be much more complex here.
-
-        if (uniqueIndices.length === 0) return null;
-
-        // Return 0-based indices to extract
-        return uniqueIndices;
-    }
-
-    // --- Event Handlers ---
-
-    // 1. File Upload Handler
-    input.addEventListener('change', async (e) => {
-        pdfFile = e.target.files[0];
-        if (!pdfFile || pdfFile.type !== 'application/pdf') {
-            controls.classList.add('hidden');
-            return;
-        }
-
-        statusDiv.textContent = 'Loading PDF...';
-        statusDiv.classList.remove('hidden');
-        controls.classList.add('hidden');
-        splitBtn.disabled = true;
-        rangeError.classList.add('hidden');
-
-        try {
-            const arrayBuffer = await pdfFile.arrayBuffer();
-            sourcePdfDoc = await PDFLib.PDFDocument.load(arrayBuffer);
-            totalPages = sourcePdfDoc.getPageCount();
-
-            totalPagesEl.textContent = totalPages;
-            controls.classList.remove('hidden');
-            statusDiv.classList.add('hidden');
-            splitBtn.disabled = false;
-
-        } catch (error) {
-            console.error('PDF Load Error:', error);
-            statusDiv.textContent = 'Error loading PDF. File may be corrupted or encrypted.';
-            statusDiv.classList.remove('hidden');
-            controls.classList.add('hidden');
-        }
-    });
-
-    // 2. Range Input Validation
-    rangesInput.addEventListener('input', () => {
-        splitBtn.disabled = true;
-        rangeError.classList.add('hidden');
-
-        if (totalPages === 0) return;
-
-        const validIndices = parseRanges(rangesInput.value, totalPages);
-
-        if (validIndices === null) {
-            rangeError.textContent = 'Invalid range format (e.g., 1-5, 8, 10-END) or page number exceeds total.';
-            rangeError.classList.remove('hidden');
-        } else if (validIndices.length === 0) {
-            rangeError.textContent = 'No pages selected.';
-            rangeError.classList.remove('hidden');
-        } else {
-            splitBtn.disabled = false;
-        }
-    });
-
-    // 3. Split Button Handler
-    splitBtn.addEventListener('click', async () => {
-        if (!sourcePdfDoc || totalPages === 0 || splitBtn.disabled) return;
-
-        const indicesToExtract = parseRanges(rangesInput.value, totalPages);
-
-        if (!indicesToExtract || indicesToExtract.length === 0) {
-            alert('Please check your page ranges.');
-            return;
-        }
-
-        splitBtn.disabled = true;
-        statusDiv.textContent = `Splitting and extracting ${indicesToExtract.length} pages...`;
-        statusDiv.classList.remove('hidden', 'bg-red-100', 'text-red-800');
-        statusDiv.classList.add('bg-gray-100', 'text-gray-700 dark:text-slate-200');
-
-        try {
-            // Create the new PDF to contain the extracted pages
-            const newPdfDoc = await PDFLib.PDFDocument.create();
-
-            // Extract the desired pages (0-based indices)
-            const copiedPages = await newPdfDoc.copyPages(sourcePdfDoc, indicesToExtract);
-
-            // Add the copied pages to the new document
-            copiedPages.forEach(page => newPdfDoc.addPage(page));
-
-            // Serialize and download
-            const pdfBytes = await newPdfDoc.save();
-            const blob = new Blob([pdfBytes], { type: 'application/pdf' });
-
-            // Create a download link and trigger download (like your other tools)
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `split_${indicesToExtract[0] + 1}_to_${indicesToExtract[indicesToExtract.length - 1] + 1}_${pdfFile.name}`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-
-            // Trigger Success Modal
-            setTimeout(showSuccessModal, 1500);
-
-            statusDiv.textContent = `Success! ${indicesToExtract.length} pages extracted and downloaded.`;
-            statusDiv.classList.remove('bg-gray-100', 'text-gray-700 dark:text-slate-200');
-            statusDiv.classList.add('bg-green-100', 'text-green-800');
-
-
-        } catch (error) {
-            console.error('PDF Split Error:', error);
-            statusDiv.textContent = 'Failed to split PDF.';
-            statusDiv.classList.remove('bg-gray-100', 'text-gray-700 dark:text-slate-200');
-            statusDiv.classList.add('bg-red-100', 'text-red-800');
-        } finally {
-            splitBtn.disabled = false;
-        }
-    });
-}
+// Duplicate legacy initPdfSplitter removed — handled cleanly by ArticlaritySplitter above.
 // ... (All other init functions remain the same) ...
 function initAttendance() {
     document.getElementById('btn-calc-attendance').addEventListener('click', () => {

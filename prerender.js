@@ -49,9 +49,9 @@ const ROUTES = [
     {
         path: '/pdf-splitter',
         name: 'pdf-splitter',
-        title: 'PDF Splitter — Extract Pages or Split PDF Instantly',
-        description: 'Split PDF pages into multiple files or extract custom ranges. Secure offline processing. No upload needed. Free pdf splitter.',
-        keywords: 'split pdf online, extract pdf pages, divide pdf file, pdf splitter tool, remove pdf pages'
+        title: 'Universal & PDF Splitter — Split PDF, PPTX Slides, Images, CSV & Any File Free | Articlarity',
+        description: 'Split PDF pages visually, split PowerPoint (.pptx, .ppt) decks, split oversized PDFs under target MB size, slice images into grids or posters, split CSV/text files keeping headers, or chunk any binary file 100% client-side in JS.',
+        keywords: 'pdf splitter, split pdf online free, extract pdf pages, split pdf by file size mb, pptx slide splitter, split image into grid, csv file splitter keep header, universal file splitter'
     },
     {
         path: '/img-to-pdf',

@@ -12,7 +12,7 @@
     <meta name="description"
         content="Access 15+ free client-side tools for creators and students. Merge PDF, PPTX &amp; PPT slides, Arrange PDFs &amp; PowerPoint decks, Compress Images &amp; PDFs, Humanize AI Text, and more—zero server uploads.">
     <meta name="keywords"
-        content="pdf tools, pptx merger, ppt to pdf merger, pdf arranger, pptx slide arranger, image compressor, ai text humanizer, free online tools, client side tools, privacy focused">
+        content="pdf tools, pptx merger, ppt to pdf merger, pdf splitter, universal file splitter, pdf arranger, pptx slide arranger, image compressor, ai text humanizer, free online tools, client side tools, privacy focused">
     <meta name="author" content="Articlarity">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#2563eb">
@@ -54,7 +54,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "featureList": "Universal Merger (PDF, PPTX, PPT, Images, Text), PDF & PPTX Arranger, PDF Compressor, Image Compressor, AI Humanizer, QR Generator, PDF Splitter, IPYNB to PDF",
+      "featureList": "Universal Merger (PDF, PPTX, PPT, Images, Text), Universal & PDF Splitter (PDF, PPTX, Images, CSV, ZIP, Binary), PDF & PPTX Arranger, PDF Compressor, Image Compressor, AI Humanizer, QR Generator, IPYNB to PDF",
       "description": "A suite of free, privacy-focused online tools for checking attendance, compressing files, and managing PDFs directly in the browser."
     }
     </script>
@@ -62,7 +62,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = {
+        if (window.tailwind) tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
@@ -78,7 +78,7 @@
 
     <!-- PDF Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <!-- QR Code Lib -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -141,6 +141,7 @@
                 <nav class="flex gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
                     <a href="/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Tools</a>
                     <a href="/file-merger/" class="hidden sm:inline hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Merger</a>
+                    <a href="/pdf-splitter/" class="hidden sm:inline hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Splitter</a>
                     <a href="/pdf-arranger/" class="hidden sm:inline hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Arranger</a>
                     <a href="contact.html"
                         class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a>
