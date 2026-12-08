@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure PDF Redactor — Permanent Blackout, Flatten & Verify | Articlarity</title>
+    <meta name="description" content="Permanently redact sensitive words or boxes in PDFs by flattening pages, stripping annotations and XMP metadata, and re-verifying 0 text matches remain.">
+    <meta name="keywords" content="redact pdf permanently, flatten redact pdf, remove sensitive text pdf">
+    <meta name="author" content="Articlarity">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="canonical" href="https://articlarity.com/redact-pdf/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://articlarity.com/redact-pdf/">
+    <meta property="og:title" content="Secure PDF Redactor — Permanent Blackout, Flatten & Verify | Articlarity">
+    <meta property="og:description" content="Permanently redact sensitive words or boxes in PDFs by flattening pages, stripping annotations and XMP metadata, and re-verifying 0 text matches remain.">
+    <meta property="og:site_name" content="Articlarity">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://articlarity.com/redact-pdf/">
+    <meta property="twitter:title" content="Secure PDF Redactor — Permanent Blackout, Flatten & Verify | Articlarity">
+    <meta property="twitter:description" content="Permanently redact sensitive words or boxes in PDFs by flattening pages, stripping annotations and XMP metadata, and re-verifying 0 text matches remain.">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Secure PDF Redactor",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web Browser",
+      "url": "https://articlarity.com/redact-pdf/",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Permanently redact sensitive words or boxes in PDFs by flattening pages, stripping annotations and XMP metadata, and re-verifying 0 text matches remain."
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: { extend: { colors: { slate: { 850: '#151e2e' } } } }
+            };
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../theme.css">
+    <script src="../theme.js" defer></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1901141379807985" crossorigin="anonymous"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-sans flex flex-col min-h-screen transition-colors duration-300">
+
+    <header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="/" class="flex items-center gap-2.5"><img src="../assets/logo.png" alt="Articlarity Logo" class="h-9 sm:h-10 w-auto rounded-lg"></a>
+            <div class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                <a href="/pdf-tools/">PDF Hub</a>
+                <a href="/application-kit/">Application Kit</a>
+                <a href="/scan-to-pdf/">Scan PDF</a>
+                <a href="/#tools">All Tools</a>
+                <a href="/about.html">About Us</a>
+                <a href="/contact.html">Contact</a>
+            </div>
+            <div class="flex items-center gap-2"></div>
+        </nav>
+    </header>
+
+    <main class="flex-grow container mx-auto px-3 sm:px-4 py-6 sm:py-8 relative">
+        <button id="back-to-tools" class="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-blue-600">
+            <span>←</span> All Tools
+        </button>
+
+        <div id="app-root" class="min-h-[50vh]">
+
+        <div class="max-w-6xl mx-auto bg-white dark:bg-slate-800 p-4 sm:p-6 lg:p-8 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700">
+            <div class="mb-6">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800">🔒 Your files stay on your device</span>
+                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">True Permanent Flattening + Verification</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">Secure PDF Redactor — Permanently Remove Sensitive Information</h1>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">Drag opaque black boxes over private info or highlight matching emails/IDs, rebuild every page as flattened imagery without bookmarks/annotations/XMP, and verify zero text remains.</p>
+                <div class="mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+            <strong>Important Limits:</strong> Permanent redaction flattens pages into images (removing selectable text). Automated keyword/pattern search inspects embedded text only — it cannot detect words inside scanned photos, so inspect every page visually.
+        </div>
+            </div>
+            
+            <div class="space-y-5 bg-slate-50 dark:bg-slate-900/60 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <label class="cursor-pointer block bg-white dark:bg-slate-800 border-2 border-dashed border-rose-400 rounded-xl p-5 text-center">
+                    <span class="font-extrabold text-base text-slate-900 dark:text-white block">🕶️ Select PDF to Redact</span>
+                    <input id="red-input" type="file" accept=".pdf" class="hidden">
+                </label>
+                <div id="red-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-semibold"></div>
+                <div id="red-workspace" class="hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                        <div class="flex items-center gap-2">
+                            <input id="red-search" type="text" placeholder="Auto-box keyword/email/phone..." class="min-h-[40px] px-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs">
+                            <button id="btn-red-find" type="button" class="min-h-[40px] px-3 rounded-lg bg-slate-800 text-white text-xs font-bold">Auto-Box Text</button>
+                            <button id="btn-red-undo" type="button" class="min-h-[40px] px-3 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-bold">Undo Box</button>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs font-bold">
+                            <button id="btn-red-prev" type="button" class="px-2.5 py-1.5 rounded bg-slate-200 dark:bg-slate-700">◀</button>
+                            <span id="red-page-lbl">Page 1</span>
+                            <button id="btn-red-next" type="button" class="px-2.5 py-1.5 rounded bg-slate-200 dark:bg-slate-700">▶</button>
+                        </div>
+                    </div>
+                    <div id="red-stage" class="relative inline-block max-w-full border border-slate-300 dark:border-slate-700 rounded-xl overflow-hidden bg-slate-200">
+                        <canvas id="red-canvas" class="max-w-full h-auto block"></canvas>
+                        <canvas id="red-overlay" class="absolute inset-0 w-full h-full touch-none cursor-crosshair"></canvas>
+                    </div>
+                    <button id="btn-red-apply" type="button" class="w-full min-h-[48px] rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-base shadow-md">Apply Permanent Redaction, Scrub XMP &amp; Verify</button>
+                    <div id="red-verify" class="hidden p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 text-xs font-bold text-emerald-800 dark:text-emerald-200"></div>
+                    <a id="btn-red-dl" class="hidden w-full min-h-[44px] flex items-center justify-center rounded-xl bg-emerald-600 text-white font-bold text-sm cursor-pointer">⬇ Download Permanently Redacted PDF</a>
+                </div>
+            </div>
+        
+            <div id="art-related-tools"></div>
+            
+            <section class="mt-10 pt-8 border-t border-slate-200 dark:border-slate-700">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-4">How It Works</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-extrabold mb-2">1</span>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base mb-1">Mark Sensitive Regions</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Drag black boxes on any page or search text strings directly.</p>
+                        </div>
+                    
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-extrabold mb-2">2</span>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base mb-1">Flatten & Strip Clean</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Converts pages into flattened imagery with zero hidden text, form data, or XMP metadata.</p>
+                        </div>
+                    
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-extrabold mb-2">3</span>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base mb-1">Verify Output</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Tool re-reads the output PDF to confirm 0 extractable characters remain.</p>
+                        </div>
+                    
+                </div>
+            </section>
+        
+            
+            <section class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-3">
+                    
+                        <details class="group bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer">
+                            <summary class="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center gap-3">
+                                <span>Why does simply drawing black shapes with standard PDF editors leak secrets?</span>
+                                <span class="text-slate-400 group-open:rotate-180 transition-transform text-xs">▼</span>
+                            </summary>
+                            <div class="px-4 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Drawing a vector rectangle leaves the underlying selectable text intact in the PDF stream. Flattening guarantees nothing remains under the black boxes.</div>
+                        </details>
+                    
+                </div>
+            </section>
+        
+        </div>
+        </div>
+    </main>
+
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-16 py-10">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm text-slate-500">&copy; 2026 Articlarity. All rights reserved.</div>
+    </footer>
+
+    <div id="success-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-[70] p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white dark:bg-slate-800 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden p-6 text-center space-y-4">
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Your File Is Ready!</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Explore our PDF Hub or Application Kit to run your next task privately.</p>
+            <div class="flex gap-2 justify-center">
+                <a href="/pdf-tools/" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Explore PDF Hub</a>
+                <button type="button" onclick="closeSuccessModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-bold">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="preview-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[60] p-4">
+        <div class="bg-white dark:bg-slate-800 w-full h-full md:w-[90%] md:h-[90%] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center bg-slate-50 dark:bg-slate-900 px-4 py-3 border-b border-slate-200 dark:border-slate-700">
+                <h3 class="font-bold text-slate-800 dark:text-slate-100">👁️ Output Preview</h3>
+                <div class="flex items-center gap-2">
+                    <a id="preview-open-tab" href="#" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">Open Tab</a>
+                    <button type="button" onclick="zoomOut()" class="w-8 h-8 rounded-lg font-bold">➖</button>
+                    <span id="zoom-level" class="text-xs font-mono w-12 text-center">100%</span>
+                    <button type="button" onclick="zoomIn()" class="w-8 h-8 rounded-lg font-bold">➕</button>
+                    <button type="button" onclick="closePreview()" class="w-8 h-8 rounded-full font-bold text-xl">×</button>
+                </div>
+            </div>
+            <div class="flex-grow w-full h-full bg-slate-100 overflow-auto">
+                <iframe id="preview-frame" class="w-full h-full"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/tools-registry.js" defer></script>
+    <script src="../assets/pdf-core.js" defer></script>
+    <script src="../assets/site-shell.js" defer></script>
+    <script src="../assets/page-templates.js" defer></script>
+    <script src="../assets/pdf-tools-suite.js" defer></script>
+    <script src="../assets/student-media-tools.js" defer></script>
+    <script src="../assets/ppt-engine.js" defer></script>
+    <script src="../assets/merger-arranger.js" defer></script>
+    <script src="../assets/splitter-studio.js" defer></script>
+    <script src="../script.js" defer></script>
+</body>
+</html>
