@@ -2,7 +2,7 @@
  * Articlarity Versioned Service Worker (Offline App Shell + Library Cache)
  * Bump CACHE_VERSION whenever static HTML, templates, or core JS modules change.
  */
-const CACHE_VERSION = 'articlarity-v20261208-1';
+const CACHE_VERSION = 'articlarity-v20261208-2';
 
 const APP_SHELL_URLS = [
     '/',
@@ -39,6 +39,11 @@ const APP_SHELL_URLS = [
     '/theme.js',
     '/script.js',
     '/assets/logo.png',
+    '/assets/og-home.png',
+    '/assets/home-shell.css',
+    '/assets/home-shell.js',
+    '/assets/home.css',
+    '/assets/home.js',
     '/assets/tools-registry.js',
     '/assets/pdf-core.js',
     '/assets/site-shell.js',
