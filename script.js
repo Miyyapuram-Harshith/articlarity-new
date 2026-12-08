@@ -19,9 +19,6 @@ function initApp() {
     try {
         if (window.PDFLib) PDFLib = window.PDFLib;
         if (window.jspdf) jsPDF = window.jspdf.jsPDF;
-        if (window.pdfjsLib) {
-            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        }
     } catch (e) {
         console.error("Lib Init Error:", e);
     }
@@ -95,25 +92,28 @@ const dashboardPage = `
                 </div>
             </div>
 
-            <!-- Category: AI & Text -->
+            <!-- Category: AI & Writing -->
             <div>
                 <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-6 flex items-center gap-2">
-                    <span class="bg-purple-100 text-purple-600 dark:text-purple-400 p-2 rounded-lg text-xl">🤖</span> AI & Text Tools
+                    <span class="bg-purple-100 text-purple-600 dark:text-purple-400 p-2 rounded-lg text-xl">✍️</span> Writing &amp; Text Tools
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    ${createToolCard('AI Humanizer', 'Rewrite AI text to sound natural.', '/humanizer', '📝', 'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400', 'border-purple-100 hover:border-purple-300')}
-                    ${createToolCard('Case Converter', 'UPPER, lower, Title Case transformations.', '/case', 'Aa', 'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400', 'border-purple-100 hover:border-purple-300')}
-                    ${createToolCard('Word Counter Pro', 'Count words, chars, and paragraphs.', '/counter', '📊', 'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400', 'border-purple-100 hover:border-purple-300')}
+                    ${createToolCard('AI Humanizer', 'Polish AI drafts into clearer, natural writing (uses your Gemini key; text sent to Google).', '/humanizer/', '✨', 'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400', 'border-purple-100 hover:border-purple-300')}
+                    ${createToolCard('Case Converter', 'UPPER, lower, Title Case transformations locally.', '/case/', 'Aa', 'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400', 'border-purple-100 hover:border-purple-300')}
+                    ${createToolCard('Word Counter Pro', 'Count words, chars, and paragraphs offline.', '/counter/', '📊', 'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400', 'border-purple-100 hover:border-purple-300')}
                 </div>
             </div>
 
             <!-- Category: Student Utilities -->
             <div>
                 <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-6 flex items-center gap-2">
-                    <span class="bg-yellow-100 text-yellow-600 dark:text-yellow-400 p-2 rounded-lg text-xl">🎓</span> Utilities
+                    <span class="bg-yellow-100 text-yellow-600 dark:text-yellow-400 p-2 rounded-lg text-xl">🎓</span> Student &amp; Utility Kit
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    ${createToolCard('Attendance Calc', 'Check if you can skip or need to attend.', '/attendance', '📅', 'bg-yellow-50 dark:bg-yellow-900/20 text-yellow-600 dark:text-yellow-400', 'border-yellow-100 hover:border-yellow-300')}
+                    ${createToolCard('Application Kit', 'Prepare exam photos, clean signatures &amp; certificates to exact KB limits.', '/application-kit/', '🪪', 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400', 'border-emerald-100 hover:border-emerald-300')}
+                    ${createToolCard('Scan to PDF + OCR', 'Camera scans cleanly enhanced with optional EN/HI/TE OCR.', '/scan-to-pdf/', '📷', 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400', 'border-blue-100 hover:border-blue-300')}
+                    ${createToolCard('Assignment Builder', 'Cover page + scans/PDFs + numbers in one pass.', '/assignment-builder/', '📚', 'bg-violet-50 dark:bg-violet-900/20 text-violet-600 dark:text-violet-400', 'border-violet-100 hover:border-violet-300')}
+                    ${createToolCard('Attendance Calc', 'Check if you can skip or need to attend classes.', '/attendance/', '📅', 'bg-yellow-50 dark:bg-yellow-900/20 text-yellow-600 dark:text-yellow-400', 'border-yellow-100 hover:border-yellow-300')}
                 </div>
             </div>
 
@@ -121,20 +121,20 @@ const dashboardPage = `
 
         <!-- Features / Why Us Section -->
         <section class="grid md:grid-cols-3 gap-8 py-12 border-t border-slate-200 dark:border-slate-700">
-            <div class="p-6 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100">
+            <div class="p-6 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
                 <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-2xl mb-4">🔒</div>
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Maximum Privacy</h3>
-                <p class="text-slate-600 dark:text-slate-400">Your files never leave your device. All processing (compression, merging, splitting) happens locally in your browser using WebAssembly.</p>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Files Stay On Your Device</h3>
+                <p class="text-slate-600 dark:text-slate-400">Your files in our PDF, image, and student tools are processed locally in your browser. (Exception: AI Humanizer sends pasted text directly to Google Gemini via your key; ads and code libraries load over the network.)</p>
             </div>
-            <div class="p-6 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100">
+            <div class="p-6 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
                 <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-2xl mb-4">⚡</div>
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Lightning Fast</h3>
-                <p class="text-slate-600 dark:text-slate-400">No upload or download wait times. Because files process on your machine, operations are near-instantaneous even for large documents.</p>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Built for Phone &amp; Desktop</h3>
+                <p class="text-slate-600 dark:text-slate-400">One page rendered at a time cleanly in memory — no slow cloud queues, logins, or uploads required.</p>
             </div>
-            <div class="p-6 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100">
+            <div class="p-6 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
                 <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-2xl mb-4">💎</div>
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Free Forever</h3>
-                <p class="text-slate-600 dark:text-slate-400">Access premium-grade PDF and Image tools without subscriptions, watermarks, or hidden paywalls. A truly free resource for everyone.</p>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Free &amp; Honest</h3>
+                <p class="text-slate-600 dark:text-slate-400">Ad-supported free access with plain-language trade-off notes whenever rasterization or OCR caveats apply.</p>
             </div>
         </section>
 
@@ -144,20 +144,16 @@ const dashboardPage = `
             
             <div class="space-y-6">
                 <div>
-                    <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Is Articlarity really free?</h4>
-                    <p class="text-slate-600 dark:text-slate-400">Yes, Articlarity is 100% free to use. We support the platform through unintrusive advertisements, allowing us to keep these tools accessible to students and creators worldwide.</p>
+                    <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Is Articlarity free with no sign-up?</h4>
+                    <p class="text-slate-600 dark:text-slate-400">Yes. No accounts or logins are required. We support hosting through Google AdSense ads.</p>
                 </div>
                 <div>
-                    <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Are my files secure?</h4>
-                    <p class="text-slate-600 dark:text-slate-400">Absolutely. Unlike other online converters, we do not upload your files to a cloud server. Everything is processed directly on your computer, tablet, or phone. This means your sensitive documents remain private.</p>
+                    <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Do PDF and Image tools upload files to a server?</h4>
+                    <p class="text-slate-600 dark:text-slate-400">No. Document, presentation, and image files stay on your device and process in-browser via JS, Canvas, and WebAssembly.</p>
                 </div>
                 <div>
-                    <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Do I need an account?</h4>
-                    <p class="text-slate-600 dark:text-slate-400">No account or login is required. You can start using any tool instantly.</p>
-                </div>
-                <div>
-                    <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">What is the AI Humanizer?</h4>
-                    <p class="text-slate-600 dark:text-slate-400">The AI Humanizer uses advanced language models to rewrite AI-generated text (from ChatGPT, Claude, etc.) into more natural, human-sounding language. It requires your own API key to function securely locally.</p>
+                    <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">How does the AI Humanizer handle my text?</h4>
+                    <p class="text-slate-600 dark:text-slate-400">AI Humanizer uses your own Google Gemini API key stored locally in your browser and sends only the draft text you submit directly to Google’s Gemini API to improve clarity and natural flow.</p>
                 </div>
             </div>
         </section>
@@ -1089,13 +1085,20 @@ const compressorPage = `
                     </div>
 
                     <!-- Auto UI -->
-                    <div id="auto-ui" class="hidden">
-                        <label class="block text-sm font-bold text-gray-700 dark:text-slate-200 mb-2">Target File Size (KB)</label>
+                    <div id="auto-ui" class="hidden space-y-3">
+                        <label class="block text-sm font-bold text-gray-700 dark:text-slate-200">Target File Size (KB)</label>
                         <div class="flex gap-2">
-                            <input type="number" id="target-kb" value="100" class="w-full border-2 border-gray-200 dark:border-slate-700 p-3 rounded-lg focus:border-green-500 outline-none" placeholder="e.g. 50">
-                            <button id="btn-auto-compress" class="bg-green-600 text-white px-6 rounded-lg font-bold hover:bg-green-700">Go</button>
+                            <input type="number" id="target-kb" value="100" class="w-full min-h-[44px] border-2 border-gray-200 dark:border-slate-700 p-3 rounded-lg focus:border-green-500 outline-none bg-white dark:bg-slate-900" placeholder="e.g. 50">
+                            <button id="btn-auto-compress" class="min-h-[44px] bg-green-600 text-white px-6 rounded-lg font-bold hover:bg-green-700">Go</button>
                         </div>
-                        <p class="text-xs text-gray-500 dark:text-slate-400 mt-2">We will try to reduce quality until it fits this size.</p>
+                        <div id="img-exam-presets" class="flex flex-wrap gap-2 pt-1">
+                            <button type="button" data-preset-kb="20" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 text-xs font-bold">Signature ≤20 KB</button>
+                            <button type="button" data-preset-kb="50" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 text-xs font-bold">Exam Photo ≤50 KB</button>
+                            <button type="button" data-preset-kb="100" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 text-xs font-bold">Portal ≤100 KB</button>
+                            <button type="button" data-preset-kb="300" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 text-xs font-bold">Document ≤300 KB</button>
+                            <a href="/application-kit/" class="px-2.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">Need exact px dimensions? Open Application Kit →</a>
+                        </div>
+                        <p class="text-xs text-gray-500 dark:text-slate-400">Exam portal rules change by notice — verify exact KB &amp; pixel requirements before uploading.</p>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4 text-center bg-slate-50 p-4 rounded-xl border border-slate-100">
@@ -1329,117 +1332,82 @@ const pdfPage = `
     </div>
 `;
 const humanizerPage = `
-    <div class="max-w-4xl mx-auto bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg">
+    <div class="max-w-4xl mx-auto bg-white dark:bg-slate-800 p-5 sm:p-8 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700">
         
-        <div class="mb-12">
-            <h1 class="text-3xl font-bold mb-4 text-gray-900 dark:text-white border-b pb-4">AI Text Humanizer</h1>
-            <p class="text-lg text-gray-600 dark:text-slate-300 mb-8 max-w-2xl">
-                AI Humanizer rewrites AI-generated text into natural, human-sounding language. 
-                Whether you use ChatGPT, Gemini, Claude or Copilot, this tool removes robotic tone and fixes repetition.
+        <div class="mb-10">
+            <h1 class="text-2xl sm:text-3xl font-extrabold mb-3 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-700 pb-4">AI Text Humanizer — Clearer, More Natural Writing</h1>
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 mb-5 max-w-2xl">
+                Turn stiff, repetitive, or overly formal AI drafts into clearer, natural-sounding prose with smoother transitions and readability — using your own Google Gemini API key.
             </p>
+            <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-amber-900 dark:text-amber-200 mb-6">
+                <strong>Clear Privacy Disclosure:</strong> Unlike our local PDF, image, and student tools where files stay strictly on your device, AI Text Humanizer sends the draft text you paste directly from your browser to <strong>Google Gemini</strong> (<code class="text-xs">generativelanguage.googleapis.com</code>) using your locally saved API key. Avoid pasting confidential personal or medical secrets.
+            </div>
             
-            <div class="bg-purple-50 dark:bg-purple-900/20 p-6 rounded-2xl border border-purple-100">
+            <div class="bg-purple-50 dark:bg-purple-900/20 p-4 sm:p-6 rounded-2xl border border-purple-100 dark:border-purple-800">
                 <div class="mb-6">
-                    <label class="block text-sm font-bold text-gray-700 dark:text-slate-200 mb-2">Enter your Gemini API Key <span class="text-gray-400 font-normal">(stored locally in browser)</span></label>
+                    <label for="api-key" class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-2">Enter your Google Gemini API Key <span class="text-slate-400 font-normal">(saved only in browser localStorage)</span></label>
                     <div class="flex gap-2">
-                         <input type="password" id="api-key" class="flex-1 border-2 border-gray-200 dark:border-slate-700 p-3 rounded-xl focus:border-purple-500 outline-none" placeholder="AIzaSy...">
-                         <button onclick="saveKey()" class="bg-gray-800 text-white px-6 rounded-xl font-bold hover:bg-gray-900">Save</button>
+                         <input type="password" id="api-key" class="flex-1 min-h-[44px] border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 p-3 rounded-xl focus:border-purple-500 outline-none" placeholder="AIzaSy...">
+                         <button type="button" onclick="saveKey()" class="min-h-[44px] bg-slate-800 text-white px-5 rounded-xl font-bold hover:bg-slate-900">Save</button>
                     </div>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-6">
                     <div>
-                        <label class="block text-sm font-bold text-gray-700 dark:text-slate-200 mb-2">Input AI Text</label>
-                        <textarea id="human-input" class="w-full h-64 p-4 border-2 border-gray-200 dark:border-slate-700 rounded-xl focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 outline-none resize-none transition-all" placeholder="Paste ChatGPT text here..."></textarea>
+                        <label for="human-input" class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-2">Input Rough Draft</label>
+                        <textarea id="human-input" class="w-full h-64 p-4 border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-xl focus:border-purple-500 outline-none resize-none" placeholder="Paste draft text here..."></textarea>
                     </div>
                     <div>
-                        <label class="block text-sm font-bold text-gray-700 dark:text-slate-200 mb-2">Humanized Result</label>
-                        <div id="human-result" class="w-full h-64 p-4 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl overflow-y-auto text-gray-600 dark:text-slate-300 italic whitespace-pre-wrap">Result will appear here...</div>
+                        <label class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-2">Clearer Version</label>
+                        <div id="human-result" class="w-full h-64 p-4 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl overflow-y-auto text-slate-700 dark:text-slate-200 whitespace-pre-wrap text-sm">Refined text will appear here...</div>
                     </div>
                 </div>
 
-                <button id="btn-humanize" class="w-full mt-6 bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-4 rounded-xl font-bold text-xl hover:shadow-lg shadow-purple-600/30 transition-all hover:scale-[1.01]">
-                    ✨ Humanize Text
+                <button id="btn-humanize" class="w-full min-h-[48px] mt-6 bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-3.5 rounded-xl font-bold text-lg hover:shadow-lg transition-all">
+                    ✨ Polish Writing for Clarity
                 </button>
             </div>
         </div>
 
-        <!-- SEO Content -->
-        <article class="prose prose-slate max-w-none">
-            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Why use AI Humanizer?</h3>
-            <ul class="list-disc pl-5 space-y-2 text-slate-700 dark:text-slate-300 mb-8">
-                <li><strong>Natural Flow:</strong> Makes AI text look written by a real person.</li>
-                <li><strong>Emotion:</strong> Improves emotion, flow & sentence structure.</li>
-                <li><strong>Anti-Detection:</strong> Avoid robotic rhythm & repetitive vocab to protect against AI plagiarism checks.</li>
+        <article class="prose prose-slate dark:prose-invert max-w-none space-y-6">
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">How AI Humanizer Helps Your Writing</h2>
+            <ul class="list-disc pl-5 space-y-2 text-slate-700 dark:text-slate-300">
+                <li><strong>Natural Rhythm:</strong> Smooths stiff phrasing and varies monotonous sentence structure.</li>
+                <li><strong>Cleaner Clarity:</strong> Simplifies jargon while preserving your intended meaning — always review edits carefully.</li>
+                <li><strong>Bring Your Own Key (BYOK):</strong> You control your own Gemini quota directly without creating an Articlarity account.</li>
             </ul>
 
-            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Who is this for?</h3>
-            <div class="grid md:grid-cols-2 gap-4 mb-8">
-                <div class="bg-white dark:bg-slate-800 border rounded-lg p-4">
-                    <span class="font-bold text-purple-700 dark:text-purple-300">Students</span>
-                    <p class="text-sm">For assignments and reports.</p>
-                </div>
-                <div class="bg-white dark:bg-slate-800 border rounded-lg p-4">
-                    <span class="font-bold text-purple-700 dark:text-purple-300">Creators</span>
-                    <p class="text-sm">For captions and scripts.</p>
-                </div>
-            </div>
+            <div id="art-related-tools"></div>
 
-            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">FAQ</h3>
-            <div class="space-y-4">
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Can this bypass AI detection?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            It significantly alters the structure and vocabulary to sound more natural, which often reduces AI detection scores. However, always review the output.
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Is my API key safe?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            Yes. Your Gemini API Key is stored in your browser's LocalStorage and sent directly to Google's servers. We never see or store it.
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Is it free?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            The tool interface is free. You use your own API key, which usually has a generous free tier from Google.
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            Does it change the meaning?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            It aims to preserve the original meaning while improving flow, but you should always proofread the result.
-        </div>
-    </details>
-            
-    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer">
-        <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center group-open:bg-slate-50 dark:group-open:bg-slate-800">
-            What languages are supported?
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="p-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
-            It is optimized for English but works well with most major languages supported by the AI model.
-        </div>
-    </details>
-            </div>
-            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-500 dark:text-slate-400">
-                <p>This tool is optimized for students, teachers, professionals, and daily computer users. It works on laptops, mobile browsers, and tablets without installation. All processing happens inside your browser for maximum speed and privacy.</p>
+            <h3 class="text-2xl font-bold text-slate-900 dark:text-white">FAQ</h3>
+            <div class="space-y-3">
+                <details class="group bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer">
+                    <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center">
+                        Does my text stay offline like the PDF tools?
+                        <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="p-4 text-sm text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
+                        No. Generating rewritten suggestions requires calling Google’s Gemini API from your browser with your API key, so submitted text is processed by Google’s servers.
+                    </div>
+                </details>
+                <details class="group bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer">
+                    <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center">
+                        Does this guarantee passing AI detectors?
+                        <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="p-4 text-sm text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
+                        No tool can reliably guarantee AI detector scores, and we do not position this tool to circumvent academic policies. Use it to clarify tone, readability, and flow, then verify accuracy in your own voice.
+                    </div>
+                </details>
+                <details class="group bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer">
+                    <summary class="font-semibold text-slate-800 dark:text-slate-100 p-4 list-none flex justify-between items-center">
+                        Is my Gemini API key safe?
+                        <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="p-4 text-sm text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
+                        Your API key is saved only inside your browser’s localStorage and sent straight to Google when you click Polish. We never log or store it on an Articlarity server.
+                    </div>
+                </details>
             </div>
         </article>
     </div>
@@ -2863,34 +2831,144 @@ const routes = {
     '/attendance': attendancePage,
     '/humanizer': humanizerPage,
     '/compressor': compressorPage,
+    '/pdf': () => window.ArticlarityPageTemplates?.compressPdfPage || pdfPage,
+    '/pdf-tools': () => window.ArticlarityPageTemplates?.pdfHubPage || pdfPage,
+    '/compress-pdf': () => window.ArticlarityPageTemplates?.compressPdfPage || pdfPage,
+    '/rotate-pdf': () => window.ArticlarityPageTemplates?.rotatePdfPage || dashboardPage,
+    '/remove-metadata': () => window.ArticlarityPageTemplates?.removeMetadataPage || dashboardPage,
+    '/pdf-to-images': () => window.ArticlarityPageTemplates?.pdfToImagesPage || dashboardPage,
+    '/pdf-to-text': () => window.ArticlarityPageTemplates?.pdfToTextPage || dashboardPage,
+    '/protect-pdf': () => window.ArticlarityPageTemplates?.protectPdfPage || dashboardPage,
+    '/unlock-pdf': () => window.ArticlarityPageTemplates?.unlockPdfPage || dashboardPage,
+    '/sign-pdf': () => window.ArticlarityPageTemplates?.signPdfPage || dashboardPage,
+    '/application-kit': () => window.ArticlarityPageTemplates?.applicationKitPage || dashboardPage,
+    '/scan-to-pdf': () => window.ArticlarityPageTemplates?.scanToPdfPage || dashboardPage,
+    '/image-studio': () => window.ArticlarityPageTemplates?.imageStudioPage || dashboardPage,
+    '/assignment-builder': () => window.ArticlarityPageTemplates?.assignmentBuilderPage || dashboardPage,
+    '/redact-pdf': () => window.ArticlarityPageTemplates?.redactPdfPage || dashboardPage,
+    '/recipes': () => window.ArticlarityPageTemplates?.recipesPage || dashboardPage,
+    '/converter': () => window.ArticlarityPageTemplates?.converterHubPage || dashboardPage,
     '/file-merger': universalMergerPage,
     '/pdf-splitter': pdfSplitterPage,
     '/img-to-pdf': imgToPdfPage,
-    '/pdf-tools': pdfPage,
     '/qr': qrGeneratorPage,
     '/pdf-arranger': pdfArrangerPage,
-    '/watermark': watermarkPage,
-    '/pagenumber': pageNumberPage,
+    '/watermark': () => window.ArticlarityPageTemplates?.watermarkPage || watermarkPage,
+    '/pagenumber': () => window.ArticlarityPageTemplates?.pageNumberPage || pageNumberPage,
     '/case': caseConverterPage,
     '/counter': wordCounterPage,
     '/ipynb-to-pdf': ipynbToPdfPage,
     '/privacy-mode': privacyModePage,
 };
 
+function initDashboardHome() {
+    const root = document.getElementById('app-root');
+    const reg = window.ArticlarityRegistry;
+    if (!root || !reg || document.getElementById('home-smart-finder')) return;
+
+    const finder = document.createElement('section');
+    finder.id = 'home-smart-finder';
+    finder.className = 'mb-10 bg-slate-50 dark:bg-slate-900/70 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4';
+    finder.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex-1">
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-1">Find the Right Tool Fast</h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">22+ client-side tools with zero sign-up. Search or drop any file to jump right in.</p>
+            </div>
+            <label class="cursor-pointer inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold shadow-sm shrink-0">
+                📂 Quick-Drop Any File
+                <input id="home-drop-input" type="file" class="hidden" accept=".pdf,.ppt,.pptx,.ppsx,.png,.jpg,.jpeg,.webp,.docx,.ipynb,.txt,.md">
+            </label>
+        </div>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <input id="home-search-input" type="search" placeholder="Search tools (e.g. application kit, scan ocr, compress, metadata, redact, pptx)..."
+                class="w-full md:max-w-lg min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+            <div id="home-cat-tabs" class="flex flex-wrap gap-1.5">
+                <button type="button" data-cat="all" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-600 text-white">All Tools</button>
+                <button type="button" data-cat="pdf" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">PDF &amp; Docs</button>
+                <button type="button" data-cat="image" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Images &amp; Exam Kit</button>
+                <button type="button" data-cat="student" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Student Studio</button>
+                <button type="button" data-cat="writing" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Writing</button>
+            </div>
+        </div>
+        <div id="home-drop-panel" class="hidden bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 p-3.5 rounded-xl space-y-2">
+            <p id="home-drop-meta" class="text-xs font-bold text-emerald-900 dark:text-emerald-200"></p>
+            <div id="home-drop-actions" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div id="home-finder-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    `;
+
+    const container = root.querySelector('.space-y-16') || root;
+    container.insertBefore(finder, container.firstChild);
+
+    const searchEl = document.getElementById('home-search-input');
+    const gridEl = document.getElementById('home-finder-grid');
+    const tabsEl = document.getElementById('home-cat-tabs');
+    const dropIn = document.getElementById('home-drop-input');
+    const dropPanel = document.getElementById('home-drop-panel');
+    const dropMeta = document.getElementById('home-drop-meta');
+    const dropActions = document.getElementById('home-drop-actions');
+    let activeCat = 'all';
+
+    const drawFinder = () => {
+        const items = reg.filterTools(searchEl?.value || '', activeCat).filter(t => !t.isHub || !searchEl?.value ? true : true);
+        if (!items.length) {
+            gridEl.innerHTML = '<div class="col-span-full text-center py-6 text-sm text-slate-500">No matching tools found.</div>';
+            return;
+        }
+        gridEl.innerHTML = items.map(reg.renderToolCardHtml).join('');
+        gridEl.querySelectorAll('a[data-route]').forEach(a => {
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateTo(a.getAttribute('data-route'));
+            });
+        });
+    };
+
+    searchEl?.addEventListener('input', drawFinder);
+    tabsEl?.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-cat]');
+        if (!btn) return;
+        activeCat = btn.getAttribute('data-cat') || 'all';
+        tabsEl.querySelectorAll('button[data-cat]').forEach(b => {
+            b.className = b === btn
+                ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-600 text-white'
+                : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700';
+        });
+        drawFinder();
+    });
+
+    dropIn?.addEventListener('change', (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const info = reg.resolveDropActions(f);
+        dropMeta.textContent = `${f.name} (${info.label}) — pick a workspace to open directly:`;
+        dropActions.innerHTML = info.recommendedIds.slice(0, 6).map(id => reg.getToolById(id)).filter(Boolean).map(t => `
+            <button type="button" data-hd-path="${reg.escapeHtml(t.path)}" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-blue-500">
+                ${t.icon} ${reg.escapeHtml(t.shortTitle || t.title)}
+            </button>
+        `).join('');
+        dropActions.querySelectorAll('button[data-hd-path]').forEach(b => {
+            b.addEventListener('click', () => {
+                reg.stashDroppedFile(f);
+                navigateTo(b.getAttribute('data-hd-path'));
+            });
+        });
+        dropPanel.classList.remove('hidden');
+        dropIn.value = '';
+    });
+
+    drawFinder();
+}
+
 function render(pathOverride) {
     const path = pathOverride || window.location.pathname;
-    // Strip trailing slash if not root
     let cleanPath = (path.length > 1 && path.endsWith('/')) ? path.slice(0, -1) : path;
 
-    // Handle local file testing (e.g. .../index.html or .../attendance/index.html)
-    if (window.location.protocol === 'file:' || cleanPath.endsWith('index.html')) {
-        // If it ends with index.html, remove it
-        if (cleanPath.endsWith('index.html')) cleanPath = cleanPath.replace('/index.html', '');
-        // If it's effectively root (empty or ends with /, handled above), set to /
-        if (cleanPath === '' || cleanPath.endsWith('/')) cleanPath = '/';
+    if (cleanPath.endsWith('/index.html')) cleanPath = cleanPath.replace('/index.html', '');
+    if (cleanPath === '' || cleanPath === '/index.html') cleanPath = '/';
 
-        // Ensure known routes match even if path has prefix
-        // e.g. /Users/foo/bar/attendance -> /attendance
+    if (window.location.protocol === 'file:' || !routes[cleanPath]) {
         const knownRoutes = Object.keys(routes);
         for (const route of knownRoutes) {
             if (cleanPath.endsWith(route) && route !== '/') {
@@ -2898,38 +2976,36 @@ function render(pathOverride) {
                 break;
             }
         }
-        // Fallback for root
-        if (!routes[cleanPath]) cleanPath = '/';
+        if (window.location.protocol === 'file:' && !routes[cleanPath]) cleanPath = '/';
     }
 
-    // Normalized path
-    const content = routes[cleanPath] || routes['/'];
-    if (!routes[cleanPath] && cleanPath !== '/') {
-        // 404 Handler
+    const entry = routes[cleanPath];
+    if (!entry && cleanPath !== '/') {
         appRoot.innerHTML = `
             <div class="text-center py-20">
                 <h2 class="text-4xl font-bold text-gray-800 dark:text-slate-100 mb-4">404</h2>
                 <p class="text-gray-600 dark:text-slate-300 mb-6">Tool not found or page missing.</p>
-                <p class="text-sm text-gray-400 mb-8 font-mono bg-gray-100 inline-block px-3 py-1 rounded">Path: ${cleanPath}</p>
-                <div>
-                     <a href="/" class="text-blue-600 dark:text-blue-400 font-bold hover:underline">Go Home</a>
-                </div>
+                <p class="text-sm text-gray-400 mb-8 font-mono bg-gray-100 dark:bg-slate-800 inline-block px-3 py-1 rounded">Path: ${cleanPath}</p>
+                <div><a href="/" class="text-blue-600 dark:text-blue-400 font-bold hover:underline">Go Home</a></div>
             </div>
         `;
         return;
     }
 
-    appRoot.innerHTML = content;
+    const raw = typeof entry === 'function' ? entry() : entry;
+    appRoot.innerHTML = raw || dashboardPage;
     window.scrollTo(0, 0);
 
-    // Show/Hide Back Button
+    if (window.ArticlarityShell?.syncShell) {
+        window.ArticlarityShell.syncShell();
+    }
+
     const backBtn = document.getElementById('back-to-tools');
     if (backBtn) {
         if (cleanPath === '/') {
             backBtn.classList.add('hidden');
         } else {
             backBtn.classList.remove('hidden');
-            // ensure back button works
             backBtn.onclick = (e) => {
                 e.preventDefault();
                 navigateTo('/');
@@ -2937,19 +3013,47 @@ function render(pathOverride) {
         }
     }
 
-    if (cleanPath === '/attendance') initAttendance();
-    if (cleanPath === '/compressor') initCompressor();
-    if (cleanPath === '/pdf-tools') initPDF();
-    if (cleanPath === '/file-merger') initUniversalMerger();
-    if (cleanPath === '/pdf-splitter') initPdfSplitter();
-    if (cleanPath === '/img-to-pdf') initImgToPdf();
-    if (cleanPath === '/humanizer') initHumanizer();
-    if (cleanPath === '/pdf-arranger') initPdfArranger();
-    if (cleanPath === '/watermark') initWatermark();
-  
-    if (cleanPath === '/pagenumber') initPageNumber();
-    if (cleanPath === '/counter') startWordCounterWatcher();
-    if (cleanPath === '/ipynb-to-pdf') initIpynbToPdf();
+    const relatedContainer = document.getElementById('art-related-tools');
+    const mountFallbackRelated = (toolId) => {
+        if (relatedContainer && !relatedContainer.innerHTML.trim()) {
+            window.ArticlarityPdfTools?.mountRelatedTools?.(toolId);
+        }
+    };
+
+    if (cleanPath === '/') initDashboardHome();
+    else if (cleanPath === '/attendance') { initAttendance(); mountFallbackRelated('attendance'); }
+    else if (cleanPath === '/compressor') {
+        initCompressor();
+        window.ArticlarityStudentMedia?.initCompressorPresetsHook?.();
+        mountFallbackRelated('compressor');
+    }
+    else if (cleanPath === '/pdf-tools') window.ArticlarityPdfTools?.initPdfHub?.();
+    else if (cleanPath === '/compress-pdf' || cleanPath === '/pdf') window.ArticlarityPdfTools?.initCompressPdf?.();
+    else if (cleanPath === '/rotate-pdf') window.ArticlarityPdfTools?.initRotatePdf?.();
+    else if (cleanPath === '/remove-metadata') window.ArticlarityPdfTools?.initRemoveMetadata?.();
+    else if (cleanPath === '/pdf-to-images') window.ArticlarityPdfTools?.initPdfToImages?.();
+    else if (cleanPath === '/pdf-to-text') window.ArticlarityPdfTools?.initPdfToText?.();
+    else if (cleanPath === '/protect-pdf') window.ArticlarityPdfTools?.initProtectPdf?.();
+    else if (cleanPath === '/unlock-pdf') window.ArticlarityPdfTools?.initUnlockPdf?.();
+    else if (cleanPath === '/sign-pdf') window.ArticlarityPdfTools?.initSignPdf?.();
+    else if (cleanPath === '/application-kit') window.ArticlarityStudentMedia?.initApplicationKit?.();
+    else if (cleanPath === '/scan-to-pdf') window.ArticlarityStudentMedia?.initScanToPdf?.();
+    else if (cleanPath === '/image-studio') window.ArticlarityStudentMedia?.initImageStudio?.();
+    else if (cleanPath === '/assignment-builder') window.ArticlarityStudentMedia?.initAssignmentBuilder?.();
+    else if (cleanPath === '/redact-pdf') window.ArticlarityStudentMedia?.initSecureRedactor?.();
+    else if (cleanPath === '/recipes') window.ArticlarityStudentMedia?.initWorkflowRecipes?.();
+    else if (cleanPath === '/converter') window.ArticlarityStudentMedia?.initConverterHub?.();
+    else if (cleanPath === '/file-merger') { initUniversalMerger(); mountFallbackRelated('file-merger'); }
+    else if (cleanPath === '/pdf-splitter') { initPdfSplitter(); mountFallbackRelated('pdf-splitter'); }
+    else if (cleanPath === '/img-to-pdf') { initImgToPdf(); mountFallbackRelated('img-to-pdf'); }
+    else if (cleanPath === '/humanizer') initHumanizer();
+    else if (cleanPath === '/pdf-arranger') { initPdfArranger(); mountFallbackRelated('pdf-arranger'); }
+    else if (cleanPath === '/watermark') initWatermark();
+    else if (cleanPath === '/pagenumber') initPageNumber();
+    else if (cleanPath === '/counter') { startWordCounterWatcher(); mountFallbackRelated('counter'); }
+    else if (cleanPath === '/case') mountFallbackRelated('case');
+    else if (cleanPath === '/qr') mountFallbackRelated('qr');
+    else if (cleanPath === '/ipynb-to-pdf') { initIpynbToPdf(); mountFallbackRelated('ipynb-to-pdf'); }
 }
 
 function navigateTo(url) {
@@ -2961,6 +3065,7 @@ function navigateTo(url) {
         render();
     }
 }
+window.navigate = navigateTo;
 
 // Intercept clicks for SPA navigation
 document.addEventListener('click', (e) => {
@@ -2994,10 +3099,10 @@ document.addEventListener('click', (e) => {
 // Handle Back/Forward buttons
 window.addEventListener('popstate', render);
 
-if (document.readyState === 'complete') {
+if (document.readyState !== 'loading') {
     initApp();
 } else {
-    window.addEventListener('load', initApp);
+    document.addEventListener('DOMContentLoaded', initApp);
 }
 
 function showPreview(url) {
@@ -3489,137 +3594,38 @@ function initCompressor() {
     };
 }
 function initPDF() {
-    const input = document.getElementById('pdf-input');
-    const status = document.getElementById('pdf-status');
-    const progress = document.getElementById('pdf-progress');
-    const statusText = document.getElementById('pdf-status-text');
-    const slider = document.getElementById('pdf-qual-slider');
-    const qualVal = document.getElementById('pdf-qual-val');
-    const actions = document.getElementById('pdf-actions');
-    const computing = document.getElementById('pdf-computing');
-    const origSizeEl = document.getElementById('pdf-orig-size');
-    const newSizeEl = document.getElementById('pdf-new-size');
-    const dlBtn = document.getElementById('dl-pdf-btn');
-    const prevBtn = document.getElementById('preview-pdf-btn');
-
-    let currentFile = null;
-    let debounceTimer = null;
-
-    if (slider && qualVal) {
-        slider.addEventListener('input', () => {
-            qualVal.innerText = slider.value;
-            if (currentFile) {
-                // Debounce simple size calculation/compression logic
-                clearTimeout(debounceTimer);
-                actions.classList.add('hidden');
-                computing.classList.remove('hidden');
-                newSizeEl.innerText = "...";
-
-                debounceTimer = setTimeout(() => {
-                    compressPDF(currentFile, parseInt(slider.value) / 100);
-                }, 600); // 600ms debounce
-            }
-        });
-    }
-
-    input.addEventListener('change', () => {
-        if (input.files.length > 0) {
-            currentFile = input.files[0];
-            origSizeEl.innerText = formatSize(currentFile.size);
-            newSizeEl.innerText = "...";
-
-            // Initial run
-            compressPDF(currentFile, parseInt(slider.value) / 100);
-        }
-    });
-
-    function formatSize(bytes) {
-        return (bytes / 1024).toFixed(1) + ' KB';
-    }
-
-    async function compressPDF(file, quality) {
-        // Show status
-        status.classList.remove('hidden');
-        actions.classList.add('hidden');
-        computing.classList.add('hidden');
-        progress.style.width = '0%';
-        statusText.innerText = "Initializing...";
-
-        try {
-            const fileReader = new FileReader();
-            fileReader.onload = async function () {
-                const typedarray = new Uint8Array(this.result);
-                const pdf = await pdfjsLib.getDocument(typedarray).promise;
-                const newPdf = new jspdf.jsPDF();
-                const totalPages = pdf.numPages;
-
-                for (let i = 1; i <= totalPages; i++) {
-                    statusText.innerText = `Processing page ${i} of ${totalPages}...`;
-                    progress.style.width = `${(i / totalPages) * 100}%`;
-
-                    const page = await pdf.getPage(i);
-                    const viewport = page.getViewport({ scale: 1.0 });
-                    const canvas = document.createElement('canvas'); // Off-screen canvas
-                    const ctx = canvas.getContext('2d');
-                    canvas.height = viewport.height;
-                    canvas.width = viewport.width;
-
-                    await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-
-                    // Compress image
-                    const imgData = canvas.toDataURL('image/jpeg', quality);
-
-                    if (i > 1) newPdf.addPage();
-                    newPdf.setPage(i);
-                    const imgProps = newPdf.getImageProperties(imgData);
-                    const pdfWidth = newPdf.internal.pageSize.getWidth();
-                    const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
-                    newPdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);
-                }
-
-                // Finish
-                const pdfBlob = newPdf.output('blob');
-                const url = URL.createObjectURL(pdfBlob);
-
-                // Update UI
-                newSizeEl.innerText = formatSize(pdfBlob.size);
-
-                dlBtn.href = url;
-                dlBtn.download = `compressed_${file.name}`;
-                prevBtn.onclick = () => showPreview(url);
-                dlBtn.onclick = () => setTimeout(showSuccessModal, 1000);
-
-                status.classList.add('hidden');
-                actions.classList.remove('hidden');
-            };
-            fileReader.readAsArrayBuffer(file);
-        } catch (e) {
-            console.error(e);
-            statusText.innerText = "Error: " + e.message;
-        }
+    if (window.ArticlarityPdfTools?.initCompressPdf) {
+        window.ArticlarityPdfTools.initCompressPdf();
     }
 }
 function initHumanizer() {
-    document.getElementById('btn-humanize').addEventListener('click', async () => {
-        const text = document.getElementById('human-input').value;
-        if (!geminiApiKey) return alert('Please set API Key in menu first!');
+    window.ArticlarityPdfTools?.mountRelatedTools?.('humanizer');
+    const btn = document.getElementById('btn-humanize');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', async () => {
+        const text = document.getElementById('human-input')?.value || '';
+        const keyInput = document.getElementById('api-key');
+        const activeKey = (keyInput?.value || geminiApiKey || '').trim();
+        if (!activeKey) return alert('Please save your Gemini API key first.');
 
         const resDiv = document.getElementById('human-result');
-        resDiv.innerText = "Humanizing...";
+        resDiv.innerText = 'Refining text for clarity...';
 
         try {
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${geminiApiKey}`, {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${encodeURIComponent(activeKey)}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ contents: [{ parts: [{ text: "Rewrite this to sound 100% human, vary sentence length, use casual tone: " + text }] }] })
+                body: JSON.stringify({ contents: [{ parts: [{ text: 'Rewrite the following draft to read clearly, concisely, and naturally while preserving its original meaning:\n\n' + text }] }] })
             });
             const data = await res.json();
+            if (!res.ok || !data?.candidates?.[0]?.content?.parts?.[0]?.text) {
+                throw new Error(data?.error?.message || 'Unexpected response from Gemini API.');
+            }
             resDiv.innerText = data.candidates[0].content.parts[0].text;
-
-            // Trigger Engagement 
-            setTimeout(showSuccessModal, 3000);
+            setTimeout(showSuccessModal, 2500);
         } catch (e) {
-            resDiv.innerText = "Error: " + e.message;
+            resDiv.innerText = 'Error: ' + (e.message || e);
         }
     });
 }
@@ -3682,6 +3688,17 @@ window.genQR = function () {
     }
 };
 
+window.saveKey = function () {
+    const inp = document.getElementById('api-key');
+    const key = inp ? inp.value.trim() : '';
+    if (!key) return alert('Please paste a valid Google Gemini API key.');
+    localStorage.setItem('articlarity_api_key', key);
+    geminiApiKey = key;
+    const modalInp = document.getElementById('global-api-key');
+    if (modalInp) modalInp.value = key;
+    alert('Gemini API key saved locally in browser storage.');
+};
+
 const saveBtn = document.getElementById('save-api-key');
 if (saveBtn) {
     saveBtn.addEventListener('click', () => {
@@ -3689,6 +3706,8 @@ if (saveBtn) {
         if (key) {
             localStorage.setItem('articlarity_api_key', key);
             geminiApiKey = key;
+            const inlineInp = document.getElementById('api-key');
+            if (inlineInp) inlineInp.value = key;
             document.getElementById('api-modal').classList.add('hidden');
             alert("Key Saved!");
         }
@@ -3708,6 +3727,9 @@ function initPdfArranger() {
 }
 
 function initWatermark() {
+    if (window.ArticlarityPdfTools?.initWatermark) {
+        return window.ArticlarityPdfTools.initWatermark();
+    }
     const input = document.getElementById('watermark-input');
     const rotIn = document.getElementById('wm-rotation');
     const rotVal = document.getElementById('wm-rot-val');
@@ -3792,8 +3814,7 @@ function initWatermark() {
 
             // Save and render to canvas
             const pdfBytes = await singlePageDoc.save();
-            const loadingTask = pdfjsLib.getDocument(pdfBytes);
-            const pdf = await loadingTask.promise;
+            const { pdf } = await window.ArticlarityPdfCore.openPdfJsDocument(pdfBytes);
             const pdfPage = await pdf.getPage(1);
 
             const viewport = pdfPage.getViewport({ scale: 0.6 }); // Scale for preview
@@ -3866,6 +3887,9 @@ function initWatermark() {
 }
 
 function initPageNumber() {
+    if (window.ArticlarityPdfTools?.initPageNumbers) {
+        return window.ArticlarityPdfTools.initPageNumbers();
+    }
     const input = document.getElementById('pagenum-input');
     const btn = document.getElementById('btn-add-pagenums');
     const canvas = document.getElementById('pg-preview-canvas');
@@ -3942,8 +3966,7 @@ function initPageNumber() {
 
             // Render
             const pdfBytes = await singlePageDoc.save();
-            const loadingTask = pdfjsLib.getDocument(pdfBytes);
-            const pdf = await loadingTask.promise;
+            const { pdf } = await window.ArticlarityPdfCore.openPdfJsDocument(pdfBytes);
             const pdfPage = await pdf.getPage(1);
 
             const viewport = pdfPage.getViewport({ scale: 0.6 });

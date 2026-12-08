@@ -1,274 +1,478 @@
+/**
+ * Articlarity Unified Static Generator (prerender.js)
+ * Generates and synchronizes every tool subdirectory page + sitemap.xml with:
+ *  - Exact trailing-slash canonical URLs matching og:url and twitter:url
+ *  - Shared unified header & footer (© 2026, assets/logo.png, About Us)
+ *  - Zero API Key button or modal on local tool pages (shown strictly on /humanizer/)
+ *  - Google AdSense tag (ca-pub-1901141379807985)
+ *  - Distinct JSON-LD schema & unique pre-rendered body content per tool
+ *  - Zero legacy PDF.js 3.11.174 CDN tags (PDF.js >= 4.10.38 loads safely via pdf-core.js)
+ */
 const fs = require('fs');
 const path = require('path');
-const puppeteer = require('puppeteer');
-const { promisify } = require('util');
+const vm = require('vm');
 
-const writeFile = promisify(fs.writeFile);
-const mkdir = promisify(fs.mkdir);
+const ROOT = __dirname;
+const TODAY = '2026-12-08';
 
-const BASE_URL = 'http://localhost:8080'; // We will serve the local directory here
-const OUTPUT_DIR = __dirname;
-const SITEMAP_HOST = 'https://articlarity.com';
+function loadTemplatesFromAssets() {
+    const sandbox = { window: {}, globalThis: {} };
+    sandbox.window = sandbox;
+    sandbox.globalThis = sandbox;
+    vm.createContext(sandbox);
+    const tplCode = fs.readFileSync(path.join(ROOT, 'assets/page-templates.js'), 'utf8');
+    vm.runInContext(tplCode, sandbox);
+    return sandbox.ArticlarityPageTemplates || {};
+}
 
-const ROUTES = [
+function loadLegacyTemplateFromScript(varName) {
+    const script = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+    const re = new RegExp(`const\\s+${varName}\\s*=\\s*\`([\\s\\S]*?)\\n\`;`);
+    const m = script.match(re);
+    return m ? m[1] : '';
+}
+
+const templates = loadTemplatesFromAssets();
+
+const PAGES = [
     {
-        path: '/',
-        name: 'dashboard',
-        title: 'Articlarity - Free Online PDF, Image & AI Tools | No Login Required',
-        description: 'Access 15+ free online tools for creators and students. Compress Images & PDFs, Merge Files, Humanize AI Text, Generate QR Codes, and more. Secure, client-side processing.',
-        keywords: 'pdf tools, image compressor, ai text humanizer, pdf merger, free online tools'
+        slug: 'pdf-tools',
+        title: 'PDF Tools Hub — Every Private Client-Side PDF Tool | Articlarity',
+        description: 'Browse 15+ local client-side PDF tools: Merge, Split, Arrange, Compress, Rotate, Watermark, Page Numbers, Metadata Cleaner, Redact, OCR, Protect & Sign — zero file uploads.',
+        keywords: 'pdf tools hub, offline pdf tools, browser pdf editor, private pdf utilities',
+        bodyHtml: templates.pdfHubPage
     },
     {
-        path: '/attendance-calculator',
-        name: 'attendance-calculator',
-        title: 'Attendance Calculator — Check Skip Eligibility',
-        description: 'Calculate attendance percentage instantly. Check if you can skip class or must attend. Ideal for college students under 75% rule. Fast and accurate offline tool.',
-        keywords: 'attendance calculator, 75% calculator, skip class calculator, percentage attendance online, university attendance rule'
+        slug: 'compress-pdf',
+        title: 'Compress PDF Online Free — Lossless & Visual Reducer | Articlarity',
+        description: 'Reduce PDF size privately in your browser with Lossless structural cleanup or Visual JPEG compression. Displays exact before/after size and never returns a larger file.',
+        keywords: 'compress pdf, reduce pdf size, lossless pdf compression, shrink pdf under 1mb',
+        bodyHtml: templates.compressPdfPage
     },
     {
-        path: '/ai-humanizer',
-        name: 'ai-humanizer',
-        title: 'AI Humanizer — Make AI Text Sound Human',
-        description: 'Convert AI-written text into natural human language. Rewrite essays, assignments & emails to pass originality checks. Free online AI-to-human tool.',
-        keywords: 'ai humanizer, humanize text, bypass ai writing, rewrite essays, ai plagiarism fixer'
+        slug: 'rotate-pdf',
+        title: 'Rotate PDF Pages Free — Lossless 90, 180 & 270 Degree Rotation | Articlarity',
+        description: 'Rotate individual PDF pages, page ranges, or entire documents by 90°, 180°, or 270° right in your browser with live thumbnail previews.',
+        keywords: 'rotate pdf, flip upside down pdf, fix sideways pdf pages',
+        bodyHtml: templates.rotatePdfPage
     },
     {
-        path: '/image-compressor-100kb',
-        name: 'image-compressor-100kb',
-        title: 'Smart Image Compressor — Reduce Image Below 100KB',
-        description: 'Compress JPG, PNG, WEBP to specific size like 100KB without losing clarity. Offline browser compression. Perfect for forms and uploads.',
-        keywords: 'compress image online, reduce image size, 100kb image tool, jpg size reducer, png compressor free'
+        slug: 'pagenumber',
+        title: 'Add Page Numbers to PDF — Rotation-Aware Pagination | Articlarity',
+        description: 'Stamp customizable page numbers (1 of N, Page 1, custom range, skip cover page) onto PDFs including sideways 90/180/270 degree rotated scans.',
+        keywords: 'add page numbers to pdf, paginate pdf, number pdf pages',
+        bodyHtml: templates.pageNumberPage
     },
     {
-        path: '/file-merger',
-        name: 'file-merger',
-        title: 'Universal File Merger — Merge PDF, PPTX, PPT, Images & Text Free | Articlarity',
-        description: 'Merge PowerPoint (PPTX & PPT), PDF, JPG, PNG, WebP, and TXT files into one PDF or PPTX deck 100% client-side in your browser. Reorder, rotate, duplicate pages visually with zero uploads.',
-        keywords: 'merge pptx and pdf, combine powerpoint and pdf, ppt to pdf merger, universal file merger, merge pdf pptx images online, client side pdf merger'
+        slug: 'watermark',
+        title: 'Watermark PDF Free — Latin, Telugu, Hindi & Custom Fonts | Articlarity',
+        description: 'Add semi-transparent diagonal, centered, or tiled watermarks to PDFs locally. Supports Telugu, Hindi, Unicode scripts, custom .ttf fonts, and rotated pages.',
+        keywords: 'watermark pdf, add draft stamp pdf, confidential watermark pdf',
+        bodyHtml: templates.watermarkPage
     },
     {
-        path: '/pdf-splitter',
-        name: 'pdf-splitter',
-        title: 'Universal & PDF Splitter — Split PDF, PPTX Slides, Images, CSV & Any File Free | Articlarity',
-        description: 'Split PDF pages visually, split PowerPoint (.pptx, .ppt) decks, split oversized PDFs under target MB size, slice images into grids or posters, split CSV/text files keeping headers, or chunk any binary file 100% client-side in JS.',
-        keywords: 'pdf splitter, split pdf online free, extract pdf pages, split pdf by file size mb, pptx slide splitter, split image into grid, csv file splitter keep header, universal file splitter'
+        slug: 'remove-metadata',
+        title: 'Remove PDF Metadata — Scrub Author, Title, Dates & XMP Stream | Articlarity',
+        description: 'Inspect and completely strip hidden Info dictionary fields and Catalog XMP XML metadata streams from PDFs, then verify by re-parsing.',
+        keywords: 'remove pdf metadata, strip xmp metadata pdf, clean pdf author creator',
+        bodyHtml: templates.removeMetadataPage
     },
     {
-        path: '/img-to-pdf',
-        name: 'img-to-pdf',
-        title: 'Image to PDF Converter — Turn JPG & PNG into PDF',
-        description: 'Convert multiple images into a single PDF file. JPG, PNG, WEBP support. Offline secure conversion. Free and fast.',
-        keywords: 'image to pdf, jpg to pdf, png converter pdf, photos to pdf, convert images'
+        slug: 'pdf-to-images',
+        title: 'PDF to JPG / PNG Converter — HD Page Export & ZIP | Articlarity',
+        description: 'Convert PDF pages one by one to high-resolution JPG or lossless PNG images locally via PDF.js 4.10.38 with batch ZIP download.',
+        keywords: 'pdf to jpg, pdf to png, pdf pages to images, export pdf as jpg',
+        bodyHtml: templates.pdfToImagesPage
     },
     {
-        path: '/pdf-compressor',
-        name: 'pdf-compressor',
-        title: 'PDF Compressor — Shrink Large PDF Sizes',
-        description: 'Compress PDF files without losing text clarity. Offline processing. Email & upload friendly file output. Free PDF size reducer.',
-        keywords: 'compress pdf, reduce pdf size, pdf file shrink, pdf optimizer, pdf resize tool'
+        slug: 'pdf-to-text',
+        title: 'PDF to Text Extractor — Extract Embedded Text Layer Free | Articlarity',
+        description: 'Extract clean selectable text page-by-page from digital PDFs into TXT locally, with honest scan warnings when a PDF contains image-only pages.',
+        keywords: 'pdf to text, extract text from pdf, copy text from pdf, pdf to txt',
+        bodyHtml: templates.pdfToTextPage
     },
     {
-        path: '/qr-generator',
-        name: 'qr-generator',
-        title: 'QR Generator — Create QR Codes Instantly',
-        description: 'Generate QR codes for links, WiFi passwords & text. Zero upload, offline safe. Download high-quality QR images for free.',
-        keywords: 'qr generator, qr code maker, online qr tool, create qr image, qr browser tool'
+        slug: 'protect-pdf',
+        title: 'Protect PDF with Password — Client-Side AES-256 QPDF Encryption | Articlarity',
+        description: 'Encrypt PDFs with AES-256 open and permission passwords completely offline inside your browser using QPDF WebAssembly.',
+        keywords: 'protect pdf, password lock pdf, encrypt pdf offline aes-256',
+        bodyHtml: templates.protectPdfPage
     },
     {
-        path: '/pdf-arranger',
-        name: 'pdf-arranger',
-        title: 'PDF & PPTX Arranger — Reorder, Rotate & Delete PDF Pages or PowerPoint Slides | Articlarity',
-        description: 'Visually reorder, rotate, duplicate, or delete PDF pages and PowerPoint (.pptx, .ppt) slides 100% client-side in your browser. Export lossless PPTX or searchable PDF.',
-        keywords: 'pdf arranger, pptx arranger, reorder powerpoint slides online, rearrange pdf and pptx pages, delete pptx slides free, rotate pdf pages offline'
+        slug: 'unlock-pdf',
+        title: 'Unlock PDF With Password — Save Unencrypted Copy Locally | Articlarity',
+        description: 'Remove password protection from an authorized PDF using your known password via QPDF WebAssembly directly in your browser.',
+        keywords: 'unlock pdf, decrypt pdf with password, remove pdf open password',
+        bodyHtml: templates.unlockPdfPage
     },
     {
-        path: '/pdf-watermark',
-        name: 'pdf-watermark',
-        title: 'Watermark PDF — Add Custom Text Watermarks',
-        description: 'Add text watermarks to PDF pages. Branding, copyright & draft labels supported. Fully offline, no upload required.',
-        keywords: 'watermark pdf, pdf text watermark, pdf brand tool, secure pdf watermarks'
+        slug: 'sign-pdf',
+        title: 'Sign PDF Visually — Draw, Type or Stamp Signature Offline | Articlarity',
+        description: 'Add a visual graphical signature (draw, type, or upload PNG) onto any page of a PDF locally with rotation-aware positioning. Visual stamp only.',
+        keywords: 'sign pdf visually, draw signature on pdf, stamp signature pdf',
+        bodyHtml: templates.signPdfPage
     },
     {
-        path: '/page-numberer',
-        name: 'page-numberer',
-        title: 'Add Page Numbers to PDF — Page Numberer Tool',
-        description: 'Number PDF pages professionally. Adjust positions, margins, and start points. Best for research & report formatting.',
-        keywords: 'pdf numbering, add page numbers, pdf index tool, number pages pdf'
+        slug: 'application-kit',
+        title: 'Exam & Job Application Kit — Photo, Signature & Certificate Prep | Articlarity',
+        description: 'Prepare exam photos, white-background signatures, and marksheet PDFs matching exact pixel, Min/Max KB limits, and ZIP checklist offline on mobile or PC.',
+        keywords: 'exam photo size 20kb 50kb, signature resizer 10kb 20kb, application kit student form upload',
+        bodyHtml: templates.applicationKitPage
     },
     {
-        path: '/mp4-to-mp3',
-        name: 'mp4-to-mp3',
-        title: 'MP4 to MP3 Converter — Extract Audio Offline',
-        description: 'Convert MP4 video into MP3 audio locally. Perfect for lectures, music clips and voice notes. High quality output.',
-        keywords: 'mp4 to mp3, extract mp3, video audio converter, sound extractor'
+        slug: 'scan-to-pdf',
+        title: 'Scan to PDF with OCR — English, Hindi & Telugu Searchable PDF | Articlarity',
+        description: 'Photograph documents or notes on your phone, crop & clean shadows to crisp B&W, run optional Tesseract OCR (EN/HI/TE), and save a searchable multi-page PDF.',
+        keywords: 'scan to pdf, camera document scanner browser, ocr pdf hindi telugu english',
+        bodyHtml: templates.scanToPdfPage
     },
     {
-        path: '/case-converter',
-        name: 'case-converter',
-        title: 'Case Converter — Uppercase, Lowercase & Title Tools',
-        description: 'Convert text to uppercase, lowercase, title case & more. Perfect for students, writers, and developers. Free editor.',
-        keywords: 'uppercase converter, lowercase converter, title case online, text formatting'
+        slug: 'image-studio',
+        title: 'Image Resize, Crop & Format Converter — JPG, PNG & WebP | Articlarity',
+        description: 'Crop photos with passport and signature guides, resize exact pixel dimensions safely on mobile & desktop, rotate, and convert JPG, PNG, and WebP locally.',
+        keywords: 'resize image pixels, crop passport photo, jpg png webp converter',
+        bodyHtml: templates.imageStudioPage
     },
     {
-        path: '/word-counter',
-        name: 'word-counter',
-        title: 'Word Counter Pro — Count Words, Characters & Paragraphs',
-        description: 'Instant word & character counting tool. Track essay length, social media limits & document size. Free & accurate.',
-        keywords: 'word counter, character counter, text counter online, essay count'
+        slug: 'assignment-builder',
+        title: 'Assignment Builder — Cover Page, Scans, Page Numbers & MB Limit | Articlarity',
+        description: 'Build submission-ready assignment PDFs from photos and PDFs with a formatted academic cover page, auto page numbers, and size cap verification.',
+        keywords: 'assignment pdf maker, academic cover page generator pdf, merge photos homework pdf',
+        bodyHtml: templates.assignmentBuilderPage
     },
     {
-        path: '/privacy-mode',
-        name: 'privacy-mode',
-        title: 'Maximum Privacy Mode — Offline File Processing',
-        description: 'All tools use local browser processing — files never leave your device. Zero cloud upload security model.',
-        keywords: 'offline pdf tools, secure file tool, no upload pdf, webassembly document processing'
+        slug: 'redact-pdf',
+        title: 'Secure PDF Redactor — Permanent Blackout, Flatten & Verify | Articlarity',
+        description: 'Permanently redact sensitive words or boxes in PDFs by flattening pages, stripping annotations and XMP metadata, and re-verifying 0 text matches remain.',
+        keywords: 'redact pdf permanently, flatten redact pdf, remove sensitive text pdf',
+        bodyHtml: templates.redactPdfPage
+    },
+    {
+        slug: 'recipes',
+        title: 'PDF Workflow Recipes — One-Click Multi-Step Automation | Articlarity',
+        description: 'Chain PDF rotation, page numbers, watermarks, lossless compression, and metadata scrubbing into one reusable workflow locally with JSON export/import.',
+        keywords: 'pdf workflow automation, chain pdf tools, batch pdf recipe',
+        bodyHtml: templates.recipesPage
+    },
+    {
+        slug: 'converter',
+        title: 'Universal File Converter Hub — PDF, DOCX, PPTX & Images | Articlarity',
+        description: 'Drop any PDF, Word (.docx), PowerPoint (.pptx/.ppt), image, or notebook to preview sanitized conversions and launch matching local converters.',
+        keywords: 'universal file converter, docx to pdf browser, pdf pptx converter hub',
+        bodyHtml: templates.converterHubPage
+    },
+    {
+        slug: 'compressor',
+        title: 'Smart Image Compressor — Target KB Size & Exam Presets | Articlarity',
+        description: 'Compress JPG, PNG, and WebP images by quality percentage or target KB size (20 KB signature, 50 KB exam photo, 100 KB portal) privately on-device.',
+        keywords: 'image compressor kb, compress jpg under 50kb, exam photo compressor',
+        bodyHtml: loadLegacyTemplateFromScript('compressorPage')
+    },
+    {
+        slug: 'img-to-pdf',
+        title: 'Images to PDF Converter — JPG, PNG & WebP to PDF | Articlarity',
+        description: 'Convert photos, receipts, and scanned pages into cleanly formatted A4, Letter, or original-size PDF documents directly in your browser.',
+        keywords: 'images to pdf, jpg to pdf free, png to pdf browser',
+        bodyHtml: loadLegacyTemplateFromScript('imgToPdfPage')
+    },
+    {
+        slug: 'file-merger',
+        title: 'Universal File Merger — Merge PDF, PPTX, PPT, Images & Text | Articlarity',
+        description: 'Combine PDFs, PowerPoint presentations (.pptx/.ppt), images, and text files natively into one PDF or PPTX deck right inside your browser.',
+        keywords: 'merge pdf pptx, universal file merger, combine ppt and pdf client side',
+        preserveExistingMain: true
+    },
+    {
+        slug: 'pdf-arranger',
+        title: 'PDF & PPTX Arranger — Reorder, Rotate & Delete Pages or Slides | Articlarity',
+        description: 'Visually reorder, rotate, duplicate, or delete PDF pages and PowerPoint slides with undo/redo and lossless native PPTX export.',
+        keywords: 'arrange pdf pages, reorder pptx slides, lossless pptx organizer',
+        preserveExistingMain: true
+    },
+    {
+        slug: 'pdf-splitter',
+        title: 'Universal & PDF Splitter — Split PDF, PPTX, Images & Files | Articlarity',
+        description: 'Extract specific pages, split every N pages, split by target MB size, slice sprite grids, or extract PPT/PPTX slides directly in your browser.',
+        keywords: 'split pdf online free, extract pdf pages, split pptx slides browser',
+        preserveExistingMain: true
+    },
+    {
+        slug: 'attendance',
+        title: 'College Attendance Calculator — 75% Target & Bunk Planner | Articlarity',
+        description: 'Calculate current attendance percentage and see exact classes required to hit or maintain 75% or custom attendance rules privately offline.',
+        keywords: 'attendance calculator 75 percent, classes needed calculator student',
+        bodyHtml: loadLegacyTemplateFromScript('attendancePage')
+    },
+    {
+        slug: 'case',
+        title: 'Case Converter — Uppercase, Lowercase, Title & Sentence Case | Articlarity',
+        description: 'Convert text effortlessly between UPPERCASE, lowercase, Title Case, Sentence case, aLtErNaTiNg, and inverse case offline.',
+        keywords: 'case converter, title case converter, uppercase lowercase online',
+        bodyHtml: loadLegacyTemplateFromScript('caseConverterPage')
+    },
+    {
+        slug: 'counter',
+        title: 'Word & Character Counter — Live Text Statistics | Articlarity',
+        description: 'Count words, characters (with and without spaces), sentences, and paragraphs instantaneously inside your browser.',
+        keywords: 'word counter, character count online, sentence paragraph counter',
+        bodyHtml: loadLegacyTemplateFromScript('wordCounterPage')
+    },
+    {
+        slug: 'qr',
+        title: 'QR Code Generator — High-Contrast Static PNG Free | Articlarity',
+        description: 'Generate non-expiring static QR codes for URLs, Wi-Fi passwords, and text cleanly inside your browser and download crisp PNGs.',
+        keywords: 'qr code generator free, wifi qr generator, static qr png',
+        extraScripts: ['https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'],
+        bodyHtml: loadLegacyTemplateFromScript('qrGeneratorPage')
+    },
+    {
+        slug: 'ipynb-to-pdf',
+        title: 'Jupyter IPYNB to PDF Converter — Free Browser Exporter | Articlarity',
+        description: 'Convert .ipynb Jupyter Notebook files with code, markdown, outputs, and MathJax equations cleanly to PDF in your browser.',
+        keywords: 'ipynb to pdf, jupyter notebook to pdf online, convert ipynb browser',
+        preserveExistingHeadExtras: true,
+        bodyHtml: loadLegacyTemplateFromScript('ipynbToPdfPage')
+    },
+    {
+        slug: 'humanizer',
+        title: 'AI Text Humanizer — Clearer, More Natural Writing | Articlarity',
+        description: 'Refine stiff AI drafts into clearer, more natural human prose using your own Google Gemini API key. Clear privacy notice: text sends to Google Gemini.',
+        keywords: 'ai text humanizer, clearer natural writing, polish ai drafts, gemini byok',
+        isHumanizer: true,
+        bodyHtml: loadLegacyTemplateFromScript('humanizerPage')
     }
 ];
 
-async function generateSitemap() {
-    console.log('Generating Sitemap...');
-    const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${ROUTES.map(route => `    <url>
-        <loc>${SITEMAP_HOST}${route.path === '/' ? '' : route.path}</loc>
-        <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>${route.path === '/' ? '1.0' : '0.8'}</priority>
-    </url>`).join('\n')}
-</urlset>`;
-
-    await writeFile(path.join(OUTPUT_DIR, 'sitemap.xml'), sitemapContent);
-    console.log('✅ Sitemap generated.');
+function extractAppRootHtml(existingHtml) {
+    const startMarker = '<div id="app-root"';
+    const idx = existingHtml.indexOf(startMarker);
+    if (idx === -1) return null;
+    const tagEnd = existingHtml.indexOf('>', idx);
+    if (tagEnd === -1) return null;
+    const afterStart = existingHtml.slice(tagEnd + 1);
+    const endMarker = '\n    </main>';
+    const endIdx = afterStart.lastIndexOf(endMarker);
+    if (endIdx === -1) return null;
+    // Strip trailing </div> closing #app-root cleanly
+    let block = afterStart.slice(0, endIdx);
+    const lastDiv = block.lastIndexOf('</div>');
+    return lastDiv !== -1 ? block.slice(0, lastDiv) : block;
 }
 
-async function runPrerender() {
-    // 1. Start a simple local server to serve the current directory
-    // We use a simple python command or similar, but for node script we can use 'http-server' or just rely on file:// if simple,
-    // but file:// often has CORS issues with modules.
-    // Let's assume we can run `npx http-server` or similar in parallel, OR better: use puppeteer's request interception to serve local files?
-    // EASIEST: Just use `npx http-server . -p 8080` separately, OR spawn it here.
+function buildPageHtml(cfg) {
+    const canonical = `https://articlarity.com/${cfg.slug}/`;
+    const isHum = Boolean(cfg.isHumanizer);
 
-    console.log('Starting Prerender Build...');
+    const extraHeadLibs = (cfg.extraScripts || [])
+        .map(src => `<script src="${src}" defer></script>`)
+        .join('\n    ');
 
-    // Spawn http-server
-    const { spawn } = require('child_process');
-    const server = spawn('npx', ['http-server', '.', '-p', '8080']);
+    const ipynbHeadLibs = cfg.preserveExistingHeadExtras ? `
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>` : '';
 
-    // Give server a moment to start
-    await new Promise(r => setTimeout(r, 2000));
-
-    const browser = await puppeteer.launch({ headless: "new" });
-    const page = await browser.newPage();
-
-    for (const route of ROUTES) {
-        if (route.path === '/') continue; // Index is already there, we might just want to update meta tags for it manually or overwrite it carefully (careful not to break build script logic). 
-        // Actually, we usually want to generate index.html too if we were purely static, but here index.html is the Source of Truth.
-        // We will SKIP writing index.html to avoid overwriting the source file, but we should ensure the source file has the correct meta tags for the home page.
-
-        console.log(`Prerendering: ${route.path}`);
-
-        try {
-            // Navigate to the route
-            // We append the hash if our app was hash based, but we moved to history API.
-            // On a static server, /attendance might 404 if directory doesn't exist.
-            // So we strictly load the ROOT index.html, then script navigates?
-            // NO, `http-server` allows SPA fallback usually with -P proxy, but standard http-server doesn't.
-            // Strategy: Load root, then use page.evaluate to pushState.
-
-            await page.goto(`${BASE_URL}`, { waitUntil: 'networkidle0' });
-
-            // Navigate client-side
-            await page.evaluate((path) => {
-                window.history.pushState(null, '', path);
-                window.dispatchEvent(new Event('popstate')); // Trigger our listener or just call render
-                // Our script.js handles popstate, but let's call render directly to be safe if popstate isn't caught
-                if (window.render) window.render();
-            }, route.path);
-
-            // Wait for content to render (look for specific selectors or just wait a bit)
-            await new Promise(r => setTimeout(r, 1000)); // Simple wait for rendering
-
-            // Get HTML
-            // We want to grab the current state of the DOM.
-            // However, we want to ensure <head> tags are updated.
-            // Our client-side JS currently doesn't update specific meta tags dynamically (we only proposed it).
-            // So we will INJECT them here in Node.
-
-            let html = await page.content();
-
-            // Inject Meta Tags
-            // Replace <title>...</title>
-            html = html.replace(/<title>.*?<\/title>/, `<title>${route.title}</title>`);
-
-            // Helper to replace content in meta tags
-            const replaceMeta = (name, content) => {
-                const regex = new RegExp(`<meta name="${name}" content=".*?">`);
-                if (regex.test(html)) {
-                    html = html.replace(regex, `<meta name="${name}" content="${content}">`);
-                } else {
-                    html = html.replace('</head>', `<meta name="${name}" content="${content}">\n</head>`);
-                }
-            };
-
-            const replaceProperty = (property, content) => {
-                const regex = new RegExp(`<meta property="${property}" content=".*?">`);
-                if (regex.test(html)) {
-                    html = html.replace(regex, `<meta property="${property}" content="${content}">`);
-                } else {
-                    html = html.replace('</head>', `<meta property="${property}" content="${content}">\n</head>`);
-                }
-            };
-
-            // Standard SEO
-            replaceMeta('description', route.description);
-            replaceMeta('keywords', route.keywords);
-
-            // Open Graph
-            replaceProperty('og:title', route.title);
-            replaceProperty('og:description', route.description);
-            replaceProperty('og:url', `${SITEMAP_HOST}${route.path === '/' ? '' : route.path}`);
-
-            // Twitter
-            replaceProperty('twitter:title', route.title);
-            replaceProperty('twitter:description', route.description);
-            replaceProperty('twitter:url', `${SITEMAP_HOST}${route.path === '/' ? '' : route.path}`);
-
-            // Ensure canonical link is correct
-            const canonicalTag = `<link rel="canonical" href="${SITEMAP_HOST}${route.path === '/' ? '' : route.path}">`;
-            if (html.includes('<link rel="canonical"')) {
-                html = html.replace(/<link rel="canonical".*?>/, canonicalTag);
-            } else {
-                html = html.replace('</head>', `${canonicalTag}\n</head>`);
-            }
-
-            // Create Directory
-            const dir = path.join(OUTPUT_DIR, route.name);
-            if (!fs.existsSync(dir)) {
-                await mkdir(dir);
-            }
-
-            // Write index.html
-            // We need to fix relative paths for scripts/css since we are now in a subdir
-            // e.g. src="script.js" -> src="../script.js"
-            html = html.replace(/src="script.js"/g, 'src="../script.js"');
-            html = html.replace(/href="style.css"/g, 'href="../style.css"');
-            // Also fixes for linked images if any use relative paths? Ideally use absolute or root-relative in source.
-
-            await writeFile(path.join(dir, 'index.html'), html);
-            console.log(`✅ Generated ${route.name}/index.html`);
-
-        } catch (e) {
-            console.error(`❌ Error on ${route.path}:`, e);
-        }
+    let appRootInner = cfg.bodyHtml || '';
+    const outFile = path.join(ROOT, cfg.slug, 'index.html');
+    if (cfg.preserveExistingMain && fs.existsSync(outFile)) {
+        const extracted = extractAppRootHtml(fs.readFileSync(outFile, 'utf8'));
+        if (extracted) appRootInner = extracted;
     }
 
-    await browser.close();
-    server.kill();
+    const apiKeyBtnHtml = isHum
+        ? `<button id="add-api-key" type="button" class="text-xs sm:text-sm font-semibold text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 px-3 py-1.5 rounded-lg">🔑 API Key</button>`
+        : '';
 
-    await generateSitemap();
+    const apiModalHtml = isHum ? `
+    <div id="api-modal" data-keep="true" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50">
+        <div class="bg-white dark:bg-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl max-w-md w-full mx-4 border border-slate-200 dark:border-slate-700">
+            <h3 class="text-xl font-bold mb-2">Google Gemini API Key</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 leading-relaxed">
+                Used exclusively on AI Text Humanizer. Stored in localStorage and sent straight to Google.
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Get key here</a>.
+            </p>
+            <input type="password" id="global-api-key" class="w-full border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 p-3 rounded-xl mb-4" placeholder="AIzaSy...">
+            <div class="flex justify-end gap-3">
+                <button type="button" onclick="document.getElementById('api-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl font-semibold">Close</button>
+                <button type="button" id="save-api-key" class="px-5 py-2 bg-purple-600 text-white rounded-xl font-bold">Save Key</button>
+            </div>
+        </div>
+    </div>` : '';
 
-    console.log('🎉 Prerender Complete!');
-    process.exit(0);
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${cfg.title}</title>
+    <meta name="description" content="${cfg.description}">
+    <meta name="keywords" content="${cfg.keywords}">
+    <meta name="author" content="Articlarity">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="canonical" href="${canonical}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="${canonical}">
+    <meta property="og:title" content="${cfg.title}">
+    <meta property="og:description" content="${cfg.description}">
+    <meta property="og:site_name" content="Articlarity">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="${canonical}">
+    <meta property="twitter:title" content="${cfg.title}">
+    <meta property="twitter:description" content="${cfg.description}">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": ${JSON.stringify(cfg.title.split(' — ')[0].split(' | ')[0])},
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web Browser",
+      "url": "${canonical}",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": ${JSON.stringify(cfg.description)}
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: { extend: { colors: { slate: { 850: '#151e2e' } } } }
+            };
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    ${extraHeadLibs}
+    ${ipynbHeadLibs}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../theme.css">
+    <script src="../theme.js" defer></script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1901141379807985" crossorigin="anonymous"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-sans flex flex-col min-h-screen transition-colors duration-300">
+
+    <header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="/" class="flex items-center gap-2.5"><img src="../assets/logo.png" alt="Articlarity Logo" class="h-9 sm:h-10 w-auto rounded-lg"></a>
+            <div class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                <a href="/pdf-tools/">PDF Hub</a>
+                <a href="/application-kit/">Application Kit</a>
+                <a href="/scan-to-pdf/">Scan PDF</a>
+                <a href="/#tools">All Tools</a>
+                <a href="/about.html">About Us</a>
+                <a href="/contact.html">Contact</a>
+            </div>
+            <div class="flex items-center gap-2">${apiKeyBtnHtml}</div>
+        </nav>
+    </header>
+
+    <main class="flex-grow container mx-auto px-3 sm:px-4 py-6 sm:py-8 relative">
+        <button id="back-to-tools" class="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-blue-600">
+            <span>←</span> All Tools
+        </button>
+
+        <div id="app-root" class="min-h-[50vh]">
+${appRootInner}
+        </div>
+    </main>
+
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-16 py-10">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm text-slate-500">&copy; 2026 Articlarity. All rights reserved.</div>
+    </footer>
+${apiModalHtml}
+    <div id="success-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-[70] p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white dark:bg-slate-800 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden p-6 text-center space-y-4">
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Your File Is Ready!</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Explore our PDF Hub or Application Kit to run your next task privately.</p>
+            <div class="flex gap-2 justify-center">
+                <a href="/pdf-tools/" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Explore PDF Hub</a>
+                <button type="button" onclick="closeSuccessModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-bold">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="preview-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[60] p-4">
+        <div class="bg-white dark:bg-slate-800 w-full h-full md:w-[90%] md:h-[90%] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center bg-slate-50 dark:bg-slate-900 px-4 py-3 border-b border-slate-200 dark:border-slate-700">
+                <h3 class="font-bold text-slate-800 dark:text-slate-100">👁️ Output Preview</h3>
+                <div class="flex items-center gap-2">
+                    <a id="preview-open-tab" href="#" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">Open Tab</a>
+                    <button type="button" onclick="zoomOut()" class="w-8 h-8 rounded-lg font-bold">➖</button>
+                    <span id="zoom-level" class="text-xs font-mono w-12 text-center">100%</span>
+                    <button type="button" onclick="zoomIn()" class="w-8 h-8 rounded-lg font-bold">➕</button>
+                    <button type="button" onclick="closePreview()" class="w-8 h-8 rounded-full font-bold text-xl">×</button>
+                </div>
+            </div>
+            <div class="flex-grow w-full h-full bg-slate-100 overflow-auto">
+                <iframe id="preview-frame" class="w-full h-full"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/tools-registry.js" defer></script>
+    <script src="../assets/pdf-core.js" defer></script>
+    <script src="../assets/site-shell.js" defer></script>
+    <script src="../assets/page-templates.js" defer></script>
+    <script src="../assets/pdf-tools-suite.js" defer></script>
+    <script src="../assets/student-media-tools.js" defer></script>
+    <script src="../assets/ppt-engine.js" defer></script>
+    <script src="../assets/merger-arranger.js" defer></script>
+    <script src="../assets/splitter-studio.js" defer></script>
+    <script src="../script.js" defer></script>
+</body>
+</html>
+`;
 }
 
-runPrerender();
+function buildSitemap() {
+    const urls = [
+        { loc: 'https://articlarity.com/', prio: '1.0' },
+        ...PAGES.map(p => ({ loc: `https://articlarity.com/${p.slug}/`, prio: p.slug === 'pdf-tools' || p.slug === 'application-kit' || p.slug === 'scan-to-pdf' || p.slug === 'compress-pdf' ? '0.9' : '0.8' })),
+        { loc: 'https://articlarity.com/about.html', prio: '0.6' },
+        { loc: 'https://articlarity.com/contact.html', prio: '0.6' },
+        { loc: 'https://articlarity.com/privacy-policy.html', prio: '0.5' },
+        { loc: 'https://articlarity.com/terms.html', prio: '0.5' },
+        { loc: 'https://articlarity.com/disclaimer.html', prio: '0.5' }
+    ];
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url>
+    <loc>${u.loc}</loc>
+    <lastmod>${TODAY}</lastmod>
+    <priority>${u.prio}</priority>
+  </url>`).join('\n')}
+</urlset>
+`;
+    fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml, 'utf8');
+}
+
+function run() {
+    for (const cfg of PAGES) {
+        const dir = path.join(ROOT, cfg.slug);
+        if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, 'index.html'), buildPageHtml(cfg), 'utf8');
+    }
+    buildSitemap();
+    console.log(`Generated ${PAGES.length} static tool pages and updated sitemap.xml.`);
+}
+
+run();
