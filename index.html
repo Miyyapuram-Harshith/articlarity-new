@@ -133,7 +133,8 @@
       <nav class="desktop-nav" aria-label="Primary">
         <a href="/?group=pdf#tools" class="nav-link" data-group-link="pdf">PDF &amp; files</a>
         <a href="/?group=images#tools" class="nav-link" data-group-link="images">Images</a>
-        <a href="/?group=writing#tools" class="nav-link" data-group-link="writing">AI writing</a>
+        <a href="/?group=writing#tools" class="nav-link" data-group-link="writing">Writing</a>
+        <a href="/?group=study#tools" class="nav-link" data-group-link="study">Study &amp; utilities</a>
         <a href="/contact.html" class="nav-link">Contact</a>
       </nav>
 
@@ -155,7 +156,8 @@
         <ul class="mobile-nav-list">
           <li><a href="/?group=pdf#tools" class="mobile-nav-link" data-group-link="pdf">PDF &amp; files</a></li>
           <li><a href="/?group=images#tools" class="mobile-nav-link" data-group-link="images">Images</a></li>
-          <li><a href="/?group=writing#tools" class="mobile-nav-link" data-group-link="writing">AI writing</a></li>
+          <li><a href="/?group=writing#tools" class="mobile-nav-link" data-group-link="writing">Writing</a></li>
+          <li><a href="/?group=study#tools" class="mobile-nav-link" data-group-link="study">Study &amp; utilities</a></li>
           <li><a href="/contact.html" class="mobile-nav-link">Contact</a></li>
         </ul>
       </nav>
@@ -164,344 +166,104 @@
 
   <main id="main-content" class="home-main">
     <section class="shell-container hero-section" aria-labelledby="hero-title">
-      <h1 id="hero-title" class="hero-title">Free PDF and image tools that work in your browser</h1>
-      <p class="hero-lead">Merge, split, compress and arrange your files without creating an account.</p>
+      <div class="hero-grid">
+        <div>
+          <h1 id="hero-title" class="hero-title">Free PDF and image tools that work in your browser</h1>
+          <p class="hero-lead">Merge, split, compress and arrange your files without creating an account.</p>
 
-      <div class="finder-controls">
-        <div class="search-field">
-          <label for="tool-search" class="search-label">Find a tool</label>
-          <div class="search-input-wrap">
-            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="search" id="tool-search" class="search-input" placeholder="What do you need to do?" autocomplete="off" aria-keyshortcuts="/">
-            <span class="search-kbd" aria-hidden="true">/</span>
-            <button type="button" id="tool-search-clear" class="search-clear" aria-label="Clear search" hidden>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
+          <div class="finder-controls">
+            <div class="search-field">
+              <label for="tool-search" class="search-label">Find a tool</label>
+              <div class="search-input-wrap">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="tool-search" class="search-input" placeholder="What do you need to do?" autocomplete="off" aria-keyshortcuts="/">
+                <span class="search-kbd" aria-hidden="true">/</span>
+                <button type="button" id="tool-search-clear" class="search-clear" aria-label="Clear search" hidden>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="example-chips" aria-label="Search examples">
+              <span>Try:</span>
+              <button type="button" class="example-btn" data-example="compress to 50 KB">compress to 50 KB</button>
+              <button type="button" class="example-btn" data-example="merge PDF">merge PDF</button>
+              <button type="button" class="example-btn" data-example="sign PDF">sign PDF</button>
+            </div>
+
+            <div class="filter-chips" role="group" aria-label="Filter tools by category">
+              <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="chip-btn" data-filter="pdf" aria-pressed="false">PDF &amp; files</button>
+              <button type="button" class="chip-btn" data-filter="images" aria-pressed="false">Images</button>
+              <button type="button" class="chip-btn" data-filter="writing" aria-pressed="false">Writing</button>
+              <button type="button" class="chip-btn" data-filter="study" aria-pressed="false">Study &amp; utilities</button>
+            </div>
+          </div>
+
+          <div class="finder-meta">
+            <p class="trust-line">
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-shield"/></svg>
+              <span>PDF and image tools process your files on your device.</span>
+            </p>
+            <p id="tool-results-status" class="results-status sr-only" aria-live="polite" aria-atomic="true">Showing all 29 tools.</p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="filter-chips" role="group" aria-label="Filter tools by category">
-          <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="chip-btn" data-filter="pdf" aria-pressed="false">PDF &amp; files</button>
-          <button type="button" class="chip-btn" data-filter="images" aria-pressed="false">Images</button>
-          <button type="button" class="chip-btn" data-filter="writing" aria-pressed="false">AI writing</button>
+    <div id="tools"></div>
+
+    <div id="finder-stage" class="shell-container finder-stage">
+      <section id="results-section" aria-label="Filtered tools" hidden>
+        <div id="results-grid" class="results-grid"></div>
+        <div id="tool-empty" class="empty-state" hidden>
+          <p id="tool-empty-query">No tools matched your search.</p>
+          <button type="button" id="tool-clear-empty" class="btn-primary">Clear search and filters</button>
         </div>
-      </div>
+      </section>
 
-      <div class="finder-meta">
-        <p class="trust-line">
-          <svg width="16" height="16" aria-hidden="true"><use href="#i-shield"/></svg>
-          <span>PDF and image tools process your files on your device.</span>
-        </p>
-        <p id="tool-results-status" class="results-status" aria-live="polite" aria-atomic="true">Showing all 29 tools.</p>
-      </div>
-    </section>
+      <section id="everyday-section" aria-labelledby="everyday-title">
+        <h2 id="everyday-title" class="section-heading">Everyday tools</h2>
+        <div id="everyday-grid" class="everyday-grid">
+          <a class="tool-card" href="/file-merger/" data-group="pdf" data-keywords="merge pdf pptx ppt docx powerpoint join combine presentation">
+            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-merge"/></svg></span><span class="tool-body"><span class="tool-title">Merge files</span><span class="tool-desc">Combine PDF, PowerPoint, image and text files</span></span></div>
+          </a>
+          <a class="tool-card" href="/pdf-splitter/" data-group="pdf" data-keywords="split pdf extract pages cut pptx csv zip binary range">
+            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-split"/></svg></span><span class="tool-body"><span class="tool-title">Split files</span><span class="tool-desc">Split PDF, PPTX, images, CSV and other files</span></span></div>
+          </a>
+          <a class="tool-card" href="/compress-pdf/" data-group="pdf" data-keywords="compress pdf shrink reduce mb size scanned document">
+            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-compress"/></svg></span><span class="tool-body"><span class="tool-title">Compress PDF</span><span class="tool-desc">Reduce PDF size, best for scanned documents</span></span></div>
+          </a>
+          <a class="tool-card" href="/compressor/" data-group="images" data-keywords="compress image shrink photo jpg png webp 20kb 50kb 100kb compress to 50 kb">
+            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-compress"/></svg></span><span class="tool-body"><span class="tool-title">Compress image</span><span class="tool-desc">Shrink an image to a target such as 50 KB</span></span></div>
+          </a>
+          <a class="tool-card" href="/img-to-pdf/" data-group="images" data-keywords="images to pdf jpg png webp gif bmp convert photo">
+            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-image"/></svg></span><span class="tool-body"><span class="tool-title">Images to PDF</span><span class="tool-desc">Turn JPG, PNG, WebP or GIF images into one PDF</span></span></div>
+          </a>
+          <a class="tool-card" href="/application-kit/" data-group="images" data-keywords="application kit exam job form passport photo signature certificate kb pixel">
+            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-image"/></svg></span><span class="tool-body"><span class="tool-title">Application Kit</span><span class="tool-desc">Size photos, signatures and IDs to exam form rules</span></span></div>
+          </a>
+          <a class="tool-card" href="/scan-to-pdf/" data-group="pdf" data-keywords="scan to pdf ocr camera crop tesseract english hindi telugu">
+            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-scan"/></svg></span><span class="tool-body"><span class="tool-title">Scan to PDF + OCR</span><span class="tool-desc">Turn note photos into PDFs with optional OCR</span></span></div>
+          </a>
+          <a class="tool-card" href="/sign-pdf/" data-group="pdf" data-keywords="sign pdf signature draw type stamp visual">
+            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="tool-body"><span class="tool-title">Sign PDF</span><span class="tool-desc">Place a visual drawn, typed or uploaded signature</span></span></div>
+          </a>
+        </div>
+      </section>
+    </div>
 
-    <section id="tools" class="shell-container tools-section" aria-label="All browser tools">
-      <div id="tools-grid" class="tools-grid">
-        <a class="tool-card" href="/file-merger/" data-group="pdf" data-keywords="merge pdf pptx ppt docx powerpoint join combine presentation assignment">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-merge"/></svg></span>
-            <span class="tool-title">Merge files</span>
-          </div>
-          <span class="tool-desc">Combine PDF, PowerPoint, image and text files</span>
-        </a>
-
-        <a class="tool-card" href="/pdf-splitter/" data-group="pdf" data-keywords="split pdf extract pages cut pptx csv zip binary range">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-split"/></svg></span>
-            <span class="tool-title">Split files</span>
-          </div>
-          <span class="tool-desc">Split PDF, PPTX, images, CSV and other files</span>
-        </a>
-
-        <a class="tool-card" href="/pdf-arranger/" data-group="pdf" data-keywords="arrange reorder rotate duplicate delete pdf pages pptx slides">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-arrange"/></svg></span>
-            <span class="tool-title">Arrange pages</span>
-          </div>
-          <span class="tool-desc">Reorder, rotate, copy or delete pages and slides</span>
-        </a>
-
-        <a class="tool-card" href="/compress-pdf/" data-group="pdf" data-keywords="compress pdf shrink reduce mb size scanned document optimizer">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-compress"/></svg></span>
-            <span class="tool-title">Compress PDF</span>
-          </div>
-          <span class="tool-desc">Reduce PDF size, best for scanned documents</span>
-        </a>
-
-        <a class="tool-card" href="/compressor/" data-group="images" data-keywords="compress image shrink photo jpg png webp 20kb 50kb 100kb target kb application">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-compress"/></svg></span>
-            <span class="tool-title">Compress image</span>
-          </div>
-          <span class="tool-desc">Shrink an image to a target such as 50 KB</span>
-        </a>
-
-        <a class="tool-card" href="/img-to-pdf/" data-group="images" data-keywords="images to pdf jpg png webp gif bmp convert photo receipt scan">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-image"/></svg></span>
-            <span class="tool-title">Images to PDF</span>
-          </div>
-          <span class="tool-desc">Turn JPG, PNG, WebP or GIF images into one PDF</span>
-        </a>
-
-        <a class="tool-card" href="/application-kit/" data-group="images" data-keywords="application kit exam job form passport photo signature certificate kb pixel zip">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-image"/></svg></span>
-            <span class="tool-title">Application Kit</span>
-          </div>
-          <span class="tool-desc">Size photos, signatures and IDs to exam form rules</span>
-        </a>
-
-        <a class="tool-card" href="/scan-to-pdf/" data-group="pdf" data-keywords="scan to pdf ocr camera crop tesseract english hindi telugu searchable">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-scan"/></svg></span>
-            <span class="tool-title">Scan to PDF + OCR</span>
-          </div>
-          <span class="tool-desc">Turn note photos into PDFs with optional local OCR</span>
-        </a>
-
-        <a class="tool-card" href="/humanizer/" data-group="writing" data-keywords="ai writing humanizer gemini api key rewrite polish clarity natural text">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
-            <span class="tool-title">AI writing humanizer</span>
-          </div>
-          <span class="tool-desc">Rewrite text via Google Gemini using your own API key</span>
-        </a>
-
-        <a class="tool-card" href="/pdf-tools/" data-group="pdf" data-keywords="pdf tools hub directory search drop file workflow all pdf">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-doc"/></svg></span>
-            <span class="tool-title">PDF Tools Hub</span>
-          </div>
-          <span class="tool-desc">Search every local PDF tool or drop a file to start</span>
-        </a>
-
-        <a class="tool-card" href="/assignment-builder/" data-group="pdf" data-keywords="assignment builder cover page student homework page numbers limit">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-layers"/></svg></span>
-            <span class="tool-title">Assignment Builder</span>
-          </div>
-          <span class="tool-desc">Add a cover page, reorder scans and meet size limits</span>
-        </a>
-
-        <a class="tool-card" href="/image-studio/" data-group="images" data-keywords="image studio resize crop rotate flip convert jpg png webp pixels">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-image"/></svg></span>
-            <span class="tool-title">Image Studio</span>
-          </div>
-          <span class="tool-desc">Crop, resize pixels and convert JPG, PNG or WebP</span>
-        </a>
-
-        <a class="tool-card" href="/rotate-pdf/" data-group="pdf" data-keywords="rotate pdf upside down 90 180 270 portrait landscape">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-rotate"/></svg></span>
-            <span class="tool-title">Rotate PDF</span>
-          </div>
-          <span class="tool-desc">Rotate specific pages or ranges by 90, 180 or 270 deg</span>
-        </a>
-
-        <a class="tool-card" href="/pagenumber/" data-group="pdf" data-keywords="page numbers paginate footer header custom range pdf">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-hash"/></svg></span>
-            <span class="tool-title">Add Page Numbers</span>
-          </div>
-          <span class="tool-desc">Stamp custom page numbers on standard or rotated PDFs</span>
-        </a>
-
-        <a class="tool-card" href="/watermark/" data-group="pdf" data-keywords="watermark draft confidential stamp custom font unicode pdf">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-stamp"/></svg></span>
-            <span class="tool-title">Watermark PDF</span>
-          </div>
-          <span class="tool-desc">Add diagonal, centered or tiled text stamps locally</span>
-        </a>
-
-        <a class="tool-card" href="/protect-pdf/" data-group="pdf" data-keywords="protect pdf encrypt password lock aes 256 qpdf">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-lock"/></svg></span>
-            <span class="tool-title">Protect PDF</span>
-          </div>
-          <span class="tool-desc">Encrypt a PDF with an open or owner password offline</span>
-        </a>
-
-        <a class="tool-card" href="/unlock-pdf/" data-group="pdf" data-keywords="unlock pdf decrypt remove password qpdf known">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-unlock"/></svg></span>
-            <span class="tool-title">Unlock PDF</span>
-          </div>
-          <span class="tool-desc">Save an unlocked PDF using a password you already know</span>
-        </a>
-
-        <a class="tool-card" href="/sign-pdf/" data-group="pdf" data-keywords="sign pdf signature draw type stamp visual">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-pen"/></svg></span>
-            <span class="tool-title">Sign PDF</span>
-          </div>
-          <span class="tool-desc">Place a visual drawn, typed or image signature</span>
-        </a>
-
-        <a class="tool-card" href="/remove-metadata/" data-group="pdf" data-keywords="remove metadata author creator dates xmp privacy scrub pdf">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <span class="tool-title">Remove Metadata</span>
-          </div>
-          <span class="tool-desc">Strip author, creator tags and XMP streams locally</span>
-        </a>
-
-        <a class="tool-card" href="/redact-pdf/" data-group="pdf" data-keywords="redact pdf black box hide sensitive flatten ssn email phone">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-redact"/></svg></span>
-            <span class="tool-title">Redact PDF</span>
-          </div>
-          <span class="tool-desc">Flatten black boxes permanently without hidden text</span>
-        </a>
-
-        <a class="tool-card" href="/pdf-to-images/" data-group="pdf" data-keywords="pdf to jpg png images export pages zip">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-image"/></svg></span>
-            <span class="tool-title">PDF to JPG / PNG</span>
-          </div>
-          <span class="tool-desc">Export PDF pages one by one as JPG or PNG images</span>
-        </a>
-
-        <a class="tool-card" href="/pdf-to-text/" data-group="pdf" data-keywords="pdf to text extract txt markdown copy layer">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-text"/></svg></span>
-            <span class="tool-title">PDF to Text</span>
-          </div>
-          <span class="tool-desc">Extract selectable text layers from digital PDFs</span>
-        </a>
-
-        <a class="tool-card" href="/converter/" data-group="pdf" data-keywords="converter hub docx word pptx ipynb image format">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-convert"/></svg></span>
-            <span class="tool-title">Converter Hub</span>
-          </div>
-          <span class="tool-desc">Drop a file to open matching in-browser conversions</span>
-        </a>
-
-        <a class="tool-card" href="/recipes/" data-group="pdf" data-keywords="recipes batch automate rotate watermark metadata compress chain">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-layers"/></svg></span>
-            <span class="tool-title">PDF Workflow Recipes</span>
-          </div>
-          <span class="tool-desc">Chain rotate, numbering, watermark and compress steps</span>
-        </a>
-
-        <a class="tool-card" href="/ipynb-to-pdf/" data-group="pdf" data-keywords="ipynb jupyter notebook python code markdown pdf export">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-code"/></svg></span>
-            <span class="tool-title">IPYNB to PDF</span>
-          </div>
-          <span class="tool-desc">Export Jupyter notebooks with code and math to PDF</span>
-        </a>
-
-        <a class="tool-card" href="/qr/" data-group="images" data-keywords="qr code generator wifi link url png download">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-qr"/></svg></span>
-            <span class="tool-title">QR Code Generator</span>
-          </div>
-          <span class="tool-desc">Create QR codes for URLs, Wi-Fi and text as PNG</span>
-        </a>
-
-        <a class="tool-card" href="/attendance/" data-group="pdf" data-keywords="attendance calculator college classes percentage student 75%">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-calendar"/></svg></span>
-            <span class="tool-title">Attendance Calculator</span>
-          </div>
-          <span class="tool-desc">Track class percentage and safe misses locally</span>
-        </a>
-
-        <a class="tool-card" href="/case/" data-group="writing" data-keywords="case converter uppercase lowercase title sentence text">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-text"/></svg></span>
-            <span class="tool-title">Case Converter</span>
-          </div>
-          <span class="tool-desc">Switch text between upper, lower and title case</span>
-        </a>
-
-        <a class="tool-card" href="/counter/" data-group="writing" data-keywords="word counter characters paragraphs essays length offline">
-          <div class="tool-card-top">
-            <span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-hash"/></svg></span>
-            <span class="tool-title">Word Counter</span>
-          </div>
-          <span class="tool-desc">Count words, characters and paragraphs in browser</span>
-        </a>
-      </div>
-
-      <div id="tool-empty" class="empty-state" hidden>
-        <p id="tool-empty-query">No tools matched your search.</p>
-        <button type="button" id="tool-clear-empty" class="btn-primary">Clear search and filters</button>
-      </div>
-    </section>
-
-    <section class="shell-container section-block section-divider" aria-labelledby="how-title">
-      <h2 id="how-title" class="section-heading">How it works</h2>
-      <ol class="steps-list">
-        <li class="step-card">
-          <span class="step-num" aria-hidden="true">1</span>
-          <div>
-            <h3 class="step-title">Choose a tool.</h3>
-            <p class="step-text">Find the PDF, image, or writing utility you need above.</p>
-          </div>
-        </li>
-        <li class="step-card">
-          <span class="step-num" aria-hidden="true">2</span>
-          <div>
-            <h3 class="step-title">Add your file.</h3>
-            <p class="step-text">Drop files directly in your phone or desktop browser without logging in.</p>
-          </div>
-        </li>
-        <li class="step-card">
-          <span class="step-num" aria-hidden="true">3</span>
-          <div>
-            <h3 class="step-title">Download the result.</h3>
-            <p class="step-text">Save your edited document or photo immediately when ready.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="shell-container section-block section-divider" aria-labelledby="privacy-title">
-      <div class="privacy-box">
-        <h2 id="privacy-title" class="section-heading">Privacy by design</h2>
-        <figure class="privacy-svg-wrap" style="margin:0 0 12px">
-          <svg class="privacy-diagram privacy-diagram--mobile" viewBox="0 0 240 206" width="240" height="206" role="img" aria-label="Flow diagram: Your file to Your browser to Your download">
-            <rect class="diagram-box" x="20" y="4" width="200" height="44" rx="10"/>
-            <text class="diagram-label" x="120" y="31" text-anchor="middle">Your file</text>
-
-            <path class="diagram-arrow" d="M120 52v22m-6-6 6 6 6-6"/>
-
-            <rect class="diagram-box diagram-accent" x="20" y="80" width="200" height="44" rx="10"/>
-            <text class="diagram-label" x="120" y="107" text-anchor="middle">Your browser</text>
-
-            <path class="diagram-arrow" d="M120 128v22m-6-6 6 6 6-6"/>
-
-            <rect class="diagram-box" x="20" y="156" width="200" height="44" rx="10"/>
-            <text class="diagram-label" x="120" y="183" text-anchor="middle">Your download</text>
-          </svg>
-          <svg class="privacy-diagram privacy-diagram--desktop" viewBox="0 0 640 96" width="640" height="96" role="img" aria-label="Flow diagram: Your file to Your browser to Your download">
-            <rect class="diagram-box" x="4" y="16" width="164" height="64" rx="12"/>
-            <text class="diagram-label" x="86" y="53" text-anchor="middle">Your file</text>
-
-            <path class="diagram-arrow" d="M178 48h46m-8-7 8 7-8 7"/>
-
-            <rect class="diagram-box diagram-accent" x="234" y="16" width="172" height="64" rx="12"/>
-            <text class="diagram-label" x="320" y="53" text-anchor="middle">Your browser</text>
-
-            <path class="diagram-arrow" d="M416 48h46m-8-7 8 7-8 7"/>
-
-            <rect class="diagram-box" x="472" y="16" width="164" height="64" rx="12"/>
-            <text class="diagram-label" x="554" y="53" text-anchor="middle">Your download</text>
-          </svg>
-          <figcaption class="privacy-caption">For PDF and image tools</figcaption>
-        </figure>
-        <p class="privacy-note">
-          Document, slide, image, and calculator tools run locally on your device using JavaScript, Canvas, and WebAssembly. Exception: the AI writing humanizer sends entered text directly from your browser to Google&apos;s Gemini API using your own key. Static code libraries load over CDNs, and ads contact third-party ad networks.
-        </p>
+    <section class="shell-container how-privacy-section" aria-label="How it works and privacy">
+      <div class="how-privacy-card">
+        <ol class="steps-compact">
+          <li><span class="step-badge" aria-hidden="true">1</span><span><strong>Choose a tool.</strong> Pick any task above.</span></li>
+          <li><span class="step-badge" aria-hidden="true">2</span><span><strong>Add your file.</strong> Runs in your browser without signing in.</span></li>
+          <li><span class="step-badge" aria-hidden="true">3</span><span><strong>Download result.</strong> Save directly when ready.</span></li>
+        </ol>
+        <div class="privacy-compact">
+          <p class="privacy-flow-text">Your file &rarr; Your browser &rarr; Your download</p>
+          <p class="privacy-caption-inline">For PDF and image tools. Exception: AI writing humanizer sends entered text to Google&apos;s Gemini API using your own key.</p>
+        </div>
       </div>
     </section>
 
@@ -509,6 +271,98 @@
       <p class="ad-label">Advertisements</p>
       <div class="ad-slot-frame">
         <ins class="adsbygoogle ad_unit_home" data-ad-client="ca-pub-1901141379807985" data-ad-slot="REPLACE_SLOT_1"></ins>
+      </div>
+    </section>
+
+    <section id="more-tools-section" class="shell-container section-block section-divider" aria-labelledby="more-tools-title">
+      <h2 id="more-tools-title" class="section-heading">More tools</h2>
+      <div class="more-tools-groups">
+        <div>
+          <h3 class="group-heading">PDF &amp; files</h3>
+          <div class="group-grid">
+            <a class="tool-card" href="/pdf-arranger/" data-group="pdf" data-keywords="arrange reorder rotate duplicate delete pdf pages pptx slides">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-arrange"/></svg></span><span class="tool-body"><span class="tool-title">Arrange pages</span><span class="tool-desc">Reorder, rotate, copy or delete pages and slides</span></span></div>
+            </a>
+            <a class="tool-card" href="/pdf-tools/" data-group="pdf" data-keywords="pdf tools hub directory drop file workflow">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-doc"/></svg></span><span class="tool-body"><span class="tool-title">PDF Tools Hub</span><span class="tool-desc">Search every local PDF tool or drop a file to start</span></span></div>
+            </a>
+            <a class="tool-card" href="/rotate-pdf/" data-group="pdf" data-keywords="rotate pdf upside down 90 180 270 portrait landscape">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-rotate"/></svg></span><span class="tool-body"><span class="tool-title">Rotate PDF</span><span class="tool-desc">Rotate specific pages or ranges by 90, 180 or 270 deg</span></span></div>
+            </a>
+            <a class="tool-card" href="/pagenumber/" data-group="pdf" data-keywords="page numbers paginate footer header range">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-hash"/></svg></span><span class="tool-body"><span class="tool-title">Add Page Numbers</span><span class="tool-desc">Stamp custom page numbers on standard or rotated PDFs</span></span></div>
+            </a>
+            <a class="tool-card" href="/watermark/" data-group="pdf" data-keywords="watermark draft confidential stamp font unicode">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-stamp"/></svg></span><span class="tool-body"><span class="tool-title">Watermark PDF</span><span class="tool-desc">Add diagonal, centered or tiled text stamps locally</span></span></div>
+            </a>
+            <a class="tool-card" href="/protect-pdf/" data-group="pdf" data-keywords="protect pdf encrypt password lock aes 256 qpdf">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-lock"/></svg></span><span class="tool-body"><span class="tool-title">Protect PDF</span><span class="tool-desc">Encrypt a PDF with an open or owner password offline</span></span></div>
+            </a>
+            <a class="tool-card" href="/unlock-pdf/" data-group="pdf" data-keywords="unlock pdf decrypt remove password qpdf known">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-unlock"/></svg></span><span class="tool-body"><span class="tool-title">Unlock PDF</span><span class="tool-desc">Save an unlocked PDF using a password you already know</span></span></div>
+            </a>
+            <a class="tool-card" href="/remove-metadata/" data-group="pdf" data-keywords="remove metadata author creator dates xmp scrub">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="tool-body"><span class="tool-title">Remove Metadata</span><span class="tool-desc">Strip author, creator tags and XMP streams locally</span></span></div>
+            </a>
+            <a class="tool-card" href="/redact-pdf/" data-group="pdf" data-keywords="redact pdf black box hide sensitive flatten">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-redact"/></svg></span><span class="tool-body"><span class="tool-title">Redact PDF</span><span class="tool-desc">Flatten black boxes permanently without hidden text</span></span></div>
+            </a>
+            <a class="tool-card" href="/pdf-to-images/" data-group="pdf" data-keywords="pdf to jpg png images export pages zip">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-image"/></svg></span><span class="tool-body"><span class="tool-title">PDF to JPG / PNG</span><span class="tool-desc">Export PDF pages one by one as JPG or PNG images</span></span></div>
+            </a>
+            <a class="tool-card" href="/pdf-to-text/" data-group="pdf" data-keywords="pdf to text extract txt markdown copy layer">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-text"/></svg></span><span class="tool-body"><span class="tool-title">PDF to Text</span><span class="tool-desc">Extract selectable text layers from digital PDFs</span></span></div>
+            </a>
+            <a class="tool-card" href="/converter/" data-group="pdf" data-keywords="converter hub docx word pptx ipynb format">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-convert"/></svg></span><span class="tool-body"><span class="tool-title">Converter Hub</span><span class="tool-desc">Drop a file to open matching in-browser conversions</span></span></div>
+            </a>
+            <a class="tool-card" href="/recipes/" data-group="pdf" data-keywords="recipes batch automate rotate watermark metadata compress chain">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="tool-body"><span class="tool-title">PDF Workflow Recipes</span><span class="tool-desc">Chain rotate, numbering, watermark and compress steps</span></span></div>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="group-heading">Images</h3>
+          <div class="group-grid">
+            <a class="tool-card" href="/image-studio/" data-group="images" data-keywords="image studio resize crop rotate flip convert jpg png webp pixels">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-image"/></svg></span><span class="tool-body"><span class="tool-title">Image Studio</span><span class="tool-desc">Crop, resize pixels and convert JPG, PNG or WebP</span></span></div>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="group-heading">Writing</h3>
+          <div class="group-grid">
+            <a class="tool-card" href="/humanizer/" data-group="writing" data-keywords="ai writing humanizer gemini api key rewrite polish clarity">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-sparkles"/></svg></span><span class="tool-body"><span class="tool-title">AI writing humanizer</span><span class="tool-desc">Rewrite text via Google Gemini using your own API key</span></span></div>
+            </a>
+            <a class="tool-card" href="/case/" data-group="writing" data-keywords="case converter uppercase lowercase title sentence text">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-text"/></svg></span><span class="tool-body"><span class="tool-title">Case Converter</span><span class="tool-desc">Switch text between upper, lower and title case</span></span></div>
+            </a>
+            <a class="tool-card" href="/counter/" data-group="writing" data-keywords="word counter characters paragraphs essays length">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-hash"/></svg></span><span class="tool-body"><span class="tool-title">Word Counter</span><span class="tool-desc">Count words, characters and paragraphs in browser</span></span></div>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="group-heading">Study &amp; utilities</h3>
+          <div class="group-grid">
+            <a class="tool-card" href="/assignment-builder/" data-group="study" data-keywords="assignment builder cover page student homework page numbers">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="tool-body"><span class="tool-title">Assignment Builder</span><span class="tool-desc">Add a cover page, reorder scans and meet size limits</span></span></div>
+            </a>
+            <a class="tool-card" href="/ipynb-to-pdf/" data-group="study" data-keywords="ipynb jupyter notebook python code markdown pdf export">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-code"/></svg></span><span class="tool-body"><span class="tool-title">IPYNB to PDF</span><span class="tool-desc">Export Jupyter notebooks with code and math to PDF</span></span></div>
+            </a>
+            <a class="tool-card" href="/attendance/" data-group="study" data-keywords="attendance calculator college classes percentage student 75%">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="tool-body"><span class="tool-title">Attendance Calculator</span><span class="tool-desc">Track class percentage and safe misses locally</span></span></div>
+            </a>
+            <a class="tool-card" href="/qr/" data-group="study" data-keywords="qr code generator wifi link url png download">
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-qr"/></svg></span><span class="tool-body"><span class="tool-title">QR Code Generator</span><span class="tool-desc">Create QR codes for URLs, Wi-Fi and text as PNG</span></span></div>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -565,42 +419,23 @@
       <h2 id="faq-title" class="section-heading">Frequently asked questions</h2>
       <div class="faq-list">
         <details class="faq-item">
-          <summary class="faq-summary">
-            <span>Are my files uploaded?</span>
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </summary>
+          <summary class="faq-summary"><span>Are my files uploaded?</span></summary>
           <p class="faq-answer">PDF and image tools process files in your browser. The AI writing humanizer sends the text you enter to Google&apos;s Gemini API using your key.</p>
         </details>
-
         <details class="faq-item">
-          <summary class="faq-summary">
-            <span>Is it free?</span>
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </summary>
+          <summary class="faq-summary"><span>Is it free?</span></summary>
           <p class="faq-answer">The tools are free to use and the site is supported by ads. The humanizer needs your own Gemini API key, and Google&apos;s terms and limits apply.</p>
         </details>
-
         <details class="faq-item">
-          <summary class="faq-summary">
-            <span>Do I need an account?</span>
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </summary>
+          <summary class="faq-summary"><span>Do I need an account?</span></summary>
           <p class="faq-answer">No.</p>
         </details>
-
         <details class="faq-item">
-          <summary class="faq-summary">
-            <span>Does it work on a phone?</span>
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </summary>
+          <summary class="faq-summary"><span>Does it work on a phone?</span></summary>
           <p class="faq-answer">Yes, in a modern mobile browser. Very large files may run out of memory on some phones.</p>
         </details>
-
         <details class="faq-item">
-          <summary class="faq-summary">
-            <span>What can I merge?</span>
-            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </summary>
+          <summary class="faq-summary"><span>What can I merge?</span></summary>
           <p class="faq-answer">PDF, PowerPoint (PPTX and PPT), images such as JPG, PNG, WebP and SVG, and text files.</p>
         </details>
       </div>

@@ -47,7 +47,8 @@
         '<nav class="desktop-nav" aria-label="Primary">' +
           '<a href="/?group=pdf#tools" class="nav-link" data-group-link="pdf">PDF &amp; files</a>' +
           '<a href="/?group=images#tools" class="nav-link" data-group-link="images">Images</a>' +
-          '<a href="/?group=writing#tools" class="nav-link" data-group-link="writing">AI writing</a>' +
+          '<a href="/?group=writing#tools" class="nav-link" data-group-link="writing">Writing</a>' +
+          '<a href="/?group=study#tools" class="nav-link" data-group-link="study">Study &amp; utilities</a>' +
           '<a href="/contact.html" class="nav-link">Contact</a>' +
         '</nav>' +
         '<div class="header-actions">' +
@@ -66,7 +67,8 @@
           '<ul class="mobile-nav-list">' +
             '<li><a href="/?group=pdf#tools" class="mobile-nav-link" data-group-link="pdf">PDF &amp; files</a></li>' +
             '<li><a href="/?group=images#tools" class="mobile-nav-link" data-group-link="images">Images</a></li>' +
-            '<li><a href="/?group=writing#tools" class="mobile-nav-link" data-group-link="writing">AI writing</a></li>' +
+            '<li><a href="/?group=writing#tools" class="mobile-nav-link" data-group-link="writing">Writing</a></li>' +
+            '<li><a href="/?group=study#tools" class="mobile-nav-link" data-group-link="study">Study &amp; utilities</a></li>' +
             '<li><a href="/contact.html" class="mobile-nav-link">Contact</a></li>' +
           '</ul>' +
         '</nav>' +

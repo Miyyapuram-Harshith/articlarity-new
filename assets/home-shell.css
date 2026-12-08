@@ -111,8 +111,15 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 64px;
+  gap: 8px;
+  min-height: 56px;
+}
+
+@media (min-width: 900px) {
+  .header-bar {
+    min-height: 64px;
+    gap: 12px;
+  }
 }
 
 .brand-link {
@@ -132,8 +139,10 @@ a {
 }
 
 html[data-theme="dark"] .brand-logo-wrap {
-  background: rgba(255, 255, 255, 0.94);
+  background: #f1f5f9;
+  border: 1px solid var(--border-subtle);
   padding: 4px 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 
 .brand-logo {

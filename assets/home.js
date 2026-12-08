@@ -1,4 +1,4 @@
-/* Articlarity Home Page Behaviour: Instant Tool Search, Group Chips, `/` Shortcut & Safe AdSense Init */
+/* Articlarity Home Page v2: Search, Group Chips, Stable Results Slot, Enter-to-Open & Safe AdSense Init */
 (function (global) {
   'use strict';
 
@@ -26,100 +26,161 @@
     var emptyState = document.getElementById('tool-empty');
     var emptyQueryEl = document.getElementById('tool-empty-query');
     var statusEl = document.getElementById('tool-results-status');
+    var stage = document.getElementById('finder-stage');
+    var everydaySection = document.getElementById('everyday-section');
+    var resultsSection = document.getElementById('results-section');
+    var resultsGrid = document.getElementById('results-grid');
     var chipButtons = Array.prototype.slice.call(document.querySelectorAll('.chip-btn[data-filter]'));
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.tool-card[data-group]'));
+    var exampleButtons = Array.prototype.slice.call(document.querySelectorAll('.example-btn[data-example]'));
     var groupNavLinks = Array.prototype.slice.call(document.querySelectorAll('a[data-group-link]'));
-    var toolsSection = document.getElementById('tools');
 
-    if (!cards.length) return;
+    // Canonical catalogue from the unique static cards across Everyday + More tools
+    var catalogCards = Array.prototype.slice.call(
+      document.querySelectorAll('#everyday-grid a.tool-card, #more-tools-section a.tool-card')
+    );
+    if (!catalogCards.length || !resultsGrid || !everydaySection || !resultsSection) return;
 
     var activeGroup = 'all';
-    var totalCount = cards.length;
+    var totalCount = catalogCards.length;
 
     function normalize(str) {
       return String(str || '').toLowerCase().trim();
     }
 
-    function applyFilter() {
+    function getCardSearchText(card) {
+      if (!card.dataset.searchText) {
+        var titleEl = card.querySelector('.tool-title');
+        var descEl = card.querySelector('.tool-desc');
+        card.dataset.searchText = normalize(
+          (titleEl ? titleEl.textContent : '') + ' ' +
+          (descEl ? descEl.textContent : '') + ' ' +
+          (card.getAttribute('data-keywords') || '') + ' ' +
+          (card.getAttribute('href') || '')
+        );
+      }
+      return card.dataset.searchText;
+    }
+
+    function renderFilterState() {
       var query = searchInput ? normalize(searchInput.value) : '';
       var terms = query ? query.split(/\s+/) : [];
-      var visible = 0;
+      var isFiltering = Boolean(query) || activeGroup !== 'all';
 
-      cards.forEach(function (card) {
-        var group = card.getAttribute('data-group') || 'pdf';
-        var matchesGroup = activeGroup === 'all' || group === activeGroup;
-        var haystack = card.dataset.searchText;
-        if (!haystack) {
-          haystack = normalize(
-            (card.querySelector('.tool-title') ? card.querySelector('.tool-title').textContent : '') + ' ' +
-            (card.querySelector('.tool-desc') ? card.querySelector('.tool-desc').textContent : '') + ' ' +
-            (card.getAttribute('data-keywords') || '')
-          );
-          card.dataset.searchText = haystack;
+      if (searchWrap) searchWrap.classList.toggle('has-value', query.length > 0);
+      if (clearBtn) clearBtn.hidden = query.length === 0;
+
+      if (!isFiltering) {
+        if (stage) stage.style.minHeight = '';
+        resultsGrid.innerHTML = '';
+        resultsSection.hidden = true;
+        everydaySection.hidden = false;
+        if (emptyState) emptyState.hidden = true;
+        if (statusEl) {
+          statusEl.classList.add('sr-only');
+          statusEl.textContent = 'Showing all ' + totalCount + ' tools.';
         }
-        var matchesQuery = terms.every(function (term) {
-          return haystack.indexOf(term) !== -1;
-        });
+        return;
+      }
 
-        var show = matchesGroup && matchesQuery;
-        card.hidden = !show;
-        if (show) visible += 1;
+      // Lock finder-stage minimum height to Everyday section height so below-the-fold ads never jump up
+      if (stage && !everydaySection.hidden) {
+        var h = Math.ceil(everydaySection.getBoundingClientRect().height);
+        if (h > 0) stage.style.minHeight = h + 'px';
+      }
+
+      var matches = catalogCards.filter(function (card) {
+        var grp = card.getAttribute('data-group') || 'pdf';
+        if (activeGroup !== 'all' && grp !== activeGroup) return false;
+        if (!terms.length) return true;
+        var hay = getCardSearchText(card);
+        return terms.every(function (t) { return hay.indexOf(t) !== -1; });
       });
 
-      if (searchWrap) {
-        searchWrap.classList.toggle('has-value', query.length > 0);
-      }
-      if (clearBtn) {
-        clearBtn.hidden = query.length === 0;
-      }
+      resultsGrid.innerHTML = '';
+      var frag = document.createDocumentFragment();
+      matches.forEach(function (srcCard) {
+        var clone = srcCard.cloneNode(true);
+        clone.removeAttribute('id');
+        frag.appendChild(clone);
+      });
+      resultsGrid.appendChild(frag);
 
-      if (emptyState) {
-        emptyState.hidden = visible > 0;
-      }
+      everydaySection.hidden = true;
+      resultsSection.hidden = false;
+
+      if (emptyState) emptyState.hidden = matches.length > 0;
       if (emptyQueryEl) {
         emptyQueryEl.textContent = searchInput && searchInput.value.trim()
           ? 'No tools matched "' + searchInput.value.trim() + '".'
-          : 'No tools matched the current filter.';
+          : 'No tools matched this category.';
       }
 
       if (statusEl) {
-        var labelMap = {
+        var labels = {
           all: 'all categories',
           pdf: 'PDF & files',
           images: 'Images',
-          writing: 'AI writing'
+          writing: 'Writing',
+          study: 'Study & utilities'
         };
-        if (query || activeGroup !== 'all') {
-          statusEl.textContent = 'Showing ' + visible + ' of ' + totalCount + ' tools in ' + (labelMap[activeGroup] || 'all categories') + '.';
-        } else {
-          statusEl.textContent = 'Showing all ' + totalCount + ' tools.';
-        }
+        statusEl.classList.remove('sr-only');
+        statusEl.textContent = matches.length + ' of ' + totalCount + ' tools in ' + (labels[activeGroup] || 'all categories') + '.';
       }
     }
 
-    function setGroup(group) {
+    function applyWithTransition() {
+      var reduced = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (typeof document.startViewTransition === 'function' && !reduced) {
+        document.startViewTransition(renderFilterState);
+      } else {
+        renderFilterState();
+      }
+    }
+
+    function setGroup(group, useTransition) {
       activeGroup = group || 'all';
       chipButtons.forEach(function (btn) {
         btn.setAttribute('aria-pressed', String(btn.getAttribute('data-filter') === activeGroup));
       });
-      applyFilter();
+      if (useTransition) applyWithTransition();
+      else renderFilterState();
     }
 
     function resetFilters() {
       if (searchInput) searchInput.value = '';
-      setGroup('all');
+      setGroup('all', true);
       if (searchInput) searchInput.focus();
     }
 
     chipButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        setGroup(btn.getAttribute('data-filter'));
+        setGroup(btn.getAttribute('data-filter'), true);
+      });
+    });
+
+    exampleButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!searchInput) return;
+        searchInput.value = btn.getAttribute('data-example') || '';
+        setGroup('all', true);
+        searchInput.focus();
       });
     });
 
     if (searchInput) {
-      searchInput.addEventListener('input', applyFilter);
-      searchInput.addEventListener('search', applyFilter);
+      searchInput.addEventListener('input', renderFilterState);
+      searchInput.addEventListener('search', renderFilterState);
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          var first = !resultsSection.hidden
+            ? resultsGrid.querySelector('a.tool-card')
+            : everydaySection.querySelector('a.tool-card');
+          if (first && first.getAttribute('href')) {
+            e.preventDefault();
+            global.location.href = first.getAttribute('href');
+          }
+        }
+      });
     }
 
     if (clearBtn) {
@@ -128,7 +189,7 @@
           searchInput.value = '';
           searchInput.focus();
         }
-        applyFilter();
+        renderFilterState();
       });
     }
 
@@ -141,10 +202,10 @@
         var grp = link.getAttribute('data-group-link');
         if (!grp) return;
         e.preventDefault();
-        setGroup(grp);
-        if (toolsSection) {
+        setGroup(grp, true);
+        if (stage) {
           var reduced = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          toolsSection.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+          stage.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
         }
       });
     });
@@ -154,9 +215,7 @@
       var active = document.activeElement;
       if (active) {
         var tag = active.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || active.isContentEditable) {
-          return;
-        }
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || active.isContentEditable) return;
       }
       if (searchInput) {
         e.preventDefault();
@@ -172,13 +231,13 @@
       if (searchInput && initialQuery) {
         searchInput.value = initialQuery;
       }
-      if (initialGroup && ['all', 'pdf', 'images', 'writing'].indexOf(initialGroup) !== -1) {
-        setGroup(initialGroup);
-      } else {
-        applyFilter();
+      if (initialGroup && ['all', 'pdf', 'images', 'writing', 'study'].indexOf(initialGroup) !== -1) {
+        setGroup(initialGroup, false);
+      } else if (initialQuery) {
+        renderFilterState();
       }
     } catch (_) {
-      applyFilter();
+      renderFilterState();
     }
   }
 
@@ -213,9 +272,7 @@
       ins.dataset.adPushed = 'true';
       try {
         (global.adsbygoogle = global.adsbygoogle || []).push({});
-      } catch (_) {
-        // Reserve height even if ads are blocked
-      }
+      } catch (_) {}
     });
   }
 
