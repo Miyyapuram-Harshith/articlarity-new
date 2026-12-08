@@ -93,14 +93,14 @@
     }
 
     async function ensurePdfJs() {
-        await loadScriptOnce([
-            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
-            'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'
-        ], () => typeof global.pdfjsLib !== 'undefined');
-        if (global.pdfjsLib && !global.pdfjsLib.GlobalWorkerOptions.workerSrc) {
-            global.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        if (global.ArticlarityPdfCore && typeof global.ArticlarityPdfCore.ensurePdfJs === 'function') {
+            return await global.ArticlarityPdfCore.ensurePdfJs();
         }
-        return global.pdfjsLib;
+        const mod = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+        if (mod.GlobalWorkerOptions) {
+            mod.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+        }
+        return mod;
     }
 
     async function ensurePptEngine() {
@@ -217,6 +217,8 @@
         const previewBtn = document.getElementById('btn-split-preview');
 
         if (!input || !workspace || !executeBtn) return;
+        if (input.dataset.bound === 'true') return;
+        input.dataset.bound = 'true';
 
         let state = null;
         let lastOutputUrl = null;
@@ -449,12 +451,21 @@
 
             try {
                 if (isPdf) {
-                    setProgress(15, `Reading PDF (${formatBytes(file.size)})...`);
-                    await ensurePDFLib();
-                    await ensurePdfJs();
+                    setProgress(15, `Validating and reading PDF (${formatBytes(file.size)})...`);
                     const buf = await file.arrayBuffer();
-                    const pdfDocLib = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
-                    const pdfJsDoc = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+                    const core = global.ArticlarityPdfCore;
+                    let pdfDocLib;
+                    let pdfJsDoc;
+                    if (core) {
+                        const loaded = await core.loadPdfDocument(buf);
+                        pdfDocLib = loaded.pdfDoc;
+                        pdfJsDoc = (await core.openPdfJsDocument(buf)).pdf;
+                    } else {
+                        await ensurePDFLib();
+                        const pdfjsMod = await ensurePdfJs();
+                        pdfDocLib = await PDFLib.PDFDocument.load(buf);
+                        pdfJsDoc = await pdfjsMod.getDocument({ data: buf.slice(0), isEvalSupported: false }).promise;
+                    }
                     const count = pdfDocLib.getPageCount();
 
                     const items = [];
@@ -1026,6 +1037,11 @@
 
         executeBtn.addEventListener('click', executeSplit);
         if (executeStickyBtn) executeStickyBtn.addEventListener('click', executeSplit);
+
+        const droppedFromHub = global.ArticlarityRegistry?.consumeDroppedFile?.();
+        if (droppedFromHub) {
+            setTimeout(() => loadFile(droppedFromHub), 50);
+        }
     }
 
     global.ArticlaritySplitter = {

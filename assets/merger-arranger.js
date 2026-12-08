@@ -192,6 +192,8 @@
         } = config;
 
         const input = document.getElementById(rootIds.input);
+        if (!input || input.dataset.bound === 'true') return;
+        input.dataset.bound = 'true';
         const dropzone = document.getElementById(rootIds.dropzone);
         const statusBox = document.getElementById(rootIds.status);
         const statusText = document.getElementById(rootIds.statusText);
@@ -544,8 +546,14 @@
                     try {
                         if (isPdf) {
                             const arrayBuffer = await file.arrayBuffer();
+                            const core = global.ArticlarityPdfCore;
+                            if (core) {
+                                await core.loadPdfDocument(arrayBuffer);
+                            }
                             fileBufferCache.set(file, arrayBuffer);
-                            const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer.slice(0) }).promise;
+                            const pdfDoc = core
+                                ? (await core.openPdfJsDocument(arrayBuffer)).pdf
+                                : await pdfjsLib.getDocument({ data: arrayBuffer.slice(0), isEvalSupported: false }).promise;
                             ensureSnapshotBeforeAdd();
 
                             for (let p = 1; p <= pdfDoc.numPages; p++) {
@@ -697,6 +705,13 @@
             dropzone.addEventListener('drop', (e) => {
                 if (e.dataTransfer?.files?.length) ingestFiles(e.dataTransfer.files);
             });
+        }
+
+        const droppedFromHub = global.ArticlarityRegistry?.consumeDroppedFile?.(
+            mode === 'arranger' ? ['.pdf', '.ppt', '.pptx', '.ppsx'] : null
+        );
+        if (droppedFromHub) {
+            setTimeout(() => ingestFiles([droppedFromHub]), 50);
         }
 
         if (optFilename) {
@@ -865,7 +880,9 @@
                         let srcDoc = pdfLibDocCache.get(item.file);
                         if (!srcDoc) {
                             const buf = fileBufferCache.get(item.file) || await item.file.arrayBuffer();
-                            srcDoc = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+                            srcDoc = global.ArticlarityPdfCore
+                                ? (await global.ArticlarityPdfCore.loadPdfDocument(buf)).pdfDoc
+                                : await PDFLib.PDFDocument.load(buf);
                             pdfLibDocCache.set(item.file, srcDoc);
                         }
                         if (pageSizeOpt === 'auto') {
