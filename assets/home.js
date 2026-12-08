@@ -276,9 +276,35 @@
     });
   }
 
+  function initRevealSections() {
+    var reduced = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || typeof global.IntersectionObserver !== 'function') return;
+
+    var targets = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    if (!targets.length) return;
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove('reveal-pending');
+        entry.target.classList.add('reveal-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+    targets.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      // Never hide elements already in or near the first screen
+      if (rect.top <= global.innerHeight + 60) return;
+      el.classList.add('reveal-ready', 'reveal-pending');
+      observer.observe(el);
+    });
+  }
+
   function boot() {
     if (handleLegacyRedirectParam()) return;
     initHomePage();
+    initRevealSections();
     initAds();
   }
 

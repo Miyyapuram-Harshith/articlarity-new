@@ -34,10 +34,62 @@
   color: var(--text);
 }
 
-/* Hero + Tool Finder */
+/* Hero + Tool Finder (faint dot grid + subtle radial glow in CSS only) */
+.hero-band {
+  background-image:
+    radial-gradient(620px 260px at 84% 18%, var(--hero-glow), transparent 72%),
+    radial-gradient(var(--dot-grid) 1px, transparent 1px);
+  background-size: auto, 22px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
 .hero-section {
   padding-top: 14px;
-  padding-bottom: 12px;
+  padding-bottom: 14px;
+}
+
+.hero-art {
+  display: none;
+  pointer-events: none;
+  justify-self: center;
+}
+
+.hero-flow-svg {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+}
+
+.hero-flow-line {
+  stroke-dasharray: 44;
+  stroke-dashoffset: 44;
+  animation: heroLineDraw 1.2s ease-out 0.15s forwards;
+}
+
+.hero-flow-line-2 {
+  animation-delay: 0.75s;
+}
+
+.hero-flow-check {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: heroCheckDraw 0.65s ease-out 1.2s forwards;
+}
+
+.hero-flow-node {
+  opacity: 0.92;
+}
+
+@keyframes heroLineDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes heroCheckDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .hero-grid {
@@ -112,9 +164,20 @@
   font: inherit;
   font-size: 1rem;
   line-height: 1.4;
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.08);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+  transition: transform 150ms ease, opacity 150ms ease;
   appearance: none;
   -webkit-appearance: none;
+}
+
+.chip-btn,
+.example-btn {
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.chip-btn:active,
+.example-btn:active {
+  transform: scale(0.97);
 }
 
 .search-input::placeholder {
@@ -302,12 +365,18 @@
   color: var(--text);
   text-decoration: none;
   box-shadow: var(--shadow-soft);
+  transition: transform 180ms ease, opacity 180ms ease;
 }
 
 @media (hover: hover) {
   .tool-card:hover {
+    transform: translateY(-2px);
     border-color: var(--accent);
   }
+}
+
+.tool-card:active {
+  transform: scale(0.98);
 }
 
 .tool-card-top {
@@ -323,8 +392,20 @@
   border-radius: 8px;
   background-color: var(--bg);
   border: 1px solid var(--border-subtle);
-  color: var(--accent);
+  color: var(--group-pdf);
   flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.tool-card[data-group="pdf"] .tool-icon { color: var(--group-pdf); }
+.tool-card[data-group="images"] .tool-icon { color: var(--group-images); }
+.tool-card[data-group="writing"] .tool-icon { color: var(--group-writing); }
+.tool-card[data-group="study"] .tool-icon { color: var(--group-study); }
+
+@media (hover: hover) {
+  .tool-card:hover .tool-icon {
+    transform: scale(1.06);
+  }
 }
 
 .tool-body {
@@ -585,6 +666,31 @@
   list-style: none;
 }
 
+.faq-chevron {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 180ms ease;
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Scroll reveal (below first screen only, opt-in via JS after check) */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.reveal-ready {
+  transition: opacity 220ms ease-out, transform 220ms ease-out;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .faq-summary::-webkit-details-marker {
   display: none;
 }
@@ -640,11 +746,14 @@
 @media (min-width: 900px) {
   .hero-section {
     padding-top: 28px;
-    padding-bottom: 20px;
+    padding-bottom: 22px;
   }
   .hero-grid {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
     gap: 40px;
+  }
+  .hero-art {
+    display: block;
   }
   .everyday-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));

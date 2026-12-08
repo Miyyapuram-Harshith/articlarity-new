@@ -97,28 +97,36 @@
 
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
     <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
       <symbol id="i-merge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/><rect x="8" y="2" width="13" height="13" rx="2"/><path d="M14.5 6v5m-2.5-2.5h5"/></symbol>
       <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></symbol>
-      <symbol id="i-arrange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
-      <symbol id="i-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
-      <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
-      <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></symbol>
-      <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></symbol>
-      <symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></symbol>
-      <symbol id="i-stamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h14M6 17h12v-2a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v2zM10 13V9a2 2 0 1 1 4 0v4"/></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
-      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-      <symbol id="i-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
-      <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+      <symbol id="i-compress-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-5m-2 3 2 2 2-2"/></symbol>
+      <symbol id="i-compress-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
+      <symbol id="i-img-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+      <symbol id="i-app-kit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.2"/><path d="M14 10h5m-5 4h3.5"/></symbol>
       <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2M4 12h16"/></symbol>
-      <symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6H3M21 12H3M15 18H3"/></symbol>
+      <symbol id="i-sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+      <symbol id="i-arrange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-hub" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></symbol>
+      <symbol id="i-pagenum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 16h3m-1.5-5v5m-1.2-3.8 1.2-1.2"/></symbol>
+      <symbol id="i-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h14M6 17h12v-2a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v2zM10 13V8a2 2 0 1 1 4 0v5"/></symbol>
+      <symbol id="i-protect" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+      <symbol id="i-meta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5.5 3.4 9.8 8 11 4.6-1.2 8-5.5 8-11V5l-8-3Z"/><path d="m9.5 12 1.8 1.8 3.5-3.6"/></symbol>
+      <symbol id="i-redact" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="7" y1="9.5" x2="17" y2="9.5"/><rect x="7" y="13" width="9" height="3" fill="currentColor"/></symbol>
+      <symbol id="i-pdf-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><circle cx="10" cy="13" r="1.5"/><path d="m17 19-3.5-3.5L9 19"/></symbol>
+      <symbol id="i-pdf-txt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M8 13h8M8 17h5"/></symbol>
       <symbol id="i-convert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="i-recipes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="17" r="2"/><path d="M8 7h5a3 3 0 0 1 3 3m-8 7h5a3 3 0 0 0 3-3"/></symbol>
+      <symbol id="i-crop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
+      <symbol id="i-humanizer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.2L5 10l5.1 1.8L12 17l1.9-5.2L19 10l-5.1-1.8z"/><path d="M5 19h5"/></symbol>
+      <symbol id="i-case" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 3.8-10h1.4L12 17m-7.5-3h6"/><path d="M16 12.5a2.5 2.5 0 1 1 5 0v4.5m-5-2.2a2.5 2.2 0 0 1 5 0"/></symbol>
+      <symbol id="i-counter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+      <symbol id="i-assignment" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="13" y1="4" x2="11" y2="20"/></symbol>
+      <symbol id="i-attendance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></symbol>
       <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7M14 21h4"/></symbol>
-      <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.2L5 10l5.1 1.8L12 17l1.9-5.2L19 10l-5.1-1.8z"/></symbol>
-      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
-      <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
-      <symbol id="i-redact" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="7" y1="10" x2="17" y2="10"/><rect x="7" y="13" width="8" height="3" fill="currentColor"/></symbol>
-      <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></symbol>
     </defs>
   </svg>
 
@@ -165,51 +173,79 @@
   </header>
 
   <main id="main-content" class="home-main">
-    <section class="shell-container hero-section" aria-labelledby="hero-title">
-      <div class="hero-grid">
-        <div>
-          <h1 id="hero-title" class="hero-title">Free PDF and image tools that work in your browser</h1>
-          <p class="hero-lead">Merge, split, compress and arrange your files without creating an account.</p>
+    <div class="hero-band">
+      <section class="shell-container hero-section" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div>
+            <h1 id="hero-title" class="hero-title">Free PDF and image tools that work in your browser</h1>
+            <p class="hero-lead">Merge, split, compress and arrange your files without creating an account.</p>
 
-          <div class="finder-controls">
-            <div class="search-field">
-              <label for="tool-search" class="search-label">Find a tool</label>
-              <div class="search-input-wrap">
-                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input type="search" id="tool-search" class="search-input" placeholder="What do you need to do?" autocomplete="off" aria-keyshortcuts="/">
-                <span class="search-kbd" aria-hidden="true">/</span>
-                <button type="button" id="tool-search-clear" class="search-clear" aria-label="Clear search" hidden>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
+            <div class="finder-controls">
+              <div class="search-field">
+                <label for="tool-search" class="search-label">Find a tool</label>
+                <div class="search-input-wrap">
+                  <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="search" id="tool-search" class="search-input" placeholder="What do you need to do?" autocomplete="off" aria-keyshortcuts="/">
+                  <span class="search-kbd" aria-hidden="true">/</span>
+                  <button type="button" id="tool-search-clear" class="search-clear" aria-label="Clear search" hidden>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="example-chips" aria-label="Search examples">
+                <span>Try:</span>
+                <button type="button" class="example-btn" data-example="compress to 50 KB">compress to 50 KB</button>
+                <button type="button" class="example-btn" data-example="merge PDF">merge PDF</button>
+                <button type="button" class="example-btn" data-example="sign PDF">sign PDF</button>
+              </div>
+
+              <div class="filter-chips" role="group" aria-label="Filter tools by category">
+                <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="chip-btn" data-filter="pdf" aria-pressed="false">PDF &amp; files</button>
+                <button type="button" class="chip-btn" data-filter="images" aria-pressed="false">Images</button>
+                <button type="button" class="chip-btn" data-filter="writing" aria-pressed="false">Writing</button>
+                <button type="button" class="chip-btn" data-filter="study" aria-pressed="false">Study &amp; utilities</button>
               </div>
             </div>
 
-            <div class="example-chips" aria-label="Search examples">
-              <span>Try:</span>
-              <button type="button" class="example-btn" data-example="compress to 50 KB">compress to 50 KB</button>
-              <button type="button" class="example-btn" data-example="merge PDF">merge PDF</button>
-              <button type="button" class="example-btn" data-example="sign PDF">sign PDF</button>
-            </div>
-
-            <div class="filter-chips" role="group" aria-label="Filter tools by category">
-              <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">All</button>
-              <button type="button" class="chip-btn" data-filter="pdf" aria-pressed="false">PDF &amp; files</button>
-              <button type="button" class="chip-btn" data-filter="images" aria-pressed="false">Images</button>
-              <button type="button" class="chip-btn" data-filter="writing" aria-pressed="false">Writing</button>
-              <button type="button" class="chip-btn" data-filter="study" aria-pressed="false">Study &amp; utilities</button>
+            <div class="finder-meta">
+              <p class="trust-line">
+                <svg width="16" height="16" aria-hidden="true"><use href="#i-shield"/></svg>
+                <span>PDF and image tools process your files on your device.</span>
+              </p>
+              <p id="tool-results-status" class="results-status sr-only" aria-live="polite" aria-atomic="true">Showing all 29 tools.</p>
             </div>
           </div>
 
-          <div class="finder-meta">
-            <p class="trust-line">
-              <svg width="16" height="16" aria-hidden="true"><use href="#i-shield"/></svg>
-              <span>PDF and image tools process your files on your device.</span>
-            </p>
-            <p id="tool-results-status" class="results-status sr-only" aria-live="polite" aria-atomic="true">Showing all 29 tools.</p>
+          <div class="hero-art" aria-hidden="true">
+            <svg class="hero-flow-svg" viewBox="0 0 360 220" width="360" height="220" fill="none">
+              <rect class="hero-flow-node" x="8" y="48" width="84" height="106" rx="10" fill="var(--bg)" stroke="var(--border-control)" stroke-width="1.5"/>
+              <rect x="22" y="72" width="52" height="7" rx="3.5" fill="var(--border-control)" opacity="0.7"/>
+              <rect x="22" y="88" width="40" height="7" rx="3.5" fill="var(--border-subtle)"/>
+              <text x="50" y="136" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700" font-family="inherit">File</text>
+
+              <path class="hero-flow-line" d="M98 101h24m-6-6 6 6-6 6" stroke="var(--group-pdf)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect class="hero-flow-node" x="128" y="24" width="118" height="162" rx="12" fill="var(--surface)" stroke="var(--group-pdf)" stroke-width="1.75"/>
+              <circle cx="144" cy="40" r="3" fill="var(--border-control)"/>
+              <circle cx="154" cy="40" r="3" fill="var(--border-control)"/>
+              <circle cx="164" cy="40" r="3" fill="var(--border-control)"/>
+              <line x1="128" y1="54" x2="246" y2="54" stroke="var(--border-subtle)" stroke-width="1.5"/>
+              <rect x="150" y="76" width="74" height="58" rx="8" fill="var(--bg)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+              <path class="hero-flow-check" d="M174 105l8 8 18-18" stroke="var(--group-pdf)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="187" y="164" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700" font-family="inherit">In browser</text>
+
+              <path class="hero-flow-line hero-flow-line-2" d="M252 101h24m-6-6 6 6-6 6" stroke="var(--group-images)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect class="hero-flow-node" x="282" y="48" width="70" height="106" rx="10" fill="var(--bg)" stroke="var(--group-images)" stroke-width="1.75"/>
+              <path d="M317 82v26m-8-8 8 8 8-8" stroke="var(--group-images)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="317" y="136" text-anchor="middle" fill="var(--group-images)" font-size="11" font-weight="700" font-family="inherit">Ready</text>
+            </svg>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <div id="tools"></div>
 
@@ -232,28 +268,28 @@
             <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-split"/></svg></span><span class="tool-body"><span class="tool-title">Split files</span><span class="tool-desc">Split PDF, PPTX, images, CSV and other files</span></span></div>
           </a>
           <a class="tool-card" href="/compress-pdf/" data-group="pdf" data-keywords="compress pdf shrink reduce mb size scanned document">
-            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-compress"/></svg></span><span class="tool-body"><span class="tool-title">Compress PDF</span><span class="tool-desc">Reduce PDF size, best for scanned documents</span></span></div>
+            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-compress-pdf"/></svg></span><span class="tool-body"><span class="tool-title">Compress PDF</span><span class="tool-desc">Reduce PDF size, best for scanned documents</span></span></div>
           </a>
           <a class="tool-card" href="/compressor/" data-group="images" data-keywords="compress image shrink photo jpg png webp 20kb 50kb 100kb compress to 50 kb">
-            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-compress"/></svg></span><span class="tool-body"><span class="tool-title">Compress image</span><span class="tool-desc">Shrink an image to a target such as 50 KB</span></span></div>
+            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-compress-img"/></svg></span><span class="tool-body"><span class="tool-title">Compress image</span><span class="tool-desc">Shrink an image to a target such as 50 KB</span></span></div>
           </a>
           <a class="tool-card" href="/img-to-pdf/" data-group="images" data-keywords="images to pdf jpg png webp gif bmp convert photo">
-            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-image"/></svg></span><span class="tool-body"><span class="tool-title">Images to PDF</span><span class="tool-desc">Turn JPG, PNG, WebP or GIF images into one PDF</span></span></div>
+            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-img-pdf"/></svg></span><span class="tool-body"><span class="tool-title">Images to PDF</span><span class="tool-desc">Turn JPG, PNG, WebP or GIF images into one PDF</span></span></div>
           </a>
           <a class="tool-card" href="/application-kit/" data-group="images" data-keywords="application kit exam job form passport photo signature certificate kb pixel">
-            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-image"/></svg></span><span class="tool-body"><span class="tool-title">Application Kit</span><span class="tool-desc">Size photos, signatures and IDs to exam form rules</span></span></div>
+            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-app-kit"/></svg></span><span class="tool-body"><span class="tool-title">Application Kit</span><span class="tool-desc">Size photos, signatures and IDs to exam form rules</span></span></div>
           </a>
           <a class="tool-card" href="/scan-to-pdf/" data-group="pdf" data-keywords="scan to pdf ocr camera crop tesseract english hindi telugu">
             <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-scan"/></svg></span><span class="tool-body"><span class="tool-title">Scan to PDF + OCR</span><span class="tool-desc">Turn note photos into PDFs with optional OCR</span></span></div>
           </a>
           <a class="tool-card" href="/sign-pdf/" data-group="pdf" data-keywords="sign pdf signature draw type stamp visual">
-            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="tool-body"><span class="tool-title">Sign PDF</span><span class="tool-desc">Place a visual drawn, typed or uploaded signature</span></span></div>
+            <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-sign"/></svg></span><span class="tool-body"><span class="tool-title">Sign PDF</span><span class="tool-desc">Place a visual drawn, typed or uploaded signature</span></span></div>
           </a>
         </div>
       </section>
     </div>
 
-    <section class="shell-container how-privacy-section" aria-label="How it works and privacy">
+    <section class="shell-container how-privacy-section" data-reveal aria-label="How it works and privacy">
       <div class="how-privacy-card">
         <ol class="steps-compact">
           <li><span class="step-badge" aria-hidden="true">1</span><span><strong>Choose a tool.</strong> Pick any task above.</span></li>
@@ -274,7 +310,7 @@
       </div>
     </section>
 
-    <section id="more-tools-section" class="shell-container section-block section-divider" aria-labelledby="more-tools-title">
+    <section id="more-tools-section" class="shell-container section-block section-divider" data-reveal aria-labelledby="more-tools-title">
       <h2 id="more-tools-title" class="section-heading">More tools</h2>
       <div class="more-tools-groups">
         <div>
@@ -284,40 +320,40 @@
               <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-arrange"/></svg></span><span class="tool-body"><span class="tool-title">Arrange pages</span><span class="tool-desc">Reorder, rotate, copy or delete pages and slides</span></span></div>
             </a>
             <a class="tool-card" href="/pdf-tools/" data-group="pdf" data-keywords="pdf tools hub directory drop file workflow">
-              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-doc"/></svg></span><span class="tool-body"><span class="tool-title">PDF Tools Hub</span><span class="tool-desc">Search every local PDF tool or drop a file to start</span></span></div>
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-hub"/></svg></span><span class="tool-body"><span class="tool-title">PDF Tools Hub</span><span class="tool-desc">Search every local PDF tool or drop a file to start</span></span></div>
             </a>
             <a class="tool-card" href="/rotate-pdf/" data-group="pdf" data-keywords="rotate pdf upside down 90 180 270 portrait landscape">
               <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-rotate"/></svg></span><span class="tool-body"><span class="tool-title">Rotate PDF</span><span class="tool-desc">Rotate specific pages or ranges by 90, 180 or 270 deg</span></span></div>
             </a>
             <a class="tool-card" href="/pagenumber/" data-group="pdf" data-keywords="page numbers paginate footer header range">
-              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-hash"/></svg></span><span class="tool-body"><span class="tool-title">Add Page Numbers</span><span class="tool-desc">Stamp custom page numbers on standard or rotated PDFs</span></span></div>
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-pagenum"/></svg></span><span class="tool-body"><span class="tool-title">Add Page Numbers</span><span class="tool-desc">Stamp custom page numbers on standard or rotated PDFs</span></span></div>
             </a>
             <a class="tool-card" href="/watermark/" data-group="pdf" data-keywords="watermark draft confidential stamp font unicode">
-              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-stamp"/></svg></span><span class="tool-body"><span class="tool-title">Watermark PDF</span><span class="tool-desc">Add diagonal, centered or tiled text stamps locally</span></span></div>
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-watermark"/></svg></span><span class="tool-body"><span class="tool-title">Watermark PDF</span><span class="tool-desc">Add diagonal, centered or tiled text stamps locally</span></span></div>
             </a>
             <a class="tool-card" href="/protect-pdf/" data-group="pdf" data-keywords="protect pdf encrypt password lock aes 256 qpdf">
-              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-lock"/></svg></span><span class="tool-body"><span class="tool-title">Protect PDF</span><span class="tool-desc">Encrypt a PDF with an open or owner password offline</span></span></div>
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-protect"/></svg></span><span class="tool-body"><span class="tool-title">Protect PDF</span><span class="tool-desc">Encrypt a PDF with an open or owner password offline</span></span></div>
             </a>
             <a class="tool-card" href="/unlock-pdf/" data-group="pdf" data-keywords="unlock pdf decrypt remove password qpdf known">
               <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-unlock"/></svg></span><span class="tool-body"><span class="tool-title">Unlock PDF</span><span class="tool-desc">Save an unlocked PDF using a password you already know</span></span></div>
             </a>
             <a class="tool-card" href="/remove-metadata/" data-group="pdf" data-keywords="remove metadata author creator dates xmp scrub">
-              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="tool-body"><span class="tool-title">Remove Metadata</span><span class="tool-desc">Strip author, creator tags and XMP streams locally</span></span></div>
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-meta"/></svg></span><span class="tool-body"><span class="tool-title">Remove Metadata</span><span class="tool-desc">Strip author, creator tags and XMP streams locally</span></span></div>
             </a>
             <a class="tool-card" href="/redact-pdf/" data-group="pdf" data-keywords="redact pdf black box hide sensitive flatten">
               <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-redact"/></svg></span><span class="tool-body"><span class="tool-title">Redact PDF</span><span class="tool-desc">Flatten black boxes permanently without hidden text</span></span></div>
             </a>
             <a class="tool-card" href="/pdf-to-images/" data-group="pdf" data-keywords="pdf to jpg png images export pages zip">
-              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-image"/></svg></span><span class="tool-body"><span class="tool-title">PDF to JPG / PNG</span><span class="tool-desc">Export PDF pages one by one as JPG or PNG images</span></span></div>
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-pdf-img"/></svg></span><span class="tool-body"><span class="tool-title">PDF to JPG / PNG</span><span class="tool-desc">Export PDF pages one by one as JPG or PNG images</span></span></div>
             </a>
             <a class="tool-card" href="/pdf-to-text/" data-group="pdf" data-keywords="pdf to text extract txt markdown copy layer">
-              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-text"/></svg></span><span class="tool-body"><span class="tool-title">PDF to Text</span><span class="tool-desc">Extract selectable text layers from digital PDFs</span></span></div>
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-pdf-txt"/></svg></span><span class="tool-body"><span class="tool-title">PDF to Text</span><span class="tool-desc">Extract selectable text layers from digital PDFs</span></span></div>
             </a>
             <a class="tool-card" href="/converter/" data-group="pdf" data-keywords="converter hub docx word pptx ipynb format">
               <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-convert"/></svg></span><span class="tool-body"><span class="tool-title">Converter Hub</span><span class="tool-desc">Drop a file to open matching in-browser conversions</span></span></div>
             </a>
             <a class="tool-card" href="/recipes/" data-group="pdf" data-keywords="recipes batch automate rotate watermark metadata compress chain">
-              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="tool-body"><span class="tool-title">PDF Workflow Recipes</span><span class="tool-desc">Chain rotate, numbering, watermark and compress steps</span></span></div>
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-recipes"/></svg></span><span class="tool-body"><span class="tool-title">PDF Workflow Recipes</span><span class="tool-desc">Chain rotate, numbering, watermark and compress steps</span></span></div>
             </a>
           </div>
         </div>
@@ -326,7 +362,7 @@
           <h3 class="group-heading">Images</h3>
           <div class="group-grid">
             <a class="tool-card" href="/image-studio/" data-group="images" data-keywords="image studio resize crop rotate flip convert jpg png webp pixels">
-              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-image"/></svg></span><span class="tool-body"><span class="tool-title">Image Studio</span><span class="tool-desc">Crop, resize pixels and convert JPG, PNG or WebP</span></span></div>
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-crop"/></svg></span><span class="tool-body"><span class="tool-title">Image Studio</span><span class="tool-desc">Crop, resize pixels and convert JPG, PNG or WebP</span></span></div>
             </a>
           </div>
         </div>
@@ -335,13 +371,13 @@
           <h3 class="group-heading">Writing</h3>
           <div class="group-grid">
             <a class="tool-card" href="/humanizer/" data-group="writing" data-keywords="ai writing humanizer gemini api key rewrite polish clarity">
-              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-sparkles"/></svg></span><span class="tool-body"><span class="tool-title">AI writing humanizer</span><span class="tool-desc">Rewrite text via Google Gemini using your own API key</span></span></div>
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-humanizer"/></svg></span><span class="tool-body"><span class="tool-title">AI writing humanizer</span><span class="tool-desc">Rewrite text via Google Gemini using your own API key</span></span></div>
             </a>
             <a class="tool-card" href="/case/" data-group="writing" data-keywords="case converter uppercase lowercase title sentence text">
-              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-text"/></svg></span><span class="tool-body"><span class="tool-title">Case Converter</span><span class="tool-desc">Switch text between upper, lower and title case</span></span></div>
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-case"/></svg></span><span class="tool-body"><span class="tool-title">Case Converter</span><span class="tool-desc">Switch text between upper, lower and title case</span></span></div>
             </a>
             <a class="tool-card" href="/counter/" data-group="writing" data-keywords="word counter characters paragraphs essays length">
-              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-hash"/></svg></span><span class="tool-body"><span class="tool-title">Word Counter</span><span class="tool-desc">Count words, characters and paragraphs in browser</span></span></div>
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-counter"/></svg></span><span class="tool-body"><span class="tool-title">Word Counter</span><span class="tool-desc">Count words, characters and paragraphs in browser</span></span></div>
             </a>
           </div>
         </div>
@@ -350,13 +386,13 @@
           <h3 class="group-heading">Study &amp; utilities</h3>
           <div class="group-grid">
             <a class="tool-card" href="/assignment-builder/" data-group="study" data-keywords="assignment builder cover page student homework page numbers">
-              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="tool-body"><span class="tool-title">Assignment Builder</span><span class="tool-desc">Add a cover page, reorder scans and meet size limits</span></span></div>
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-assignment"/></svg></span><span class="tool-body"><span class="tool-title">Assignment Builder</span><span class="tool-desc">Add a cover page, reorder scans and meet size limits</span></span></div>
             </a>
             <a class="tool-card" href="/ipynb-to-pdf/" data-group="study" data-keywords="ipynb jupyter notebook python code markdown pdf export">
               <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-code"/></svg></span><span class="tool-body"><span class="tool-title">IPYNB to PDF</span><span class="tool-desc">Export Jupyter notebooks with code and math to PDF</span></span></div>
             </a>
             <a class="tool-card" href="/attendance/" data-group="study" data-keywords="attendance calculator college classes percentage student 75%">
-              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="tool-body"><span class="tool-title">Attendance Calculator</span><span class="tool-desc">Track class percentage and safe misses locally</span></span></div>
+              <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-attendance"/></svg></span><span class="tool-body"><span class="tool-title">Attendance Calculator</span><span class="tool-desc">Track class percentage and safe misses locally</span></span></div>
             </a>
             <a class="tool-card" href="/qr/" data-group="study" data-keywords="qr code generator wifi link url png download">
               <div class="tool-card-top"><span class="tool-icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-qr"/></svg></span><span class="tool-body"><span class="tool-title">QR Code Generator</span><span class="tool-desc">Create QR codes for URLs, Wi-Fi and text as PNG</span></span></div>
@@ -366,7 +402,7 @@
       </div>
     </section>
 
-    <section class="shell-container section-block section-divider" aria-labelledby="jobs-title">
+    <section class="shell-container section-block section-divider" data-reveal aria-labelledby="jobs-title">
       <h2 id="jobs-title" class="section-heading">Common jobs</h2>
       <ul class="jobs-grid">
         <li>
@@ -396,7 +432,7 @@
       </ul>
     </section>
 
-    <section class="shell-container section-block section-divider" aria-labelledby="about-title">
+    <section class="shell-container section-block section-divider" data-reveal aria-labelledby="about-title">
       <h2 id="about-title" class="section-heading">About Articlarity</h2>
       <div class="about-copy">
         <p>
@@ -415,27 +451,27 @@
       </div>
     </section>
 
-    <section class="shell-container section-block section-divider" aria-labelledby="faq-title">
+    <section class="shell-container section-block section-divider" data-reveal aria-labelledby="faq-title">
       <h2 id="faq-title" class="section-heading">Frequently asked questions</h2>
       <div class="faq-list">
         <details class="faq-item">
-          <summary class="faq-summary"><span>Are my files uploaded?</span></summary>
+          <summary class="faq-summary"><span>Are my files uploaded?</span><svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
           <p class="faq-answer">PDF and image tools process files in your browser. The AI writing humanizer sends the text you enter to Google&apos;s Gemini API using your key.</p>
         </details>
         <details class="faq-item">
-          <summary class="faq-summary"><span>Is it free?</span></summary>
+          <summary class="faq-summary"><span>Is it free?</span><svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
           <p class="faq-answer">The tools are free to use and the site is supported by ads. The humanizer needs your own Gemini API key, and Google&apos;s terms and limits apply.</p>
         </details>
         <details class="faq-item">
-          <summary class="faq-summary"><span>Do I need an account?</span></summary>
+          <summary class="faq-summary"><span>Do I need an account?</span><svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
           <p class="faq-answer">No.</p>
         </details>
         <details class="faq-item">
-          <summary class="faq-summary"><span>Does it work on a phone?</span></summary>
+          <summary class="faq-summary"><span>Does it work on a phone?</span><svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
           <p class="faq-answer">Yes, in a modern mobile browser. Very large files may run out of memory on some phones.</p>
         </details>
         <details class="faq-item">
-          <summary class="faq-summary"><span>What can I merge?</span></summary>
+          <summary class="faq-summary"><span>What can I merge?</span><svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
           <p class="faq-answer">PDF, PowerPoint (PPTX and PPT), images such as JPG, PNG, WebP and SVG, and text files.</p>
         </details>
       </div>

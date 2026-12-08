@@ -10,6 +10,12 @@
   --border-control: #64748b;
   --border-subtle: #e2e8f0;
   --shadow-soft: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --group-pdf: #2563eb;
+  --group-images: #0f766e;
+  --group-writing: #6d28d9;
+  --group-study: #b45309;
+  --dot-grid: rgba(100, 116, 139, 0.22);
+  --hero-glow: rgba(37, 99, 235, 0.08);
   --radius-card: 12px;
   --radius-control: 10px;
   --container-max: 1200px;
@@ -26,6 +32,12 @@ html[data-theme="dark"] {
   --on-accent: #0b1120;
   --border-control: #6b7fa3;
   --border-subtle: #22304d;
+  --group-pdf: #60a5fa;
+  --group-images: #2dd4bf;
+  --group-writing: #a78bfa;
+  --group-study: #fbbf24;
+  --dot-grid: rgba(148, 163, 184, 0.14);
+  --hero-glow: rgba(96, 165, 250, 0.12);
   --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 
