@@ -301,8 +301,82 @@
     });
   }
 
+  var RECENT_KEY = 'articlarity_recent_tools';
+
+  function loadRecentPaths() {
+    try {
+      var raw = global.localStorage.getItem(RECENT_KEY);
+      var list = JSON.parse(raw || '[]');
+      return Array.isArray(list) ? list.filter(function (p) { return typeof p === 'string' && p.indexOf('/') === 0; }).slice(0, 4) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveRecentPath(href) {
+    if (!href || href.indexOf('/') !== 0) return;
+    var clean = href.split('#')[0].split('?')[0];
+    var list = loadRecentPaths().filter(function (item) { return item !== clean; });
+    list.unshift(clean);
+    list = list.slice(0, 4);
+    try {
+      global.localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  function initRecentTools() {
+    var section = document.getElementById('recent-section');
+    var grid = document.getElementById('recent-grid');
+    var clearBtn = document.getElementById('recent-clear');
+    if (!section || !grid) return;
+
+    function renderRecent() {
+      var paths = loadRecentPaths();
+      grid.innerHTML = '';
+      var validCards = [];
+      paths.forEach(function (href) {
+        var match = document.querySelector('#everyday-grid a.tool-card[href="' + href + '"], #more-tools-section a.tool-card[href="' + href + '"]');
+        if (match) validCards.push(match);
+      });
+
+      if (!validCards.length) {
+        document.documentElement.classList.remove('has-recent-tools');
+        section.hidden = true;
+        return;
+      }
+
+      var frag = document.createDocumentFragment();
+      validCards.forEach(function (card) {
+        var clone = card.cloneNode(true);
+        frag.appendChild(clone);
+      });
+      grid.appendChild(frag);
+      document.documentElement.classList.add('has-recent-tools');
+      section.hidden = false;
+    }
+
+    renderRecent();
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        try { global.localStorage.removeItem(RECENT_KEY); } catch (_) {}
+        document.documentElement.classList.remove('has-recent-tools');
+        grid.innerHTML = '';
+        section.hidden = true;
+      });
+    }
+
+    // Track clicks on any tool card or common job link from Home
+    document.addEventListener('click', function (e) {
+      var link = e.target && e.target.closest ? e.target.closest('a.tool-card, a.job-link') : null;
+      if (!link) return;
+      saveRecentPath(link.getAttribute('href'));
+    });
+  }
+
   function boot() {
     if (handleLegacyRedirectParam()) return;
+    initRecentTools();
     initHomePage();
     initRevealSections();
     initAds();

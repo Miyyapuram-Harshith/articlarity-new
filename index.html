@@ -11,6 +11,8 @@
         var d = t === 'dark' || (t !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = d ? 'dark' : 'light';
         if (d) document.documentElement.classList.add('dark');
+        var r = JSON.parse(localStorage.getItem('articlarity_recent_tools') || '[]');
+        if (Array.isArray(r) && r.length > 0) document.documentElement.classList.add('has-recent-tools');
       } catch (_) {}
     })();
   </script>
@@ -23,7 +25,9 @@
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#2563eb">
   <link rel="canonical" href="https://articlarity.com/">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Articlarity">
@@ -248,6 +252,14 @@
     </div>
 
     <div id="tools"></div>
+
+    <section id="recent-section" class="shell-container recent-section" aria-labelledby="recent-title" hidden>
+      <div class="recent-head">
+        <h2 id="recent-title" class="section-heading recent-heading">Your tools</h2>
+        <button type="button" id="recent-clear" class="recent-clear">Clear</button>
+      </div>
+      <div id="recent-grid" class="recent-grid"></div>
+    </section>
 
     <div id="finder-stage" class="shell-container finder-stage">
       <section id="results-section" aria-label="Filtered tools" hidden>
@@ -489,7 +501,10 @@
           <li><a href="/disclaimer.html">Disclaimer</a></li>
         </ul>
       </nav>
-      <p class="footer-copy">&copy; <span id="footer-year">2026</span> Articlarity. Developed &amp; Managed by Harshith.</p>
+      <div class="footer-actions">
+        <button type="button" id="install-app-btn" class="install-btn" hidden>Install app</button>
+        <p class="footer-copy">&copy; <span id="footer-year">2026</span> Articlarity. Developed &amp; Managed by Harshith.</p>
+      </div>
     </div>
   </footer>
 </body>

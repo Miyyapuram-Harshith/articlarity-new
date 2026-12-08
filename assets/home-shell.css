@@ -339,6 +339,40 @@ html[data-theme="dark"] .theme-icon-moon {
   font-size: 0.875rem;
 }
 
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-control);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.install-btn[hidden] {
+  display: none;
+}
+
+@media (hover: hover) {
+  .install-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
 @media (min-width: 900px) {
   .footer-inner {
     flex-direction: row;

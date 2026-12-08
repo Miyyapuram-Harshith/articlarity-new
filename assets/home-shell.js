@@ -89,7 +89,10 @@
             '<li><a href="/disclaimer.html">Disclaimer</a></li>' +
           '</ul>' +
         '</nav>' +
-        '<p class="footer-copy">&copy; ' + year + ' Articlarity. Developed &amp; Managed by Harshith.</p>' +
+        '<div class="footer-actions">' +
+          '<button type="button" id="install-app-btn" class="install-btn" hidden>Install app</button>' +
+          '<p class="footer-copy">&copy; ' + year + ' Articlarity. Developed &amp; Managed by Harshith.</p>' +
+        '</div>' +
       '</div>';
   }
 
@@ -171,7 +174,41 @@
         }
       });
     }
+
+    bindInstallButton();
   }
+
+  var deferredInstallPrompt = null;
+
+  function bindInstallButton() {
+    var btn = document.getElementById('install-app-btn');
+    if (!btn) return;
+    if (deferredInstallPrompt) {
+      btn.hidden = false;
+    }
+    if (btn.dataset.installBound === 'true') return;
+    btn.dataset.installBound = 'true';
+    btn.addEventListener('click', function () {
+      if (!deferredInstallPrompt) return;
+      var promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      btn.hidden = true;
+      promptEvent.prompt();
+    });
+  }
+
+  global.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    var btn = document.getElementById('install-app-btn');
+    if (btn) btn.hidden = false;
+  });
+
+  global.addEventListener('appinstalled', function () {
+    deferredInstallPrompt = null;
+    var btn = document.getElementById('install-app-btn');
+    if (btn) btn.hidden = true;
+  });
 
   function registerServiceWorker() {
     if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;

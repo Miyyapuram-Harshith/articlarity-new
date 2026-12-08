@@ -333,6 +333,101 @@
   color: var(--text);
 }
 
+/* Your tools (returning visitors only; height pre-reserved via html.has-recent-tools) */
+.recent-section {
+  display: none;
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+
+html.has-recent-tools .recent-section {
+  display: block;
+}
+
+.recent-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 44px;
+  margin-bottom: 6px;
+}
+
+.recent-heading {
+  margin: 0;
+}
+
+.recent-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .recent-clear:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+.recent-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  height: 52px;
+  align-items: center;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.recent-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.recent-grid .tool-card {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  height: 48px;
+  min-height: 48px;
+  padding: 6px 12px;
+  gap: 8px;
+  box-shadow: none;
+}
+
+.recent-grid .tool-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+
+.recent-grid .tool-title {
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.recent-grid .tool-desc {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .recent-grid {
+    gap: 12px;
+  }
+}
+
 /* Finder Stage: Everyday Tools & Active Results Replacement */
 .finder-stage {
   padding-top: 8px;
