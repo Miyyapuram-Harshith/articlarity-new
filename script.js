@@ -3051,7 +3051,7 @@ function render(pathOverride) {
     else if (cleanPath === '/watermark') initWatermark();
     else if (cleanPath === '/pagenumber') initPageNumber();
     else if (cleanPath === '/counter') { startWordCounterWatcher(); mountFallbackRelated('counter'); }
-    else if (cleanPath === '/case') mountFallbackRelated('case');
+    else if (cleanPath === '/case') { initCaseConverter(); mountFallbackRelated('case'); }
     else if (cleanPath === '/qr') mountFallbackRelated('qr');
     else if (cleanPath === '/ipynb-to-pdf') { initIpynbToPdf(); mountFallbackRelated('ipynb-to-pdf'); }
 }
@@ -3388,28 +3388,31 @@ function initImgToPdf() {
 
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF('p', 'mm', pdfSize !== 'fit' ? pdfSize : 'a4');
+        const stdW = pdf.internal.pageSize.getWidth();
+        const stdH = pdf.internal.pageSize.getHeight();
         pdf.deletePage(1); // Start blank
 
         try {
             for (let i = 0; i < allImages.length; i++) {
                 const imgDataUrl = allImages[i].thumbData;
                 const imgProps = pdf.getImageProperties(imgDataUrl);
+                const imgFmt = imgDataUrl.startsWith('data:image/png')
+                    ? 'PNG'
+                    : (imgDataUrl.startsWith('data:image/webp') ? 'WEBP' : 'JPEG');
 
                 let pdfW, pdfH, pageW, pageH;
 
                 if (pdfSize !== 'fit') {
                     // Standard sizes
-                    pdfW = pdf.internal.pageSize.getWidth();
-                    pdfH = pdf.internal.pageSize.getHeight();
-                    pdf.addPage();
+                    pdfW = stdW;
+                    pdfH = stdH;
+                    pdf.addPage([pdfW, pdfH], 'p');
 
                     const ratio = Math.min(pdfW / imgProps.width, pdfH / imgProps.height);
                     pageW = imgProps.width * ratio;
                     pageH = imgProps.height * ratio;
                 } else {
                     // Fit to Image
-                    const k = 0.264583; // px to mm 
-                    // Or keep logic simple: make page width A4, height dynamic
                     pdfW = 210;
                     pdfH = (imgProps.height * pdfW) / imgProps.width;
                     pdf.addPage([pdfW, pdfH], 'p');
@@ -3420,7 +3423,7 @@ function initImgToPdf() {
                 // Center
                 const x = (pdfW - pageW) / 2;
                 const y = (pdfH - pageH) / 2;
-                pdf.addImage(imgDataUrl, 'JPEG', x, y, pageW, pageH);
+                pdf.addImage(imgDataUrl, imgFmt, x, y, pageW, pageH);
             }
 
             const pdfBlob = pdf.output('blob');
@@ -4092,6 +4095,40 @@ function convertCase(type) {
 
     textarea.value = text;
     updateCaseCount();
+}
+
+function updateCaseCount() {
+    const textarea = document.getElementById("case-input");
+    const charEl = document.getElementById("char-count");
+    const wordEl = document.getElementById("word-count");
+    if (!textarea) return;
+    const text = textarea.value;
+    if (charEl) charEl.textContent = String(text.length);
+    if (wordEl) wordEl.textContent = String(text.trim() ? text.trim().split(/\s+/).length : 0);
+}
+
+function initCaseConverter() {
+    const textarea = document.getElementById("case-input");
+    if (!textarea || textarea.dataset.bound === "true") return;
+    textarea.dataset.bound = "true";
+    textarea.addEventListener("input", updateCaseCount);
+    updateCaseCount();
+}
+
+function copyCase() {
+    const textarea = document.getElementById("case-input");
+    if (!textarea) return;
+    const text = textarea.value;
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {
+            textarea.select();
+            try { document.execCommand("copy"); } catch (_) {}
+        });
+    } else {
+        textarea.select();
+        try { document.execCommand("copy"); } catch (_) {}
+    }
 }
 
 
