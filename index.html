@@ -76,17 +76,27 @@
       display: inline-block;
       width: 250px;
       height: 250px;
+      min-height: 250px;
     }
     @media (min-width: 360px) {
       .ad_unit_home {
         width: 300px;
         height: 250px;
+        min-height: 250px;
+      }
+    }
+    @media (min-width: 400px) {
+      .ad_unit_home {
+        width: 336px;
+        height: 280px;
+        min-height: 280px;
       }
     }
     @media (min-width: 800px) {
       .ad_unit_home {
         width: 728px;
         height: 90px;
+        min-height: 90px;
       }
     }
   </style>
@@ -315,6 +325,7 @@
       </div>
     </section>
 
+    <!-- Remove hidden once REPLACE_SLOT_1 is replaced with a numeric AdSense unit ID -->
     <section class="shell-container ad-section" data-ad-section aria-label="Advertisements" hidden>
       <p class="ad-label">Advertisements</p>
       <div class="ad-slot-frame">
@@ -456,6 +467,7 @@
       </div>
     </section>
 
+    <!-- Remove hidden once REPLACE_SLOT_2 is replaced with a numeric AdSense unit ID -->
     <section class="shell-container ad-section" data-ad-section aria-label="Advertisements" hidden>
       <p class="ad-label">Advertisements</p>
       <div class="ad-slot-frame">

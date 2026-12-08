@@ -646,7 +646,7 @@ html.has-recent-tools .recent-section {
   gap: 8px;
 }
 
-/* Ads */
+/* Ads (at least 64px clearance from all interactive controls; zero animation) */
 .ad-section {
   margin-block: 64px;
   padding: 8px 0;
