@@ -1049,12 +1049,19 @@
     });
 
     const pdfToWordPage = wrapToolShell({
-        badge: 'Web Worker • Tesseract OCR • Local DOCX',
-        title: 'PDF to Word (.docx) Converter — Editable Text, Tables, Images & Scanned OCR',
-        subtitle: 'Turn PDFs into editable Word (.docx) documents directly inside your browser using Web Workers. Preserves paragraphs, headings, bold/italic styles, lists, merged-cell tables, links, embedded images, portrait/landscape orientation, and scanned pages via local OCR.',
+        badge: 'Web Worker • Tesseract OCR • Free Client-Side .DOCX',
+        title: 'PDF to Word Converter (.DOCX) — Free, Editable Layout & Scanned OCR',
+        subtitle: 'Convert PDF files to editable Microsoft Word (.docx) documents directly inside your browser using background Web Workers. Keeps paragraphs, headings, bold/italic formatting, merged tables, images, clickable links, portrait/landscape orientation, and scanned pages via private on-device OCR — with no login, no server upload, and no file-size queue.',
         accent: 'blue',
-        noteHtml: `<div class="mt-3 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
-            <strong>Honest Output Advisory:</strong> PDFs position glyphs by coordinates rather than flowing prose. Complex multi-column brochures, mathematical equations, or faint cursive handwriting in scans may still need light formatting checks in Word. Everything executes privately on your device with zero uploads.
+        noteHtml: `<nav aria-label="Breadcrumb" class="mt-2 mb-3 text-xs font-semibold text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-1.5">
+            <a href="/" data-route="/" class="hover:text-blue-600 dark:hover:text-blue-400">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/pdf-tools/" data-route="/pdf-tools/" class="hover:text-blue-600 dark:hover:text-blue-400">PDF Tools Hub</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-slate-800 dark:text-slate-200 font-bold" aria-current="page">PDF to Word (.docx)</span>
+        </nav>
+        <div class="mt-2 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+            <strong>Honest Output Advisory:</strong> PDFs store characters by fixed coordinates rather than flowing word-processor paragraphs. Multi-column magazine spreads, complex mathematical formulas, or blurry handwritten notes may need light adjustments inside Word or Google Docs. Everything runs 100% locally in your browser with zero uploads.
         </div>`,
         bodyHtml: `
             <style>
@@ -1064,9 +1071,21 @@
                     background-size: 200% 100%;
                     animation: p2w-shimmer 1.8s linear infinite;
                 }
-                .p2w-ad-box { width: 250px; min-height: 250px; }
-                @media (min-width: 360px) { .p2w-ad-box { width: 300px; min-height: 250px; } }
-                @media (min-width: 800px) { .p2w-ad-box { width: 728px; min-height: 90px; } }
+                .ad_unit_p2w {
+                    display: inline-block;
+                    width: 250px;
+                    height: 250px;
+                    min-height: 250px;
+                }
+                @media (min-width: 360px) {
+                    .ad_unit_p2w { width: 300px; height: 250px; min-height: 250px; }
+                }
+                @media (min-width: 400px) {
+                    .ad_unit_p2w { width: 336px; height: 280px; min-height: 280px; }
+                }
+                @media (min-width: 800px) {
+                    .ad_unit_p2w { width: 728px; height: 90px; min-height: 90px; }
+                }
                 @media (prefers-reduced-motion: reduce) { .p2w-progress-anim { animation: none; } }
             </style>
 
@@ -1217,30 +1236,120 @@
                 </div>
             </div>
 
-            <aside id="p2w-ad-slot" class="mt-12 mb-8 pt-6 border-t border-slate-200 dark:border-slate-700 flex flex-col items-center text-center" aria-label="Advertisements">
+            <aside id="p2w-ad-slot-1" class="p2w-ad-slot my-12 py-4 border-y border-slate-200 dark:border-slate-700 flex flex-col items-center text-center" aria-label="Advertisements">
                 <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">Advertisements</p>
-                <div class="p2w-ad-box flex items-center justify-center rounded-xl overflow-hidden">
-                    <ins class="adsbygoogle p2w-ad-box"
-                         style="display:block"
+                <div class="p2w-ad-box ad_unit_p2w flex items-center justify-center rounded-xl overflow-hidden">
+                    <ins class="adsbygoogle ad_unit_p2w"
                          data-ad-client="ca-pub-1901141379807985"
-                         data-ad-slot="6114829581"
-                         data-ad-format="auto"
-                         data-full-width-responsive="true"></ins>
+                         data-ad-slot="6114829581"></ins>
+                </div>
+            </aside>
+
+            <section class="mt-8 space-y-8" aria-label="PDF to Word Conversion Guide">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-2">Why Convert PDF to Editable Word (.DOCX) Without Uploading Files?</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Conventional online PDF to Word converters upload resumes, contracts, academic manuscripts, and tax forms to remote cloud servers before mailing back a download link. Articlarity processes the entire conversion locally inside your browser using a dedicated <strong>Web Worker</strong>, <strong>PDF.js</strong>, optional <strong>Tesseract.js WebAssembly OCR</strong>, and a native <strong>OpenXML (.docx) packager</strong>. Sensitive student assignments, HR resumes, bank statements, and client agreements remain strictly inside your device memory and can be cleared in one click right after downloading.
+                    </p>
+                </div>
+
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-3">Popular Workflows &amp; Real-World Uses</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                            <h3 class="font-bold text-slate-900 dark:text-white mb-1">Resume &amp; CV Updating</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Converts right-aligned employment dates and company titles cleanly using Word tab stops instead of broken spaces, keeping bold headings editable.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                            <h3 class="font-bold text-slate-900 dark:text-white mb-1">Scanned Lecture Notes (OCR)</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Turns photographed textbooks, printed handouts, and image-only PDFs into editable Word files in English, Hindi, or Telugu with uncertain words highlighted yellow.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                            <h3 class="font-bold text-slate-900 dark:text-white mb-1">Invoices, Reports &amp; Data Tables</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Detects bordered rows, columns, colspan headers, and rowspan tall cells to rebuild native Word tables ready for Microsoft Word or Google Docs editing.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                            <h3 class="font-bold text-slate-900 dark:text-white mb-1">Research Papers &amp; Equations</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Preserves inline superscript citations, subscripts like H<sub>2</sub>O and E=mc<sup>2</sup>, external HTTPS/mailto links, and UTF-8 scientific or multilingual glyphs.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                            <h3 class="font-bold text-slate-900 dark:text-white mb-1">Contracts &amp; Watermarked Drafts</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Optionally omits tilted diagonal stamp text such as <em>DRAFT</em> or <em>CONFIDENTIAL</em> so clauses convert cleanly without overlapping overlay characters.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                            <h3 class="font-bold text-slate-900 dark:text-white mb-1">Batch Archive Conversion</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Select multiple PDF files together, preview each document on canvas, convert sequentially in the background worker, and download all .docx files in one .ZIP.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-3">What Elements Transfer Into Microsoft Word (.DOCX)?</h2>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-b border-slate-200 dark:border-slate-700">
+                                    <th class="p-3 font-extrabold">PDF Element</th>
+                                    <th class="p-3 font-extrabold">How Articlarity Rebuilds It</th>
+                                    <th class="p-3 font-extrabold">Word / Docs Compatibility Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-700 text-slate-600 dark:text-slate-300">
+                                <tr><td class="p-3 font-bold text-slate-900 dark:text-white">Headings &amp; Paragraphs</td><td class="p-3">Infers document body font size and assigns Heading 1–3, Normal, Justified, Center, and Right alignment.</td><td class="p-3">Compatible with Word Navigation Pane and auto Table of Contents.</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-900 dark:text-white">Tables &amp; Merged Cells</td><td class="p-3">Detects vector grid borders (plus aligned OCR columns) and emits native Word <code>w:gridSpan</code> and <code>w:vMerge</code> cells.</td><td class="p-3">Borderless multi-line complex grids may need manual column width tweaks.</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-900 dark:text-white">Split Lines &amp; Resumes</td><td class="p-3">Converts wide single-baseline horizontal gaps into right-aligned Word <code>&lt;w:tab/&gt;</code> stops.</td><td class="p-3">Keeps dates and titles aligned cleanly as you edit role text.</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-900 dark:text-white">Images &amp; Diagrams</td><td class="p-3">Extracts inline raster figures into <code>word/media/*.png</code> scaled to printable width.</td><td class="p-3">Full-page scanner backdrops are omitted in OCR mode to avoid duplicate photos.</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-900 dark:text-white">Links &amp; Inline Formatting</td><td class="p-3">Transfers clickable HTTPS/mailto URLs, bold, italic, monospace, superscripts, and subscripts.</td><td class="p-3">External links remain clickable in Word, LibreOffice Writer, and Google Docs.</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-900 dark:text-white">Scanned PDF Pages</td><td class="p-3">Runs client-side Tesseract OCR with speck filtering, baseline font sizing, and optional yellow highlights under 65% confidence.</td><td class="p-3">Use Force Scan OCR for PDFs with garbled custom font encodings.</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-900 dark:text-white">Portrait &amp; Landscape Mix</td><td class="p-3">Emits per-page geometry sections (<code>w:orient="landscape"</code>) whenever orientation changes.</td><td class="p-3">Preserves wide spreadsheets and wide charts inside upright packets.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Choosing Smart Hybrid vs. Editable Flow vs. OCR</h2>
+                        <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-5">
+                            <li><strong>Smart Hybrid (Default):</strong> Uses clean digital text extraction whenever selectable characters exist, and invokes Tesseract OCR automatically only on image-only scanned pages.</li>
+                            <li><strong>Editable Flow:</strong> Skips OCR entirely for fastest conversion on native Word-exported, browser-printed, or LaTeX PDFs.</li>
+                            <li><strong>Force Scan OCR:</strong> Rasterizes every page first inside Safari memory caps and runs OCR — ideal if copying text from a PDF gives scrambled symbols due to missing Unicode ToUnicode maps.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Troubleshooting Quick Fixes</h2>
+                        <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-5">
+                            <li><strong>Password-Locked PDF:</strong> Encrypted files are rejected safely instead of outputting blank pages; unlock your file first on <a href="/unlock-pdf/" data-route="/unlock-pdf/" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Unlock PDF</a> using your known password.</li>
+                            <li><strong>Need Specific Pages Only:</strong> Enter ranges like <code>1-4, 8</code> or extract subsets beforehand with <a href="/pdf-splitter/" data-route="/pdf-splitter/" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Split Files</a>.</li>
+                            <li><strong>Wrong-Way Rotated Scans:</strong> Rotate sideways pages upright using <a href="/rotate-pdf/" data-route="/rotate-pdf/" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Rotate PDF</a> before running OCR for highest accuracy.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <aside id="p2w-ad-slot-2" class="p2w-ad-slot my-12 py-4 border-y border-slate-200 dark:border-slate-700 flex flex-col items-center text-center" aria-label="Advertisements">
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">Advertisements</p>
+                <div class="p2w-ad-box ad_unit_p2w flex items-center justify-center rounded-xl overflow-hidden">
+                    <ins class="adsbygoogle ad_unit_p2w"
+                         data-ad-client="ca-pub-1901141379807985"
+                         data-ad-slot="8886277242"></ins>
                 </div>
             </aside>
         `,
         howToSteps: [
-            ['Drop Single or Multiple PDFs', 'Select one PDF or queue a batch for conversion, then preview pages right inside your browser.'],
-            ['Web Worker Layout + OCR Pass', 'Our dedicated worker extracts paragraphs, tables, merged cells, images, hyperlinks, landscape sections, and optional Tesseract OCR for scans without freezing your screen.'],
-            ['Inspect & Download Clean .DOCX', 'Review the Word preview and audit report, download your .docx or batch .zip, and auto-purge source bytes from browser memory.']
+            ['Drop Single or Multiple PDFs', 'Add one PDF or a batch folder, inspect any page live on the PDF canvas previewer, and optionally enter custom page ranges.'],
+            ['Web Worker Layout + Local OCR Pass', 'Our background worker reconstructs headings, merged tables, images, hyperlinks, and runs Tesseract OCR on scanned pages without lagging your device.'],
+            ['Review & Download Editable .DOCX', 'Inspect the Word preview and 11-metric audit, download individual .docx files or a batch .zip, and auto-purge source PDF bytes from memory.']
         ],
         faqs: [
-            ['Does PDF to Word upload my documents to any server?', 'No. All PDF parsing, optional Tesseract OCR, OpenXML .docx assembly, and batch ZIP compression happen strictly in your browser Web Worker.'],
-            ['Can it convert scanned PDFs without selectable text?', 'Yes. In Smart Hybrid (default) or Force Scan OCR mode, scanned pages are rendered safely within mobile memory caps and read via Tesseract.js OCR in English, Hindi, or Telugu.'],
-            ['Why are some OCR words highlighted in yellow?', 'Words with low OCR recognition confidence (under 65%) are highlighted in yellow inside the generated .docx so you can spot and fix typos immediately in Microsoft Word or Google Docs.'],
-            ['What happens to diagonal drafts or watermarks like DRAFT?', 'By default, tilted diagonal stamp spans are filtered cleanly before building Word paragraphs and noted in your conversion audit warnings.'],
-            ['Does it preserve tables, links, superscripts, and landscape pages?', 'Yes. Vector table borders with colspan/rowspan are rebuilt into native Word tables, external https/mailto links become clickable hyperlinks, superscripts/subscripts stay intact, and mixed portrait/landscape pages emit proper Word section geometry.'],
-            ['Can I convert large PDFs on a phone without crashing?', 'Heavy parsing runs in a Web Worker page-by-page, enforces Safari canvas pixel caps, allows mid-job cancellation, and releases source PDF buffers automatically after download. Use Page Range (e.g. 1-10) for multi-hundred-page scans on older phones.']
+            ['Is this PDF to Word converter completely free without file limits or login?', 'Yes. Articlarity is 100% free with no account, daily quota, or branded watermark stamped onto your output .docx files. AdSense supports free hosting.'],
+            ['Are my PDF documents uploaded to an external server during conversion?', 'Never. All PDF extraction, OpenXML (.docx) building, and Tesseract OCR run inside a local Web Worker on your own browser memory with zero document uploads.'],
+            ['Can I open the converted .docx in Microsoft Word, Google Docs, and LibreOffice?', 'Yes. The converter generates a standards-compliant ECMA-376 OpenXML (.docx) package containing valid relationships, document XML, styles, numbering lists, and PNG media assets.'],
+            ['Does it work on scanned PDFs with zero selectable text?', 'Yes. In Smart Hybrid (default) or Force Scan OCR mode, scanned pages are enhanced for contrast and read locally by Tesseract OCR in English, Hindi, or Telugu.'],
+            ['Why are some OCR words highlighted in yellow inside my Word file?', 'Tokens recognized below 65% OCR confidence are highlighted yellow so you can proofread and correct uncertain spellings quickly rather than missing silent typos.'],
+            ['How are diagonal watermarks like DRAFT handled?', 'Diagonal rotated watermark text (over 12 degrees) is omitted by default so stamps do not break reading flow, and the conversion audit reports any stripped watermark items clearly.'],
+            ['Can it preserve tables with merged cells, hyperlinks, and landscape pages?', 'Yes. Vector table borders with colspan and rowspan reconstruct as Word tables with gridSpan and vMerge, web/mailto annotations transfer cleanly, and landscape pages emit distinct Word orientation sections.'],
+            ['How do I convert multiple large PDFs safely on a phone?', 'Processing runs page-by-page inside a worker with Safari pixel caps, cancellation support, and auto-cleanup after download. Use Page Range (e.g. 1-10) on multi-hundred-page scans on low-RAM phones.']
         ]
     });
 

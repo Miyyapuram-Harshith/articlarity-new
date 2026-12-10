@@ -107,6 +107,7 @@
                     <li><a href="/application-kit/" data-route="/application-kit/" class="hover:text-blue-600 dark:hover:text-blue-400">Application Kit</a></li>
                     <li><a href="/scan-to-pdf/" data-route="/scan-to-pdf/" class="hover:text-blue-600 dark:hover:text-blue-400">Scan to PDF</a></li>
                     <li><a href="/assignment-builder/" data-route="/assignment-builder/" class="hover:text-blue-600 dark:hover:text-blue-400">Assignment Builder</a></li>
+                    <li><a href="/pdf-to-word/" data-route="/pdf-to-word/" class="hover:text-blue-600 dark:hover:text-blue-400">PDF to Word</a></li>
                     <li><a href="/compress-pdf/" data-route="/compress-pdf/" class="hover:text-blue-600 dark:hover:text-blue-400">Compress PDF</a></li>
                     <li><a href="/file-merger/" data-route="/file-merger/" class="hover:text-blue-600 dark:hover:text-blue-400">Universal Merger</a></li>
                     <li><a href="/pdf-splitter/" data-route="/pdf-splitter/" class="hover:text-blue-600 dark:hover:text-blue-400">PDF Splitter</a></li>

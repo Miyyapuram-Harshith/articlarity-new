@@ -13,7 +13,7 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = __dirname;
-const TODAY = '2026-12-08';
+const TODAY = '2026-12-10';
 
 function loadTemplatesFromAssets() {
     const sandbox = { window: {}, globalThis: {} };
@@ -93,10 +93,29 @@ const PAGES = [
     },
     {
         slug: 'pdf-to-word',
-        title: 'PDF to Word Converter (.docx) — Editable Layout & Scanned OCR | Articlarity',
-        description: 'Convert digital and scanned PDFs into editable Word (.docx) documents privately in your browser using Web Workers & Tesseract OCR. Keeps tables, links & images.',
-        keywords: 'pdf to word, pdf to docx, convert pdf to editable word offline, scanned pdf ocr to word',
+        title: 'Free PDF to Word Converter (.DOCX) — Editable Layout & OCR | Articlarity',
+        description: 'Convert PDF to editable Word (.docx) online free directly in your browser with zero uploads. Keeps paragraphs, merged tables, images, links, landscape pages, and scanned OCR.',
+        keywords: 'pdf to word converter, convert pdf to docx online free, pdf to editable word without uploading, scanned pdf to word ocr, pdf to docx preserve formatting tables images, batch pdf to word converter, resume pdf to word, offline pdf to word browser',
         extraScripts: ['../assets/pdf2docx-engine.js', '../assets/pdf2docx-ui.js'],
+        extraJsonLd: [
+            {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://articlarity.com/' },
+                    { '@type': 'ListItem', position: 2, name: 'PDF Tools Hub', item: 'https://articlarity.com/pdf-tools/' },
+                    { '@type': 'ListItem', position: 3, name: 'PDF to Word (.docx)', item: 'https://articlarity.com/pdf-to-word/' }
+                ]
+            },
+            {
+                '@type': 'HowTo',
+                name: 'How to Convert PDF to Editable Word (.docx) in Your Browser',
+                step: [
+                    { '@type': 'HowToStep', position: 1, name: 'Drop Single or Multiple PDFs', text: 'Select one PDF or a batch folder and preview pages locally on canvas.' },
+                    { '@type': 'HowToStep', position: 2, name: 'Run Background Worker & Optional OCR', text: 'Extract headings, merged tables, links, embedded images, and run Tesseract OCR on scanned pages.' },
+                    { '@type': 'HowToStep', position: 3, name: 'Review & Download Clean .DOCX', text: 'Inspect the live Word structure preview, download your .docx or batch .zip, and purge source memory.' }
+                ]
+            }
+        ],
         bodyHtml: templates.pdfToWordPage
     },
     {
@@ -328,24 +347,31 @@ function buildPageHtml(cfg) {
     <meta property="og:url" content="${canonical}">
     <meta property="og:title" content="${cfg.title}">
     <meta property="og:description" content="${cfg.description}">
+    <meta property="og:image" content="https://articlarity.com/assets/og-home.png">
     <meta property="og:site_name" content="Articlarity">
 
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="${canonical}">
     <meta property="twitter:title" content="${cfg.title}">
     <meta property="twitter:description" content="${cfg.description}">
+    <meta property="twitter:image" content="https://articlarity.com/assets/og-home.png">
 
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": ${JSON.stringify(cfg.title.split(' — ')[0].split(' | ')[0])},
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web Browser",
-      "url": "${canonical}",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": ${JSON.stringify(cfg.description)}
-    }
+    ${JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'SoftwareApplication',
+                name: cfg.title.split(' — ')[0].split(' | ')[0],
+                applicationCategory: 'UtilitiesApplication',
+                operatingSystem: 'Web Browser',
+                url: canonical,
+                offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+                description: cfg.description
+            },
+            ...(Array.isArray(cfg.extraJsonLd) ? cfg.extraJsonLd : [])
+        ]
+    }, null, 2)}
     </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
