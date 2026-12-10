@@ -2838,6 +2838,7 @@ const routes = {
     '/remove-metadata': () => window.ArticlarityPageTemplates?.removeMetadataPage || dashboardPage,
     '/pdf-to-images': () => window.ArticlarityPageTemplates?.pdfToImagesPage || dashboardPage,
     '/pdf-to-text': () => window.ArticlarityPageTemplates?.pdfToTextPage || dashboardPage,
+    '/pdf-to-word': () => window.ArticlarityPageTemplates?.pdfToWordPage || dashboardPage,
     '/protect-pdf': () => window.ArticlarityPageTemplates?.protectPdfPage || dashboardPage,
     '/unlock-pdf': () => window.ArticlarityPageTemplates?.unlockPdfPage || dashboardPage,
     '/sign-pdf': () => window.ArticlarityPageTemplates?.signPdfPage || dashboardPage,
@@ -3033,6 +3034,7 @@ function render(pathOverride) {
     else if (cleanPath === '/remove-metadata') window.ArticlarityPdfTools?.initRemoveMetadata?.();
     else if (cleanPath === '/pdf-to-images') window.ArticlarityPdfTools?.initPdfToImages?.();
     else if (cleanPath === '/pdf-to-text') window.ArticlarityPdfTools?.initPdfToText?.();
+    else if (cleanPath === '/pdf-to-word') initPdfToWord();
     else if (cleanPath === '/protect-pdf') window.ArticlarityPdfTools?.initProtectPdf?.();
     else if (cleanPath === '/unlock-pdf') window.ArticlarityPdfTools?.initUnlockPdf?.();
     else if (cleanPath === '/sign-pdf') window.ArticlarityPdfTools?.initSignPdf?.();
@@ -3258,6 +3260,33 @@ async function convertImgToPdfBuffer(file) {
     });
 }
 
+
+async function loadPdfToWordModule() {
+    if (window.ArticlarityPdf2DocxUI && window.ArticlarityPdf2Docx) return window.ArticlarityPdf2DocxUI;
+    const isFile = window.location.protocol === 'file:';
+    const prefix = isFile && document.querySelector('script[src*="../script.js"]') ? '../' : (isFile ? '' : '/');
+    const load = (src) => new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) return resolve();
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error('Failed to load ' + src));
+        document.head.appendChild(s);
+    });
+    if (!window.ArticlarityPdf2Docx) await load(prefix + 'assets/pdf2docx-engine.js');
+    if (!window.ArticlarityPdf2DocxUI) await load(prefix + 'assets/pdf2docx-ui.js');
+    return window.ArticlarityPdf2DocxUI;
+}
+
+function initPdfToWord() {
+    if (window.ArticlarityPdf2DocxUI && window.ArticlarityPdf2Docx) {
+        window.ArticlarityPdf2DocxUI.init();
+        return;
+    }
+    loadPdfToWordModule()
+        .then((ui) => ui?.init?.())
+        .catch((err) => console.error('PDF to Word init error:', err));
+}
 
 async function loadStudioModule() {
     if (window.ArticlarityStudio) return window.ArticlarityStudio;

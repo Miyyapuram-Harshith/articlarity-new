@@ -174,7 +174,23 @@
             shortDesc: 'Extract embedded text cleanly from digital PDFs page-by-page into TXT, Markdown, or copyable output. Flags image-only scanned PDFs clearly.',
             keywords: ['pdf to text', 'extract text from pdf', 'pdf to txt', 'copy pdf text'],
             accepts: ['.pdf'],
-            relatedIds: ['pdf-to-images', 'counter', 'case', 'remove-metadata']
+            relatedIds: ['pdf-to-word', 'pdf-to-images', 'counter', 'remove-metadata']
+        },
+        {
+            id: 'pdf-to-word',
+            path: '/pdf-to-word/',
+            category: 'pdf',
+            featured: true,
+            title: 'PDF to Word (.docx) Converter',
+            shortTitle: 'PDF to Word',
+            icon: '📄',
+            badge: 'Worker + Scanned OCR',
+            badgeTone: 'blue',
+            processingType: 'local',
+            shortDesc: 'Convert digital and scanned PDFs into editable Word (.docx) files in a background Web Worker — preserving tables, images, links, headings, landscape sections, and OCR highlights.',
+            keywords: ['pdf to word', 'pdf to docx', 'convert pdf to word offline', 'ocr pdf to docx', 'editable docx browser'],
+            accepts: ['.pdf'],
+            relatedIds: ['file-merger', 'pdf-to-text', 'scan-to-pdf', 'compress-pdf']
         },
         {
             id: 'img-to-pdf',
@@ -577,7 +593,7 @@
         if (ext === '.pdf') {
             return {
                 label: 'PDF Document',
-                recommendedIds: ['compress-pdf', 'pdf-arranger', 'pdf-splitter', 'file-merger', 'rotate-pdf', 'pagenumber', 'watermark', 'remove-metadata', 'redact-pdf', 'pdf-to-images', 'pdf-to-text', 'protect-pdf', 'unlock-pdf', 'sign-pdf', 'recipes', 'assignment-builder']
+                recommendedIds: ['pdf-to-word', 'compress-pdf', 'pdf-arranger', 'pdf-splitter', 'file-merger', 'rotate-pdf', 'pagenumber', 'watermark', 'remove-metadata', 'redact-pdf', 'pdf-to-images', 'pdf-to-text', 'protect-pdf', 'unlock-pdf', 'sign-pdf', 'recipes', 'assignment-builder']
             };
         }
         if (ext === '.ppt' || ext === '.pptx' || ext === '.ppsx') {
