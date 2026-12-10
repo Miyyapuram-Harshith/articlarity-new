@@ -135,7 +135,7 @@
             organize: new Set(['file-merger', 'pdf-splitter', 'pdf-arranger', 'rotate-pdf']),
             edit: new Set(['pagenumber', 'watermark', 'remove-metadata', 'sign-pdf']),
             optimize: new Set(['compress-pdf']),
-            convert: new Set(['pdf-to-images', 'pdf-to-text', 'img-to-pdf', 'ipynb-to-pdf']),
+            convert: new Set(['pdf-to-word', 'pdf-to-images', 'pdf-to-text', 'img-to-pdf', 'ipynb-to-pdf']),
             security: new Set(['protect-pdf', 'unlock-pdf', 'remove-metadata', 'sign-pdf'])
         };
 

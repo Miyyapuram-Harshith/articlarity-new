@@ -1048,6 +1048,202 @@
         faqs: [['Why does Word to PDF note that table borders may vary?', 'Browser DOCX rendering converts via sanitized HTML via Mammoth, so fixed page breaks or complex Excel tables can differ slightly from desktop Word.']]
     });
 
+    const pdfToWordPage = wrapToolShell({
+        badge: 'Web Worker • Tesseract OCR • Local DOCX',
+        title: 'PDF to Word (.docx) Converter — Editable Text, Tables, Images & Scanned OCR',
+        subtitle: 'Turn PDFs into editable Word (.docx) documents directly inside your browser using Web Workers. Preserves paragraphs, headings, bold/italic styles, lists, merged-cell tables, links, embedded images, portrait/landscape orientation, and scanned pages via local OCR.',
+        accent: 'blue',
+        noteHtml: `<div class="mt-3 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+            <strong>Honest Output Advisory:</strong> PDFs position glyphs by coordinates rather than flowing prose. Complex multi-column brochures, mathematical equations, or faint cursive handwriting in scans may still need light formatting checks in Word. Everything executes privately on your device with zero uploads.
+        </div>`,
+        bodyHtml: `
+            <style>
+                @keyframes p2w-shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+                .p2w-progress-anim {
+                    background: linear-gradient(90deg, #2563eb 0%, #60a5fa 50%, #2563eb 100%);
+                    background-size: 200% 100%;
+                    animation: p2w-shimmer 1.8s linear infinite;
+                }
+                .p2w-ad-box { width: 250px; min-height: 250px; }
+                @media (min-width: 360px) { .p2w-ad-box { width: 300px; min-height: 250px; } }
+                @media (min-width: 800px) { .p2w-ad-box { width: 728px; min-height: 90px; } }
+                @media (prefers-reduced-motion: reduce) { .p2w-progress-anim { animation: none; } }
+            </style>
+
+            <div class="space-y-6 bg-slate-50 dark:bg-slate-900/60 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <div id="p2w-dropzone" class="bg-white dark:bg-slate-800 border-2 border-dashed border-blue-400 dark:border-blue-600 rounded-2xl p-6 sm:p-8 text-center transition-all duration-200">
+                    <label for="p2w-input" class="cursor-pointer block">
+                        <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 text-3xl mb-3 shadow-sm">📝</span>
+                        <span class="font-extrabold text-base sm:text-xl text-slate-900 dark:text-white block">Drop PDF Files Here or Tap to Select</span>
+                        <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 block mt-1.5">Single or multi-file batch • Digital &amp; scanned PDFs • Non-blocking Web Worker</span>
+                        <input id="p2w-input" type="file" accept=".pdf,application/pdf" multiple class="hidden">
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <div class="lg:col-span-2 bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2">Conversion Engine Mode</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <label class="cursor-pointer p-3 rounded-xl border border-slate-200 dark:border-slate-700 has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50/70 dark:has-[:checked]:bg-blue-950/30 min-h-[44px] flex items-start gap-2.5">
+                                    <input type="radio" name="p2w-mode" value="auto" checked class="mt-1 accent-blue-600">
+                                    <span>
+                                        <strong class="block text-xs sm:text-sm text-slate-900 dark:text-white">Smart Hybrid</strong>
+                                        <span class="block text-[11px] text-slate-500 dark:text-slate-400">Digital layout + auto OCR on scans</span>
+                                    </span>
+                                </label>
+                                <label class="cursor-pointer p-3 rounded-xl border border-slate-200 dark:border-slate-700 has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50/70 dark:has-[:checked]:bg-blue-950/30 min-h-[44px] flex items-start gap-2.5">
+                                    <input type="radio" name="p2w-mode" value="digital" class="mt-1 accent-blue-600">
+                                    <span>
+                                        <strong class="block text-xs sm:text-sm text-slate-900 dark:text-white">Editable Flow</strong>
+                                        <span class="block text-[11px] text-slate-500 dark:text-slate-400">Fast native text &amp; formatting only</span>
+                                    </span>
+                                </label>
+                                <label class="cursor-pointer p-3 rounded-xl border border-slate-200 dark:border-slate-700 has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50/70 dark:has-[:checked]:bg-blue-950/30 min-h-[44px] flex items-start gap-2.5">
+                                    <input type="radio" name="p2w-mode" value="ocr" class="mt-1 accent-blue-600">
+                                    <span>
+                                        <strong class="block text-xs sm:text-sm text-slate-900 dark:text-white">Force Scan OCR</strong>
+                                        <span class="block text-[11px] text-slate-500 dark:text-slate-400">Tesseract OCR on every page</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <div>
+                                <label for="p2w-ocr-lang" class="text-xs font-bold text-slate-700 dark:text-slate-200 block mb-1">OCR Language (Scanned Pages)</label>
+                                <select id="p2w-ocr-lang" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs sm:text-sm font-semibold">
+                                    <option value="eng">English (eng)</option>
+                                    <option value="eng+hin">English + Hindi (eng+hin)</option>
+                                    <option value="eng+tel">English + Telugu (eng+tel)</option>
+                                    <option value="hin">Hindi (hin)</option>
+                                    <option value="tel">Telugu (tel)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="p2w-page-range" class="text-xs font-bold text-slate-700 dark:text-slate-200 block mb-1">Page Range</label>
+                                <input id="p2w-page-range" type="text" value="all" placeholder="all, odd, even, or 1-5, 8" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs sm:text-sm font-mono">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2.5 text-xs">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">Reconstruction &amp; Cleanup</span>
+                        <label class="flex items-center gap-2.5 min-h-[36px] cursor-pointer font-semibold text-slate-700 dark:text-slate-200">
+                            <input id="p2w-opt-images" type="checkbox" checked class="w-4 h-4 accent-blue-600">
+                            <span>Preserve embedded images</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 min-h-[36px] cursor-pointer font-semibold text-slate-700 dark:text-slate-200">
+                            <input id="p2w-opt-tables" type="checkbox" checked class="w-4 h-4 accent-blue-600">
+                            <span>Rebuild tables (colspan/rowspan)</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 min-h-[36px] cursor-pointer font-semibold text-slate-700 dark:text-slate-200">
+                            <input id="p2w-opt-watermarks" type="checkbox" checked class="w-4 h-4 accent-blue-600">
+                            <span>Strip diagonal watermarks (e.g. DRAFT)</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 min-h-[36px] cursor-pointer font-semibold text-slate-700 dark:text-slate-200">
+                            <input id="p2w-opt-highlight" type="checkbox" checked class="w-4 h-4 accent-blue-600">
+                            <span>Highlight uncertain OCR words yellow</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 min-h-[36px] cursor-pointer font-semibold text-slate-700 dark:text-slate-200">
+                            <input id="p2w-opt-autoclean" type="checkbox" checked class="w-4 h-4 accent-blue-600">
+                            <span>Auto-purge source PDF after download</span>
+                        </label>
+                    </div>
+                </div>
+
+                <p id="p2w-error" class="hidden p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs sm:text-sm font-bold text-rose-700 dark:text-rose-200"></p>
+
+                <div id="p2w-queue-wrap" class="hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <p id="p2w-queue-summary" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white"></p>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="btn-p2w-add-more" type="button" class="min-h-[40px] px-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs font-bold">+ Add PDFs</button>
+                            <button id="btn-p2w-clear-all" type="button" class="min-h-[40px] px-3.5 rounded-xl bg-white dark:bg-slate-800 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-300 text-xs font-bold">Purge All Memory</button>
+                        </div>
+                    </div>
+
+                    <div id="p2w-queue-list" class="space-y-2.5"></div>
+
+                    <div id="p2w-progress-wrap" class="hidden p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2">
+                        <div class="flex justify-between items-center text-xs font-bold">
+                            <span id="p2w-progress-text" class="text-slate-700 dark:text-slate-200">Preparing worker…</span>
+                            <span id="p2w-progress-pct" class="font-mono text-blue-600 dark:text-blue-400">0%</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                            <div id="p2w-progress-bar" class="h-full p2w-progress-anim transition-all duration-200" style="width:0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button id="btn-p2w-convert" type="button" class="flex-1 min-h-[48px] px-5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-extrabold text-sm sm:text-base shadow-md transition-all">Convert to Editable Word (.docx)</button>
+                        <button id="btn-p2w-cancel" type="button" class="hidden min-h-[48px] px-6 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-md">Cancel Worker</button>
+                        <button id="btn-p2w-dl-zip" type="button" class="hidden min-h-[48px] px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md">⬇ Download Batch (.ZIP)</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    <span>🛡️ Local cleanup status: <span id="p2w-cleanup-badge" class="text-slate-700 dark:text-slate-200">0 B source buffer held in memory</span></span>
+                </div>
+
+                <div id="p2w-preview-panel" class="hidden bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-700">
+                        <div class="flex gap-2" role="tablist" aria-label="Document Preview Tabs">
+                            <button id="p2w-tab-original" type="button" role="tab" aria-selected="true" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm">Original PDF Preview</button>
+                            <button id="p2w-tab-docx" type="button" role="tab" aria-selected="false" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Converted Word Preview</button>
+                        </div>
+                        <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Inspect before downloading</span>
+                    </div>
+
+                    <div id="p2w-pane-original" class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="p2w-orig-meta" class="text-xs font-bold text-slate-700 dark:text-slate-200"></span>
+                            <div class="flex items-center gap-2">
+                                <button id="p2w-orig-prev" type="button" class="min-h-[36px] px-3 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-bold disabled:opacity-40">← Prev</button>
+                                <span id="p2w-orig-page-lbl" class="text-xs font-mono text-slate-600 dark:text-slate-300">Page 1</span>
+                                <button id="p2w-orig-next" type="button" class="min-h-[36px] px-3 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-bold disabled:opacity-40">Next →</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-center bg-slate-100 dark:bg-slate-900 rounded-xl p-3 overflow-auto max-h-[540px]">
+                            <canvas id="p2w-orig-canvas" class="max-w-full h-auto shadow-md rounded bg-white"></canvas>
+                        </div>
+                    </div>
+
+                    <div id="p2w-pane-docx" class="hidden space-y-4">
+                        <div id="p2w-report-box" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+                        <div id="p2w-warnings-box" class="hidden space-y-2"></div>
+                        <div id="p2w-docx-preview-body" class="p-4 sm:p-6 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 max-h-[520px] overflow-y-auto shadow-inner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <aside id="p2w-ad-slot" class="mt-12 mb-8 pt-6 border-t border-slate-200 dark:border-slate-700 flex flex-col items-center text-center" aria-label="Advertisements">
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">Advertisements</p>
+                <div class="p2w-ad-box flex items-center justify-center rounded-xl overflow-hidden">
+                    <ins class="adsbygoogle p2w-ad-box"
+                         style="display:block"
+                         data-ad-client="ca-pub-1901141379807985"
+                         data-ad-slot="6114829581"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                </div>
+            </aside>
+        `,
+        howToSteps: [
+            ['Drop Single or Multiple PDFs', 'Select one PDF or queue a batch for conversion, then preview pages right inside your browser.'],
+            ['Web Worker Layout + OCR Pass', 'Our dedicated worker extracts paragraphs, tables, merged cells, images, hyperlinks, landscape sections, and optional Tesseract OCR for scans without freezing your screen.'],
+            ['Inspect & Download Clean .DOCX', 'Review the Word preview and audit report, download your .docx or batch .zip, and auto-purge source bytes from browser memory.']
+        ],
+        faqs: [
+            ['Does PDF to Word upload my documents to any server?', 'No. All PDF parsing, optional Tesseract OCR, OpenXML .docx assembly, and batch ZIP compression happen strictly in your browser Web Worker.'],
+            ['Can it convert scanned PDFs without selectable text?', 'Yes. In Smart Hybrid (default) or Force Scan OCR mode, scanned pages are rendered safely within mobile memory caps and read via Tesseract.js OCR in English, Hindi, or Telugu.'],
+            ['Why are some OCR words highlighted in yellow?', 'Words with low OCR recognition confidence (under 65%) are highlighted in yellow inside the generated .docx so you can spot and fix typos immediately in Microsoft Word or Google Docs.'],
+            ['What happens to diagonal drafts or watermarks like DRAFT?', 'By default, tilted diagonal stamp spans are filtered cleanly before building Word paragraphs and noted in your conversion audit warnings.'],
+            ['Does it preserve tables, links, superscripts, and landscape pages?', 'Yes. Vector table borders with colspan/rowspan are rebuilt into native Word tables, external https/mailto links become clickable hyperlinks, superscripts/subscripts stay intact, and mixed portrait/landscape pages emit proper Word section geometry.'],
+            ['Can I convert large PDFs on a phone without crashing?', 'Heavy parsing runs in a Web Worker page-by-page, enforces Safari canvas pixel caps, allows mid-job cancellation, and releases source PDF buffers automatically after download. Use Page Range (e.g. 1-10) for multi-hundred-page scans on older phones.']
+        ]
+    });
+
     global.ArticlarityPageTemplates = {
         pdfHubPage,
         compressPdfPage,
@@ -1057,6 +1253,7 @@
         removeMetadataPage,
         pdfToImagesPage,
         pdfToTextPage,
+        pdfToWordPage,
         protectPdfPage,
         unlockPdfPage,
         signPdfPage,

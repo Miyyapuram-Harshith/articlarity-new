@@ -92,6 +92,14 @@ const PAGES = [
         bodyHtml: templates.pdfToTextPage
     },
     {
+        slug: 'pdf-to-word',
+        title: 'PDF to Word Converter (.docx) — Editable Layout & Scanned OCR | Articlarity',
+        description: 'Convert digital and scanned PDFs into editable Word (.docx) documents privately in your browser using Web Workers & Tesseract OCR. Keeps tables, links & images.',
+        keywords: 'pdf to word, pdf to docx, convert pdf to editable word offline, scanned pdf ocr to word',
+        extraScripts: ['../assets/pdf2docx-engine.js', '../assets/pdf2docx-ui.js'],
+        bodyHtml: templates.pdfToWordPage
+    },
+    {
         slug: 'protect-pdf',
         title: 'Protect PDF with Password — Client-Side AES-256 QPDF Encryption | Articlarity',
         description: 'Encrypt PDFs with AES-256 open and permission passwords completely offline inside your browser using QPDF WebAssembly.',
@@ -445,7 +453,7 @@ ${apiModalHtml}
 function buildSitemap() {
     const urls = [
         { loc: 'https://articlarity.com/', prio: '1.0' },
-        ...PAGES.map(p => ({ loc: `https://articlarity.com/${p.slug}/`, prio: p.slug === 'pdf-tools' || p.slug === 'application-kit' || p.slug === 'scan-to-pdf' || p.slug === 'compress-pdf' ? '0.9' : '0.8' })),
+        ...PAGES.map(p => ({ loc: `https://articlarity.com/${p.slug}/`, prio: p.slug === 'pdf-tools' || p.slug === 'pdf-to-word' || p.slug === 'application-kit' || p.slug === 'scan-to-pdf' || p.slug === 'compress-pdf' ? '0.9' : '0.8' })),
         { loc: 'https://articlarity.com/about.html', prio: '0.6' },
         { loc: 'https://articlarity.com/contact.html', prio: '0.6' },
         { loc: 'https://articlarity.com/privacy-policy.html', prio: '0.5' },
