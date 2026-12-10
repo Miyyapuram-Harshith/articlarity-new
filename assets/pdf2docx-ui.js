@@ -42,23 +42,26 @@
         return `${baseNameWithoutPdf(cleaned)}.docx`;
     }
 
-    function initSubpageAd(container) {
-        if (!container) return;
-        const ins = container.querySelector('ins.adsbygoogle');
-        if (!ins) return;
+    function initSubpageAds(rootEl) {
         const host = (global.location && global.location.hostname) || '';
         const isLocal = host === 'localhost' || host === '127.0.0.1' || host === '[::1]' ||
             (global.location && global.location.protocol === 'file:');
 
-        if (isLocal) {
-            container.classList.add('border', 'border-dashed', 'border-slate-300', 'dark:border-slate-600');
-            return;
-        }
-        if (ins.dataset.adPushed === 'true') return;
-        ins.dataset.adPushed = 'true';
-        try {
-            (global.adsbygoogle = global.adsbygoogle || []).push({});
-        } catch (_) {}
+        const containers = (rootEl || document).querySelectorAll('.p2w-ad-slot');
+        containers.forEach((container) => {
+            const ins = container.querySelector('ins.adsbygoogle');
+            if (!ins) return;
+            const frame = container.querySelector('.p2w-ad-box') || container;
+            if (isLocal) {
+                frame.classList.add('border', 'border-dashed', 'border-slate-300', 'dark:border-slate-600');
+                return;
+            }
+            if (ins.dataset.adPushed === 'true') return;
+            ins.dataset.adPushed = 'true';
+            try {
+                (global.adsbygoogle = global.adsbygoogle || []).push({});
+            } catch (_) {}
+        });
     }
 
     function initPdfToWord() {
@@ -743,9 +746,9 @@
         const dropped = global.ArticlarityRegistry?.consumeDroppedFile?.(['.pdf']);
         if (dropped) addFiles([dropped]);
 
-        // Related tools + AdSense subpage slot init
+        // Related tools + AdSense subpage slots init
         global.ArticlarityPdfTools?.mountRelatedTools?.('pdf-to-word');
-        initSubpageAd(document.getElementById('p2w-ad-slot'));
+        initSubpageAds(document);
         updateMemoryStatus();
     }
 
